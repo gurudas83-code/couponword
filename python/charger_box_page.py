@@ -19,7 +19,7 @@ from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from python.buyer_tools import PACKS, anchor, box_panel, adapter_example
+from python.buyer_tools import PACKS, anchor, box_panel, adapter_example, manual_listing
 from python.phone_box_protection import DATA, PRIORITY_BOXES, STANDALONE
 from python.phone_fact_pages import CSS, NS, SITE, _cards, _shell, day, host, num, rupees
 from python.phone_list_facts import _key
@@ -55,6 +55,28 @@ def answer(included: list[str], excluded: list[str]) -> tuple[str, str]:
     return "unlisted", ""
 
 
+# The dated India listing applies to this variant only. Keep the non-Lite N2
+# separate from the 3/64 Lite and the 5G edition. No adapter wattage inferred.
+INDIA_PACKS = {
+    "Infinix Hot 50 5G": ("4/128 GB · Sleek Black · X6720", ["Adaptor", "USB Type-C cable"],
+        "https://www.flipkart.com/infinix-hot-50-5g-sleek-black-128-gb/p/itm61d8bc127842c?pid=MOBH45GFYZV4QKF7",
+        "Adapter and USB-C cable listed. Adapter wattage unspecified. This is the 4 GB pack.",
+        "अडैप्टर और USB-C केबल दर्ज हैं। अडैप्टर की क्षमता नहीं लिखी है। यह 4 GB वाला पैक है।"),
+    "Samsung Galaxy F16 5G": ("4/128 GB · Bling Black", ["Data Cable (C to C)"],
+        "https://www.flipkart.com/samsung-galaxy-f16-5g-bling-black-128-gb/p/itm98473f83de0f1?pid=MOBH9ASGZWYBDPUD",
+        "USB-C to USB-C cable listed. Confirm the wall adapter with the seller.",
+        "USB-C से USB-C केबल दर्ज है। अडैप्टर का ज़िक्र नहीं है। विक्रेता से पूछें।"),
+    "Lava Yuva 5G": ("4/128 GB · Mystic Green", ["Charger", "USB cable"],
+        "https://www.flipkart.com/lava-yuva-5g-mystic-green-128-gb/p/itmb4e1b9f316328",
+        "Charger and USB cable listed. The pack list does not specify the adapter rating.",
+        "चार्जर और USB केबल दर्ज हैं। बॉक्स सूची में अडैप्टर के वॉट नहीं लिखे हैं।"),
+    "Lava Bold N2": ("4/64 GB · Indus Black", ["Travel Adapter", "Data Cable"],
+        "https://www.flipkart.com/hi/lava-bold-n2-indus-black-64-gb/p/itm525af7ffb8e2c",
+        "Travel adapter and data cable listed. Check the Lite and 5G packs separately.",
+        "ट्रैवल अडैप्टर और डेटा केबल दर्ज हैं। Lite और 5G के पैक अलग जाँचें।"),
+}
+
+
 def collect(root: Path) -> list[dict]:
     """One row per phone that has a page and a recorded box list."""
     phones = json.loads((root / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]
@@ -68,6 +90,9 @@ def collect(root: Path) -> list[dict]:
             packs[phone["u"]] = (phone, state, watts, source)
 
     for phone in phones:
+        if phone["n"] in INDIA_PACKS:
+            _, items, url, *_ = INDIA_PACKS[phone["n"]]
+            add(phone, items, [], url)
         if phone["n"] in PACKS:
             state, source, *_ = PACKS[phone["n"]]
             if phone["n"] == "Lava Bold N2 Lite" and phone.get("p") and len(phone["p"]) > 3 and not phone["p"][3].startswith("3 GB RAM / 64 GB"):
@@ -159,8 +184,23 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
     unclear = [r for r in rows if r["state"] == "unlisted"]
     from scripts.guide_daily import local_phones
     pins = local_phones(hi)
+    notices = {}
+    for name in PACKS:
+        listing = manual_listing(name)
+        if name in pins or not listing or not listing["notify"]:
+            continue
+        phone = next((r["phone"] for r in rows if r["phone"]["n"] == name), None)
+        if phone and phone.get("p"):
+            price = phone["p"]
+            if (len(price) < 4 or price[1] != "Flipkart" or price[2] > listing["date"]
+                    or price[3] != listing["capacity"]):
+                continue
+        notices[name] = (t("Notify Me only", "सिर्फ़ Notify Me") + '<br><small>Flipkart · '
+                         + esc(listing["variant"]) + ' · ' + short_day(listing["date"], hi) + '</small>')
 
     def price_cell(phone):
+        if phone["n"] in notices:
+            return notices[phone["n"]]
         return pins[phone["n"]][1] if phone["n"] in pins else _price(phone, hi)
 
     def model(r):
@@ -173,8 +213,15 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         if local:
             amount = local[0]
             context = ' data-box-pin="110001"'
+        elif phone["n"] in notices:
+            amount = ""
+            context = ' data-box-notice="notify"'
         info = PACKS.get(phone["n"])
         proof = info[3 if hi else 2] if info else ""
+        pack = INDIA_PACKS.get(phone["n"])
+        if pack and r["source"] == pack[2]:
+            checked = "30 Dec 2026" if phone["n"] in ("Infinix Hot 50 5G", "Samsung Galaxy F16 5G", "Lava Yuva 5G") else "29 Dec 2026"
+            proof = f"{checked} · {pack[0]} · " + t(pack[3], pack[4])
         if r["state"] == "unlisted" and r["source"].startswith("https://in.nothing.tech/"):
             proof = t("Nothing India lists a USB-C to USB-C cable. Confirm the adapter for your exact pack.",
                       "Nothing India ने USB-C से USB-C केबल लिखी है। अपने पैक में अडैप्टर की पुष्टि करें।")
@@ -182,6 +229,10 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
                 f'data-box-proof="{esc(proof)}" data-box-limit="{esc(phone["s"].get("w") or "")}">'
                 f'{_link(root, phone, hi)}</span>')
     source = lambda r: f'<a class="cb-src" href="{esc(r["source"])}" rel="nofollow noopener noreferrer" title="{esc(host(r["source"]))}" aria-label="{t("Source", "स्रोत")}: {esc(host(r["source"]))}">{t("Source", "स्रोत")}</a>'
+    def pack_label(r):
+        pack = INDIA_PACKS.get(r["phone"]["n"])
+        return f'<br><small>{esc(pack[0])}</small>' if pack and pack[2] == r["source"] else ""
+
     brands = sorted({r["phone"]["b"] for r in no if r["state"] == "no"} & set(BUY))
     summary = t(f'{len(rows)} phones checked. Charger listed for {len(yes)}, sold separately for {len(no)}.',
                 f'{len(rows)} फ़ोन की जाँच की। {len(yes)} के साथ चार्जर दर्ज है, {len(no)} के साथ अलग लेना होगा।')
@@ -196,7 +247,7 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         title = t("Charger not mentioned in the box list", "बॉक्स की सूची में चार्जर का ज़िक्र नहीं")
         out += f'<h2>{title}</h2>' + _table(
             [t("Phone", "फ़ोन"), t("Box list", "बॉक्स सूची"), t("Phone accepts", "फ़ोन की सीमा"), t("Price seen", "देखा गया दाम")],
-            [[model(r), t("Ask seller", "विक्रेता से पूछें") + source(r),
+            [[model(r), t("Ask seller", "विक्रेता से पूछें") + pack_label(r) + source(r),
               f'{num(r["phone"]["s"]["w"])} W' if r["phone"]["s"].get("w") else "—", price_cell(r["phone"])] for r in unclear], title)
     out += f'<h2>{t("Phones sold without a charger", "इन फ़ोन के साथ चार्जर नहीं मिलता")}</h2>'
     buy = []
@@ -208,6 +259,8 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         lightning = "iPhone SE" in r["phone"]["n"] or re.search(r"iPhone 1[1-4]\b", r["phone"]["n"])
         advice = (t("20 W USB-C adapter; the cable in the box is USB-C to Lightning", "20 W USB-C अडैप्टर; डिब्बे की केबल USB-C से Lightning है") if kind and lightning else kind[0] if kind else (t(f"USB-C charger, up to {num(w)} W", f"USB-C चार्जर, {num(w)} W तक") if (w := r["phone"]["s"].get("w")) else t("USB-C charger for this phone", "इस फ़ोन का USB-C चार्जर")))
         limit = t(f"Phone up to {num(takes)} W", f"फ़ोन {num(takes)} W तक") if takes else t("Phone limit unconfirmed", "फ़ोन की सीमा अपुष्ट")
+        if r["phone"]["n"] == "Samsung Galaxy F05":
+            advice += '<br><a href="https://news.samsung.com/in/samsung-launches-galaxy-f05-with-stylish-leather-pattern-design-and-high-resolution-50-mp-dual-camera-in-india">Samsung India · 25 W</a>'
         buy.append([model(r), t("No", "नहीं") + source(r), f"{advice}<br><small>{limit}</small>", price_cell(r["phone"])])
     out += _table([t("Phone", "फ़ोन"), t("Charger in the box", "डिब्बे में चार्जर"), t("What to buy", "क्या खरीदें"), t("Price seen", "देखा गया दाम")], buy, t("Without a charger", "बिना चार्जर"))
     links = []
@@ -239,10 +292,12 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
 
     def line(r):
         w = r["phone"]["s"].get("w")
-        return [model(r), (f'{t("Yes", "हाँ")}, {r["watts"]} W' if r["watts"] else unstated) + source(r), t(f"up to {num(w)} W", f"{num(w)} W तक") if w else "–", price_cell(r["phone"])]
+        return [model(r), (f'{t("Yes", "हाँ")}, {r["watts"]} W' if r["watts"] else unstated) + pack_label(r) + source(r), t(f"up to {num(w)} W", f"{num(w)} W तक") if w else "–", price_cell(r["phone"])]
 
     def current(r):
         phone = r["phone"]
+        if phone["n"] in notices:
+            return ""
         if phone["n"] in pins:
             return pins[phone["n"]][0]
         if (phone.get("p") and not phone.get("o") and

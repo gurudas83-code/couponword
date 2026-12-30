@@ -12,7 +12,7 @@ import re
 from html import escape
 from pathlib import Path
 
-from python.buyer_tools import budget_tools, price_note
+from python.buyer_tools import budget_tools, price_note, manual_listing
 from python.focus_pages import _file, after_h1, lower_prices, price_heading, retitle
 from python.front_price_photo import photo
 from python.phone_fact_pages import day
@@ -116,7 +116,7 @@ UNDER_10 = (
      ("you use many apps or play games; it has 3 GB of RAM and charges at 10 W.", "आप कई ऐप या गेम चलाते हैं; इसमें 3 GB RAM है और चार्जिंग 10 W की है।")),
     ("Samsung Galaxy F16 5G", ("If you can add about ₹2,500", "अगर करीब ₹2,500 और जोड़ सकें"),
      ("5G, an AMOLED screen and 6 years of security updates from launch. For a phone you will keep for years, this is the better use of money.",
-      "5G, AMOLED स्क्रीन और लॉन्च से 6 साल के security update। फ़ोन कई साल चलाना है तो पैसा यहाँ लगाना बेहतर है।"),
+      "5G, AMOLED स्क्रीन और लॉन्च से 6 साल के security update। यह ₹10,000 से ऊपर का विकल्प है। अपने PIN पर स्टॉक और अडैप्टर की कीमत पहले जाँचें।"),
      ("₹10,000 is your firm limit.", "₹10,000 आपकी पक्की सीमा है।")),
 )
 
@@ -158,9 +158,15 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
     for name, role, why, skip in picks:
         key, url = PHONES[name], phones[name]["u"]
         observed = seen(key)
+        listing_note = ""
         if hi and cap == 10000:
             from python.hindi_under_ten import listing
             observed = (*observed[:-1], listing(observed[-1]))
+            entry = manual_listing(name, observed, today)
+            if entry:
+                observed = (entry["amount"], *observed[1:4], entry["date"], *observed[5:])
+                if entry["notify"]:
+                    listing_note = '<p><strong>सिर्फ़ Notify Me दिखा। नीचे वाला दाम पिछली लिस्टिंग का है।</strong></p>'
         newest[name] = observed
         if observed[0] >= cap * STRETCH.get((cap, name), 1):
             raise RuntimeError(f"{name} now costs {observed[0]}; it no longer fits under {cap}")
@@ -170,13 +176,13 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
         cards.append(
             f'<article class="cw-pick" data-pick="{escape(name, quote=True)}">{photo(key, name, hindi=hi, root=root)}<p class="cw-role">{escape(role[n])}</p>'
             f'<h3><a href="{escape(url, quote=True)}">{escape(name)}</a></h3>'
-            f'<div class="cw-pick-price">{store_cell(observed, hi=hi, key=key, today=today)}<small>{observed[1]}/{observed[2]} GB</small></div>'
+            f'{listing_note}<div class="cw-pick-price">{store_cell(observed, hi=hi, key=key, today=today)}<small>{observed[1]}/{observed[2]} GB</small></div>'
             f'<p>{escape(why[n])}</p>{pack_note}<p><strong>{"न लें अगर" if hi else "Skip it if"}</strong> {escape(skip[n])}</p></article>')
     limit, sale = f"₹{cap:,}", day(ON_SALE, hi)
     if cap == 10000:
         head = "सीधी बात" if hi else "The short version"
         seen_day = day(TEN_DAY, hi)
-        note = (f"<strong>Samsung Galaxy F05 तभी लें जब आपके PIN पर स्टॉक हो और चार्जर व डिलीवरी समेत कुल ₹10,000 से कम हो।</strong> यह 4G फ़ोन है और अडैप्टर अलग लेना पड़ सकता है। ज़्यादा जगह चाहिए तो Redmi A3x देखें। सामान्य दाम {seen_day} के हैं। PIN की जाँच अलग दिखाई है। हमने फ़ोन ख़ुद चलाकर नहीं परखे।" if hi else
+        note = (f"<strong>Samsung Galaxy F05 तभी लें जब आपके PIN पर स्टॉक हो और चार्जर, फ़ीस व डिलीवरी समेत कुल ₹10,000 से कम हो।</strong> 128 GB चाहिए तो Redmi A3x का स्टॉक देखें। Lava Bold N2 Lite के जाँचे गए पैक में चार्जर है। सामान्य लिस्टिंग और PIN की तारीख़ें अलग हैं। हमने फ़ोन ख़ुद चलाकर नहीं परखे।" if hi else
                 f"Little is left under ₹10,000, and the 5G phones we opened within it on {seen_day} (Lava Yuva 5G, Infinix Hot 50 5G) were sold out. Below are three 4G phones inside the budget and one 5G phone just above it. We have not used them ourselves.")
     else:
         head = f"हमारी {len(picks)} पसंद" if hi else f"Our {('four', 'five')[len(picks) - 4]} picks"
@@ -196,7 +202,7 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
         links = {name: "/hi" + phones[name]["u"] if _file(root, "/hi" + phones[name]["u"].split("#")[0]).is_file() and "#" not in phones[name]["u"] else phones[name]["u"] for name in newest}
         quick, wait = ten.quick_table(newest, links, today), ""
         extra = ten.five_g(root, today) + budget_tools(newest) + ten.buy_or_wait()
-        note += ' <a href="#phone-total">चार्जर सहित कुल खर्च निकालें</a>'
+        note += ' <a href="#phone-total">चार्जर और फ़ीस सहित कुल खर्च निकालें</a>'
     if picks is UNDER_25:
         from python import under_25k_5g as five
         links = {name: "/hi" + phones[name]["u"] if hi and "#" not in phones[name]["u"] and _file(root, "/hi" + phones[name]["u"]).is_file() else phones[name]["u"] for name in newest}
