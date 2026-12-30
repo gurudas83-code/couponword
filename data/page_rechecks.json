@@ -1,0 +1,4 @@
+{
+  "how_to": "One line for each product page read again against its maker's page. scripts/refresh_queue.py lists the pages that have waited longest. result is 'same' (nothing to change), 'fixed' (a value was corrected in the data file named in note), 'gone' (the maker's page no longer opens) or 'unread' (the maker's page could not be read this time).",
+  "pages": {}
+}

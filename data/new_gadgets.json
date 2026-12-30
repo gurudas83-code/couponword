@@ -1,0 +1,38 @@
+{
+  "how_to": "Add one object to 'gadgets' for each TV, pair of earbuds, charger or power bank newly launched in India. The page, the list on the matching hub and the sitemap entry are made from it. Copy figures with units from the maker's India page; leave out anything the maker does not state. No prices. type is TV, Earbuds, Charger or Power bank. model_code is required for a TV. Optional: launch_date, buy and skip (lists of short sentences), faqs (question, answer, source page), and sources (specification label to page, when a figure is not on maker_url).",
+  "examples": [
+    {
+      "type": "TV",
+      "name": "Brand Series 55-inch QLED TV",
+      "brand": "Brand",
+      "model_code": "55X100",
+      "maker_url": "https://www.brand.com/in/tv/55x100/",
+      "checked_on": "2026-12-30",
+      "launch_date": "2026-12-28",
+      "specs": {
+        "Screen size": "55 inch",
+        "Panel": "QLED",
+        "Resolution": "4K UHD (3840×2160)",
+        "Refresh rate": "120 Hz native",
+        "HDMI ports": "4 (1 eARC)",
+        "Smart platform": "Google TV",
+        "Speaker output": "30 W"
+      }
+    },
+    {
+      "type": "Earbuds",
+      "name": "Brand Buds 9",
+      "brand": "Brand",
+      "maker_url": "https://www.brand.com/in/audio/buds-9/",
+      "checked_on": "2026-12-30",
+      "specs": {
+        "Noise cancelling": "Adaptive ANC, up to 50 dB (maker claim)",
+        "Battery life": "Up to 10 h earbuds, 42 h with case, ANC off",
+        "Bluetooth": "5.4",
+        "Drivers": "11 mm dynamic",
+        "Water resistance": "IP55 (earbuds)"
+      }
+    }
+  ],
+  "gadgets": []
+}
