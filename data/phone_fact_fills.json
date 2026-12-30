@@ -863,6 +863,34 @@
     "source": "https://infinixmobiles.in/products/hot-70-pro",
     "checked": "2026-12-28"
    }
+  },
+  "realme P3": {
+   "ip": {
+    "value": "IP66 / IP68 / IP69",
+    "source": "https://www.realme.com/in/realme-p3-5g",
+    "checked": "2026-12-29"
+   }
+  },
+  "realme P3 Ultra": {
+   "ip": {
+    "value": "IP66 / IP68 / IP69",
+    "source": "https://www.realme.com/in/realme-p3-ultra",
+    "checked": "2026-12-29"
+   }
+  },
+  "realme P4R 5G": {
+   "ip": {
+    "value": "IP65",
+    "source": "https://www.realme.com/in/realme-p4r-5g",
+    "checked": "2026-12-29"
+   }
+  },
+  "realme narzo 100x 5G": {
+   "ip": {
+    "value": "IP65",
+    "source": "https://www.realme.com/in/realme-narzo-100x-5g",
+    "checked": "2026-12-29"
+   }
   }
  },
  "tried": {

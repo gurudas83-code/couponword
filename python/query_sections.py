@@ -117,7 +117,7 @@ NEEDS = (
     ("7,000 mAh battery or bigger", "7,000 mAh या बड़ी बैटरी", lambda p: spec(p, "mah") >= 7000, lambda p: f'{spec(p, "mah"):,.0f} mAh'),
     ("AMOLED screen", "AMOLED स्क्रीन", lambda p: "AMOLED" in text(p, "panel"), lambda p: ""),
     ("Camera with OIS", "OIS वाला कैमरा", lambda p: text(p, "ois") == "YES", lambda p: f'{spec(p, "main"):.0f} MP' if spec(p, "main") else ""),
-    ("Water rating IP68", "पानी से बचाव IP68", lambda p: "IP68" in text(p, "ip"), lambda p: ""),
+    ("Water rating IP68", "पानी से बचाव IP68", lambda p: "IP68" in text(p, "ip"), lambda p: re.sub(r"\s*(?:/|&|,)\s*", ", ", text(p, "ip"))),
     ("45 W charging or faster", "45 W या तेज़ चार्जिंग", lambda p: spec(p, "w") >= 45, lambda p: f'{spec(p, "w"):.0f} W'),
     ("Stronger chip for games", "गेम के लिए तेज़ चिप", lambda p: chip_rank(p) < 99, lambda p: chip(p)),
 )
