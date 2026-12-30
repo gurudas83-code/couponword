@@ -107,5 +107,44 @@ class CategoryResearchReleaseTests(unittest.TestCase):
         self.assertIn('0% ranking weight', (ROOT / "reports" / "release_readiness_20261104.md").read_text(encoding="utf-8"))
 
 
+class TvBuyerBoxTests(unittest.TestCase):
+    """The LG UT80 page: boxes, questions and a chain that reaches every TV."""
+    @classmethod
+    def setUpClass(cls):
+        from python import tv_buyer_boxes as boxes
+        cls.boxes, cls.ordered = boxes, boxes.catalogue()
+        cls.data = json.loads((boxes.SOURCE / "lg-43ut80506la.json").read_text(encoding="utf-8"))
+        old = '<main><section id="tv-detail-retailers"><a href="https://www.amazon.in/s?k=43UT80506LA">Amazon</a></section></main>'
+        cls.page = boxes.render(cls.data, old)
+
+    def test_every_tv_is_linked_and_the_chain_returns_to_the_start(self):
+        for tv in self.ordered:
+            if tv["code"] != "43UT80506LA":
+                self.assertIn(f'href="{tv["url"]}"', self.page, tv["name"])
+        self.assertEqual(len({t["url"] for t in self.ordered}), len(self.ordered))
+        self.assertNotIn("/tvs/india-20/", " ".join(t["url"] for t in self.ordered))
+        self.assertIn(self.ordered[-1]["url"], self.boxes.ring(self.ordered, self.ordered[0]["code"]))
+        last = [t for t in self.ordered if t["code"]][-1]
+        self.assertIn(f"of {len(self.ordered)}", self.boxes.ring(self.ordered, last["code"]))
+
+    def test_boxes_questions_and_facts(self):
+        for key in ("specs", "prices", "advice", "room", "choose", "questions"):
+            self.assertEqual(self.page.count(f'id="pc-{key}"'), 1)
+        asked = [q for g in self.data["questions"] for q, _ in g["items"]]
+        self.assertGreaterEqual(len(asked), 100)
+        self.assertEqual(len({q.casefold() for q in asked}), len(asked))
+        self.assertNotRegex(self.page, r"\{(?:tv|n|p):")
+        self.assertIn('id="tv-detail-retailers"', self.page)
+        self.assertIn("Not yet verified", self.page)
+        # The older checked record and this page must not disagree.
+        record = next(r for r in load_checked_records()["records"] if r["slug"] == "lg-43ut80506la")
+        shown = {a: b for _, rows in self.data["specs"] for a, b in rows}
+        for fact in record["specifications"]:
+            self.assertIn(fact["value"].split(" (")[0].split(",")[0], shown[fact["label"]])
+
+    def test_viewing_angle(self):
+        self.assertAlmostEqual(self.boxes.view(43, 6), 29.2, places=1)
+
+
 if __name__ == "__main__":
     unittest.main()
