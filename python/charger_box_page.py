@@ -19,7 +19,7 @@ from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from python.buyer_tools import PACKS, anchor, box_panel, adapter_example
+from python.buyer_tools import PACKS, anchor, box_panel, adapter_example, manual_listing
 from python.phone_box_protection import DATA, PRIORITY_BOXES, STANDALONE
 from python.phone_fact_pages import CSS, NS, SITE, _cards, _shell, day, host, num, rupees
 from python.phone_list_facts import _key
@@ -180,8 +180,23 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
     unclear = [r for r in rows if r["state"] == "unlisted"]
     from scripts.guide_daily import local_phones
     pins = local_phones(hi)
+    notices = {}
+    for name in PACKS:
+        listing = manual_listing(name)
+        if name in pins or not listing or not listing["notify"]:
+            continue
+        phone = next((r["phone"] for r in rows if r["phone"]["n"] == name), None)
+        if phone and phone.get("p"):
+            price = phone["p"]
+            if (len(price) < 4 or price[1] != "Flipkart" or price[2] > listing["date"]
+                    or price[3] != listing["capacity"]):
+                continue
+        notices[name] = (t("Notify Me only", "सिर्फ़ Notify Me") + '<br><small>Flipkart · '
+                         + esc(listing["variant"]) + ' · ' + short_day(listing["date"], hi) + '</small>')
 
     def price_cell(phone):
+        if phone["n"] in notices:
+            return notices[phone["n"]]
         return pins[phone["n"]][1] if phone["n"] in pins else _price(phone, hi)
 
     def model(r):
@@ -194,6 +209,9 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         if local:
             amount = local[0]
             context = ' data-box-pin="110001"'
+        elif phone["n"] in notices:
+            amount = ""
+            context = ' data-box-notice="notify"'
         info = PACKS.get(phone["n"])
         proof = info[3 if hi else 2] if info else ""
         pack = INDIA_PACKS.get(phone["n"])
@@ -271,6 +289,8 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
 
     def current(r):
         phone = r["phone"]
+        if phone["n"] in notices:
+            return ""
         if phone["n"] in pins:
             return pins[phone["n"]][0]
         if (phone.get("p") and not phone.get("o") and

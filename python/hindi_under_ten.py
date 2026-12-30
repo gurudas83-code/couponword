@@ -46,15 +46,29 @@ def listing(url):
 
 def quick_table(newest: dict, links: dict, today=None) -> str:
     """Takes the place, and the address, of the old one-card price list lower down."""
+    from python.buyer_tools import manual_listing
     from scripts.guide_daily import local_phones
     pins = local_phones(True)
     rows = []
     for name, seen in newest.items():
         role, main, charger = FOR[name]
         quote = store_cell(seen, hi=True, today=today)
+        entry = manual_listing(name, seen, today)
+        if entry:
+            if entry["notify"]:
+                quote = f'<strong>सिर्फ़ Notify Me</strong><br><small>दर्ज दाम</small> {quote}'
+            if entry["fee"] is not None:
+                quote += (f'<br><small>{escape(entry["seller"])} · {escape(entry["variant"])}'
+                          f' · ₹{entry["fee"]} Protect Promise फ़ीस अलग</small>')
         if name in pins and seen[-1].endswith("pid=" + pins[name][2]):
             quote = (f'<strong>{pins[name][1]}</strong><details><summary>सामान्य लिस्टिंग</summary>'
                      + quote + '</details>')
+        if (entry and entry["fee"] is not None and not entry["notify"] and name == "Lava Bold N2 Lite"
+                and (name not in pins or pins[name][0] == entry["amount"])):
+            subtotal = entry["amount"] + entry["fee"]
+            if subtotal < 10000:
+                quote += (f'<br><small>सामान्य लिस्टिंग में ₹{entry["fee"]} फ़ीस जोड़कर {rupees(subtotal)}। '
+                          f'अन्य खर्च {rupees(9999-subtotal)} तक रखें।</small>')
         rows.append((f'<a href="{escape(links[name])}">{escape(name)}</a><br><small>{seen[1]}/{seen[2]} GB</small>',
                      f'<strong>{role}</strong><br>{main}' + (f'<br><small>चार्जर: {charger}</small>' if charger else ""), quote))
     return ('<style>#top-picks .cw-dated-store{display:block}#top-picks .cw-pick .cw-dated-store{display:inline-block}</style>'
@@ -117,7 +131,7 @@ def buy_or_wait() -> str:
     dearer = sum(r["now"] > r["launch"] for r in moves)
     first = f"ऊपर के तीनों 4G फ़ोन के दाम {day(days[0], True)} से {day(days[-1], True)} की हमारी जाँचों में एक जैसे रहे। " if steady and len(series) == 3 and len(days) >= 2 else ""
     return ('<section class="cwq" id="buy-or-wait"><h2>फ़ोन अभी लें या सेल का इंतज़ार करें?</h2>'
-            f"<p><strong>फ़ोन की ज़रूरत अभी है तो ले लें।</strong> {first}जल्दी नहीं है और आपके पास छूट वाला बैंक कार्ड है, तो सेल में आख़िरी रकम मिलाकर देखें।</p>"
+            f"<p><strong>ज़रूरत अभी है तो स्टॉक और फ़ीस समेत कुल खर्च देखकर ही लें।</strong> {first}जल्दी नहीं है और आपके पास छूट वाला बैंक कार्ड है, तो सेल में आख़िरी रकम मिलाकर देखें।</p>"
             f'<p>5G फ़ोन के जल्द ₹10,000 से नीचे आने के भरोसे न रुकें: हमने {len(moves)} फ़ोन के लॉन्च और अब के दाम मिलाए, उनमें {dearer} महँगे हो गए। <a href="/hi/guides/phone-price-now-or-wait/">किस फ़ोन का दाम कितना बढ़ा, देखें</a></p></section>')
 
 

@@ -313,7 +313,12 @@ def clean(raw, at):
     return dict(day=str(day), pin=PIN, state=status, attempts=n, stores=stores, history=history)
 
 
-def restore(path, at, reader=read_json, seed=Path(__file__).with_name("six_guide_receipt_seed.json")):
+def read_published_receipt(url):
+    """Read the static Pages file with the same headers as the release monitor."""
+    return read_json(url, {"User-Agent": "CouponWorldReleaseMonitor/1.0", "Cache-Control": "no-cache"})
+
+
+def restore(path, at, reader=read_published_receipt, seed=Path(__file__).with_name("six_guide_receipt_seed.json")):
     """Recover checked history after a cold CDN or an unrelated Pages build.
 
     The seed contains public observations from runs 52342933282 and 52390721251.
@@ -328,8 +333,8 @@ def restore(path, at, reader=read_json, seed=Path(__file__).with_name("six_guide
     ):
         try:
             receipt = clean(load(), at)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError):
-            print("SIX_GUIDE_WATCH snapshot unavailable", source)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            print("SIX_GUIDE_WATCH snapshot unavailable", source, type(exc).__name__, getattr(exc, "code", ""))
             continue
         if not receipt:
             continue
@@ -461,7 +466,7 @@ def apply_budget(markup, receipt, at):
                             target.name + " · " + label + "</summary>" + m.group() + "</details>",
                             markup, count=1, flags=re.S)
         else:
-            label = f'{source} · ₹{int(amount):,} · बजट में रहने के लिए अतिरिक्त खर्च ₹{9999-int(amount):,} तक रखें।'
+            label = f'{source} · ₹{int(amount):,} · बजट में रहने के लिए फ़ीस समेत अतिरिक्त खर्च ₹{9999-int(amount):,} तक रखें।'
             markup = markup.replace(article, article + '<p><strong>' + label + '</strong></p>', 1)
     if rows:
         markup = markup.replace("नीचे तीन 4G फ़ोन बजट के अंदर हैं और एक 5G फ़ोन थोड़ा ऊपर।",
@@ -500,11 +505,11 @@ def render(receipt, topic, hi, at):
     if not blocks:
         return ""
     title = "PIN 110001 के लिए दर्ज दाम और स्टॉक" if hi else "Prices and stock observed for PIN 110001"
-    hint = ("QuickCommerce से मिले दाम हैं। बैंक ऑफ़र, एक्सचेंज और डिलीवरी अलग हैं। अपने PIN पर दुकान में दोबारा जाँचें।" if hi else
-            "QuickCommerce observations. Bank offers, trade-ins and delivery are separate. Recheck at the store for your PIN.")
+    hint = ("QuickCommerce से मिले दाम हैं। बैंक ऑफ़र, एक्सचेंज, फ़ीस और डिलीवरी अलग हैं। अपने PIN पर दुकान में दोबारा जाँचें।" if hi else
+            "QuickCommerce observations. Bank offers, trade-ins, fees and delivery are separate. Recheck at the store for your PIN.")
     if topic == "budget":
         picks = [label for label, v in prices.items() if min(v) < 10000]
-        hint += (" ₹10,000 से नीचे मिले फ़ोन दाम — " + ", ".join(picks) + "। चार्जर और डिलीवरी कुल खर्च में जोड़ें।"
+        hint += (" ₹10,000 से नीचे मिले फ़ोन दाम — " + ", ".join(picks) + "। चार्जर, फ़ीस और डिलीवरी कुल खर्च में जोड़ें।"
                  if picks else " इन जाँचों में ₹10,000 से कम का उपलब्ध विकल्प नहीं मिला।")
     return ('<details id="six-guide-check" class="cw-history"><summary>' + title + '</summary><p>'
             + escape(hint) + "</p>" + "".join(blocks) + "</details>")

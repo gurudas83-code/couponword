@@ -7,7 +7,10 @@ from time import sleep
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from guide_daily import DATA, ROUTES
+if __package__:
+    from .guide_daily import DATA, ROUTES
+else:
+    from guide_daily import DATA, ROUTES
 
 ORIGIN = "https://coupon-world.in/"
 ROOT = Path("public")
@@ -51,7 +54,7 @@ def verify(fetch):
             url = ORIGIN + route
             try:
                 # Use a release-specific cache key, as for the other Pages checks.
-                body = fetch(f"{url}?run={release}-{attempt}")
+                body = fetch(f"{url}?run={release}-{attempt}" if attempt % 2 == 0 else url)
                 issue = compare(route, expected, body)
             except HTTPError as exc:
                 issue = f"HTTP {exc.code}"

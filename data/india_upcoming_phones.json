@@ -213,22 +213,44 @@
       ]
     },
     {
+      "model_key": "redmi|a8 pro 5g",
+      "name": "Redmi A8 Pro 5G",
+      "brand": "Redmi",
+      "launch_date": "2027-01-11",
+      "launch_label": "India launch 11 Jan 2027",
+      "launch_window": "11 Jan 2027",
+      "summary": "A new 5G phone in the Redmi A series. Xiaomi India's launch page gives 11 January and shows the phone in purple, green and black.",
+      "confirmed": [
+        ["Launch date", "11 Jan 2027"],
+        ["Network", "5G"],
+        ["Colours shown", "Purple, Green, Black"]
+      ],
+      "pending": "Xiaomi India's launch page does not state the processor, display, cameras, battery size or memory options yet.",
+      "unknown": ["Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "sources": [
+        ["Xiaomi India Redmi A8 Pro 5G launch page (official)", "https://www.mi.com/in/event/redmi-a8-pro-5g/"],
+        ["Xiaomi India phones page, launch date (official)", "https://www.mi.com/in/phone/"]
+      ]
+    },
+    {
       "model_key": "oppo|reno17",
       "name": "OPPO Reno17",
       "brand": "OPPO",
-      "launch_label": "India launch date not announced yet",
-      "launch_window": "Date not announced",
-      "summary": "OPPO India has opened pre-booking for the Reno17 Series and shown the design of the Reno17. It has not announced the launch date yet.",
+      "launch_date": "2027-01-07",
+      "launch_label": "India launch 7 Jan 2027",
+      "launch_window": "7 Jan 2027",
+      "summary": "OPPO India has opened pre-booking for the Reno17 Series and shown the design of the Reno17. The Reno17 Series launches in India on 7 January 2027.",
       "confirmed": [
-        ["India launch", "Confirmed; date not announced"],
+        ["Launch date", "7 Jan 2027"],
         ["Colours", "Wonder Blue, Moonlight White, Cozy Brown"],
         ["Water and dust rating", "IP66, IP68, IP69 and IP69K, stated for the Reno17 Series"],
         ["Frame", "Aluminium"],
         ["Pre-booking", "Open on the OPPO India store and Amazon"]
       ],
-      "pending": "OPPO India has not published the launch date, processor, cameras, battery or memory options yet. Amazon's pre-reservation window is reported to stay open until 7 January 2027, which is not an announced launch date.",
-      "unknown": ["India launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "pending": "OPPO India's pages we read do not state the processor, cameras, battery or memory options yet.",
+      "unknown": ["Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
       "sources": [
+        ["OPPO India homepage, Reno17 Series launch date (official)", "https://www.oppo.com/in/"],
         ["OPPO India Reno17 Series launch page (official)", "https://www.oppo.com/in/store/events/reno17_series_launch"],
         ["OPPO India Reno17 Series pre-launch pack terms (official)", "https://www.oppo.com/in/store/events/terms-and-conditions-of-reno17-series-5g-privilege-pack"],
         ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"],
@@ -239,17 +261,19 @@
       "model_key": "oppo|reno17c",
       "name": "OPPO Reno17c",
       "brand": "OPPO",
-      "launch_label": "India launch date not announced yet",
-      "launch_window": "Date not announced",
-      "summary": "The second phone in OPPO's Reno17 Series for India. OPPO has shown its Wonder Blue version with a 3D floating cat design, but has not announced the launch date yet.",
+      "launch_date": "2027-01-07",
+      "launch_label": "India launch 7 Jan 2027",
+      "launch_window": "7 Jan 2027",
+      "summary": "The second phone in OPPO's Reno17 Series for India. OPPO has shown its Wonder Blue version with a 3D floating cat design. The Reno17 Series launches in India on 7 January 2027.",
       "confirmed": [
-        ["India launch", "Confirmed as part of the Reno17 Series; date not announced"],
+        ["Launch date", "7 Jan 2027, as part of the Reno17 Series"],
         ["Colour shown", "Wonder Blue, with a 3D floating cat design"],
         ["Pre-booking", "Open for the Reno17 Series on the OPPO India store and Amazon"]
       ],
-      "pending": "OPPO India has not published the launch date, processor, cameras, battery or memory options yet. Amazon's pre-reservation window is reported to stay open until 7 January 2027, which is not an announced launch date.",
-      "unknown": ["Water and dust rating for this model", "India launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "pending": "OPPO India's pages we read do not state the processor, cameras, battery or memory options yet.",
+      "unknown": ["Water and dust rating for this model", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
       "sources": [
+        ["OPPO India homepage, Reno17 Series launch date (official)", "https://www.oppo.com/in/"],
         ["OPPO India Reno17 Series launch page (official)", "https://www.oppo.com/in/store/events/reno17_series_launch"],
         ["OPPO India Reno17 Series pre-launch pack terms (official)", "https://www.oppo.com/in/store/events/terms-and-conditions-of-reno17-series-5g-privilege-pack"],
         ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"],
