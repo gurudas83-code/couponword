@@ -1039,6 +1039,10 @@
   "Lava Virat V1 Pro 5G": {
    "checked": "2026-12-27",
    "note": "lavamobiles.com did not open; the Flipkart listing says only quick charging and gives no watts"
+  },
+  "itel A300+": {
+   "checked": "2026-12-31",
+   "note": "itel's specification page does not state the refresh rate and gives only the 18 W charger rating, not the phone's charging watts; the Amazon listing was not readable"
   }
  }
 }

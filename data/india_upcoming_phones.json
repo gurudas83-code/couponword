@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-30",
+  "reviewed_on": "2026-12-31",
   "rules": "List a phone only when its manufacturer has confirmed an India launch. 'confirmed' holds only details the manufacturer has confirmed for India. 'global_specs' holds the manufacturer's own published specs for the already-launched global or China model, always labelled as such, because the India model can differ. Price and stock stay 'To be provided soon' until the India launch and a matching in-stock listing are verified. Never add prices, rumours or tipped dates.",
   "news_rules": "Launch news and leaks, shown in their own section and always labelled 'not confirmed'. One short item per phone: phone, kind (Leak, Teaser or Report), text, source (outlet, page), published (the report's date). Only what a named outlet's page says, opened on the day it is added. No price, no buy link, no specification as a fact. Say so when reports disagree. An item leaves by itself after 45 days, or once the phone joins 'models' with a maker-confirmed India launch.",
   "news": [
@@ -316,24 +316,28 @@
       "launch_date": "2027-01-07",
       "launch_label": "India launch 7 Jan 2027",
       "launch_window": "7 Jan 2027",
-      "summary": "OPPO India has opened pre-booking for the Reno17 Series and shown the design of the Reno17. The Reno17 Series launches in India on 7 January 2027.",
+      "summary": "OPPO India has opened pre-booking for the Reno17 Series and shown the design and cameras of the Reno17. The Reno17 Series launches in India on 7 January 2027.",
       "confirmed": [
         ["Launch date", "7 Jan 2027"],
         ["Colours", "Wonder Blue, Moonlight White, Cozy Brown"],
         ["Water and dust rating", "IP66, IP68, IP69 and IP69K, stated for the Reno17 Series"],
         ["Frame", "Aluminium"],
-        ["Shown for the Reno17 Series", "50 MP 3.5x telephoto camera, 4K 60 fps HDR video and ColorOS 17; OPPO has not said which of the two phones has which"],
+        ["Rear cameras", "50 MP Sony LYT-600 main with OIS + 50 MP 3.5x telephoto with OIS + 50 MP ultrawide (116°)"],
+        ["Front camera", "50 MP ultrawide (100°) with autofocus"],
+        ["Video", "4K 60 fps HDR"],
+        ["Software", "ColorOS 17, shown for the Reno17 Series"],
         ["Pre-booking", "Open on the OPPO India store and Amazon"]
       ],
-      "pending": "OPPO India's pages we read do not state the processor, cameras, battery or memory options yet.",
-      "unknown": ["Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "pending": "OPPO India's pages we read do not state the processor, screen, battery or memory options yet.",
+      "unknown": ["Processor", "Display", "Battery and charging", "India RAM / storage options", "India price"],
       "sources": [
         ["OPPO India homepage, Reno17 Series launch date (official)", "https://www.oppo.com/in/"],
         ["OPPO India Reno17 Series launch page (official)", "https://www.oppo.com/in/store/events/reno17_series_launch"],
         ["OPPO India Reno17 Series pre-launch pack terms (official)", "https://www.oppo.com/in/store/events/terms-and-conditions-of-reno17-series-5g-privilege-pack"],
         ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"],
         ["Reno17 Series pre-reservation on Amazon (report)", "https://gadgets.beebom.com/news/oppo-reno-17-reno-17c-launch-date-in-india-revealed"],
-        ["OPPO India's Reno17 Series camera and software teasers (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/oppo-reno17-series-india-launch-officially-confirmed-for-january-7th-2027-50mp-3-5x-telephoto-camera-4k-60fps-hdr-video-recording-and-more-teased/"]
+        ["OPPO India's Reno17 Series camera and software teasers (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/oppo-reno17-series-india-launch-officially-confirmed-for-january-7th-2027-50mp-3-5x-telephoto-camera-4k-60fps-hdr-video-recording-and-more-teased/"],
+        ["OPPO's confirmed Reno17 and Reno17c cameras (report)", "https://www.mymobileindia.com/oppo-reno-17-reno-17c-india-launch-on-january-7-50mp-telephoto-cameras-ai-photography-features-confirmed/"]
       ]
     },
     {
@@ -347,18 +351,21 @@
       "confirmed": [
         ["Launch date", "7 Jan 2027, as part of the Reno17 Series"],
         ["Colour shown", "Wonder Blue, with a 3D floating cat design"],
-        ["Shown for the Reno17 Series", "50 MP 3.5x telephoto camera, 4K 60 fps HDR video and ColorOS 17; OPPO has not said which of the two phones has which"],
+        ["Rear cameras", "50 MP main + 50 MP 3.5x telephoto + 8 MP ultrawide (116°)"],
+        ["Front camera", "50 MP ultrawide (100°) with autofocus"],
+        ["Shown for the Reno17 Series", "4K 60 fps HDR video and ColorOS 17; OPPO has not said whether both phones have them"],
         ["Pre-booking", "Open for the Reno17 Series on the OPPO India store and Amazon"]
       ],
-      "pending": "OPPO India's pages we read do not state the processor, cameras, battery or memory options yet.",
-      "unknown": ["Water and dust rating for this model", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "pending": "OPPO India's pages we read do not state the processor, screen, battery or memory options yet.",
+      "unknown": ["Water and dust rating for this model", "Processor", "Display", "Battery and charging", "India RAM / storage options", "India price"],
       "sources": [
         ["OPPO India homepage, Reno17 Series launch date (official)", "https://www.oppo.com/in/"],
         ["OPPO India Reno17 Series launch page (official)", "https://www.oppo.com/in/store/events/reno17_series_launch"],
         ["OPPO India Reno17 Series pre-launch pack terms (official)", "https://www.oppo.com/in/store/events/terms-and-conditions-of-reno17-series-5g-privilege-pack"],
         ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"],
         ["Reno17 Series pre-reservation on Amazon (report)", "https://gadgets.beebom.com/news/oppo-reno-17-reno-17c-launch-date-in-india-revealed"],
-        ["OPPO India's Reno17 Series camera and software teasers (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/oppo-reno17-series-india-launch-officially-confirmed-for-january-7th-2027-50mp-3-5x-telephoto-camera-4k-60fps-hdr-video-recording-and-more-teased/"]
+        ["OPPO India's Reno17 Series camera and software teasers (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/oppo-reno17-series-india-launch-officially-confirmed-for-january-7th-2027-50mp-3-5x-telephoto-camera-4k-60fps-hdr-video-recording-and-more-teased/"],
+        ["OPPO's confirmed Reno17 and Reno17c cameras (report)", "https://www.mymobileindia.com/oppo-reno-17-reno-17c-india-launch-on-january-7-50mp-telephoto-cameras-ai-photography-features-confirmed/"]
       ]
     },
     {
@@ -392,19 +399,27 @@
       "model_key": "vivo|t6 lite 5g",
       "name": "vivo T6 Lite 5G",
       "brand": "vivo",
-      "launch_label": "India launch date not announced yet",
-      "launch_window": "Date not announced",
-      "summary": "A new 5G phone in vivo's T series with a 6500 mAh battery. A Flipkart page says it is coming to India soon. vivo has not announced the launch date yet.",
+      "launch_date": "2027-01-05",
+      "launch_label": "India launch 5 Jan 2027",
+      "launch_window": "5 Jan 2027",
+      "summary": "A new 5G phone in vivo's T series with a 6500 mAh battery, 44 W charging and a 120 Hz screen. Its Flipkart page gives the India launch as 5 January 2027 at 12 noon.",
       "confirmed": [
-        ["India launch", "Confirmed; date not announced"],
+        ["Launch date", "5 Jan 2027, 12 noon"],
+        ["Display", "120 Hz, 1200 nits (size not stated yet)"],
+        ["Main camera", "50 MP"],
         ["Battery", "6500 mAh"],
+        ["Charging", "44 W wired, with reverse charging"],
+        ["Water and dust rating", "IP65"],
         ["Network", "5G"],
         ["Software", "OriginOS"],
+        ["Colours", "Wave Blue, Twilight Shadow"],
         ["Where to buy", "Flipkart"]
       ],
-      "pending": "vivo has not published the launch date, processor, screen, camera details or memory options yet.",
-      "unknown": ["India launch date", "Processor", "Display and cameras", "Charging speed", "India RAM / storage options", "India price"],
+      "pending": "The processor, screen size, front camera and memory options are not confirmed yet.",
+      "unknown": ["Processor", "Screen size and resolution", "Front camera", "India RAM / storage options", "India price"],
       "sources": [
+        ["vivo India T6 Lite 5G launch page (official)", "https://shop.vivo.com/in/sp/vivo_t6lite_5g_launch"],
+        ["Flipkart page with the launch date, charging, screen and colours (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/vivo-t6-lite-5g-confirmed-to-launch-in-india-on-5th-january-key-details-officially-teased/"],
         ["vivo T6 Lite 5G India launch teaser (report)", "https://www.91mobiles.com/hub/vivo-t6-lite-india-launch-6500mah-battery/"],
         ["Flipkart page with the battery and software (report)", "https://www.mymobileindia.com/vivo-t6-lite-5g-india-launch-teased-via-flipkart-microsite-6500mah-battery-and-design-revealed/"]
       ]
@@ -420,11 +435,13 @@
         ["India launch", "Confirmed; date not announced"],
         ["Colours", "Ultra Red, Ultra Silver"],
         ["Cooling", "Built-in fan"],
-        ["Frame", "Metal"]
+        ["Frame", "Metal"],
+        ["Gaming", "Up to 185 fps, as claimed by realme"]
       ],
       "pending": "realme India has not published the launch date, processor, cameras, battery or memory options yet.",
       "unknown": ["India launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
       "sources": [
+        ["realme India 17 Ultra coming soon page (official)", "https://event.realme.com/in/realme-17-ultra-new-launch"],
         ["realme India website, New Launch menu (official)", "https://www.realme.com/in/"],
         ["realme 17 Ultra India design teaser (report)", "https://www.fonearena.com/blog/498786/realme-17-ultra-active-cooling-fan-design-teaser-india.html"],
         ["realme 17 Ultra India launch confirmed (report)", "https://www.91mobiles.com/hub/realme-17-ultra-india-launch-confirmed/"]
