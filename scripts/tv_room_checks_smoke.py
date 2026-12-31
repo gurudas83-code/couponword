@@ -228,5 +228,31 @@ def check_six_guides(page, url, width):
     page.locator("#cw-budget").fill("1")
     assert page.locator("#compare-result").is_visible()
     assert page.locator("#cw-listings a").count() == 0
-    print(f"PASS {width}px 16 calculator cases, guide destinations and opt-in attribution link")
+    page.goto(url + "tvs/tv-size-calculator/", wait_until="domcontentloaded")
+    assert page.locator("#recommended").inner_text() == "55-inch"
+    assert page.locator('[data-reference-angle="30"]').inner_text() == "59.0 in"
+    assert page.locator('[data-reference-angle="40"]').inner_text() == "80.2 in"
+    page.locator("#distance").fill("10")
+    assert page.locator("#recommended").inner_text() == "65-inch"
+    assert page.locator('[data-reference-angle="30"]').inner_text() == "73.8 in"
+    assert page.locator('[data-reference-angle="40"]').inner_text() == "100.2 in"
+    page.locator("#distance").fill("")
+    assert page.locator('[data-reference-angle="30"]').inner_text() == "—"
+    assert page.locator('[data-reference-angle="40"]').inner_text() == "—"
+    page.locator("#distance").fill("8")
+    assert page.locator('[data-reference-angle="30"]').inner_text() == "59.0 in"
+    print(f"PASS {width}px bilingual calculator reference angles, 16 guide cases, destinations and opt-in attribution link")
+    for route, heading in (("accessories/apple-20w-usb-c-adapter/", "Keep your current charger or upgrade?"),
+                           ("accessories/xiaomi-power-bank-4i-20000-33w/", "What will fit in your bag?")):
+        page.goto(url + route, wait_until="domcontentloaded")
+        assert page.get_by_role("heading", name=heading, exact=True).is_visible(), route
+        assert page.locator("h1").count() == 1
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, (route, width)
+    page.goto(url + "hi/", wait_until="domcontentloaded")
+    assert page.locator("#hi-home-decisions a").count() == 4
+    assert page.locator("#hi-home-decisions").is_visible()
+    assert page.locator("a.hb-tap").count() == 8
+    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
+    print(f"PASS {width}px four indexed-page buyer modules")
+
     print(f"PASS {width}px guide costs, aliases, box provenance, deep links and TV alternatives")
