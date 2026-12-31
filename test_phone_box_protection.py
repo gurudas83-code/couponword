@@ -33,6 +33,19 @@ class BuyerExtrasTests(unittest.TestCase):
             self.assertEqual(_rating(cards), ((), None))
             self.assertIn("No exact IP rating verified", _block(cards, None, 0))
 
+    def test_exact_p4_lite_and_x7_pro_box_notes(self):
+        from python.phone_box_protection import DATA
+        manifest = json.loads(DATA.read_text(encoding="utf-8"))
+        self.assertEqual(manifest["poco|x7 pro"], manifest["poco|x7 pro 5g"])
+        for lang in (0, 1):
+            realme = _block([], manifest["realme|p4 lite 5g"], lang)
+            poco = _block([], manifest["poco|x7 pro"], lang)
+            self.assertIn("realme-p4-lite-5g/specs", realme)
+            self.assertIn("itm83a82908d7dbb", poco)
+            self.assertIn("90 W", poco)
+            self.assertNotIn("15 W charger", realme)
+            self.assertNotIn("15 W चार्जर", realme)
+
     def test_scoped_build_works_in_both_languages_without_new_routes(self):
         with TemporaryDirectory() as d:
             root = Path(d)

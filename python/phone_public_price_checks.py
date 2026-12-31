@@ -46,6 +46,8 @@ RECHECKED |= dict.fromkeys((
     'vivo|t5x 5g', 'vivo|v70 fe', 'vivo|v80', 'vivo|x fold6', 'vivo|x500 pro max', 'xiaomi redmi|redmi 17 5g',
     'xiaomi redmi|redmi note 17 5g', 'samsung|galaxy m14 4g', 'oppo|a38', 'infinix|smart 8 128gb', 'oppo|a17',
 ), "2026-12-28")
+# Same exact Bling Black 4/128 listing rechecked in guide_price_history on 31 Dec.
+RECHECKED |= dict.fromkeys(("samsung|galaxy f16 5g", "poco|m7 pro", "page|moto-g37-power", "page|redmi-a7-pro-5g", "lava|bold n2 5g"), "2026-12-31")
 # Galaxy A17 5G: Flipkart listed none on 25 Dec 2026, so its 21 Dec amount was removed.
 
 
@@ -138,7 +140,7 @@ CATALOGUE_CHECKS = {
     'iqoo|z11 lite 5g': (16829, 4, 64, 'Solar Flame', 'MOBHRXY3KHERCRN7'),
     'lava|blaze duo 3': (24999, 6, 128, 'Moonlight Black', 'MOBHKSAQRVSJWSHT'),
     'lava|bold n2': (10849, 4, 64, 'Indus Black', 'MOBHR9MQ83TBNHYJ'),
-    'lava|bold n2 5g': (14479, 4, 64, 'Billionaire Blue', 'MOBHZ8RGXVQSXUZF'),
+    'lava|bold n2 5g': (15989, 4, 64, 'Billionaire Blue', 'MOBHZ8RGXVQSXUZF'),
     'lava|bold n2 lite': (9299, 3, 64, 'Nilgiri Blue', 'MOBHNSAGMSGG9AN2'),
     'lava|virat v1': (10499, 4, 64, 'Himalayan Silver', 'MOBHZ7KNHMYUSZBW'),
     'lava|virat v1 5g': (13499, 4, 64, 'Sonar Gold', 'MOBHZGPPZAGBEKG3'),
@@ -159,7 +161,7 @@ CATALOGUE_CHECKS = {
     'page|mivi-one-5g': (14999, 4, 128, 'Green', 'MOBHR3ZPGHBTGAUG'),
     'page|moto-g37-power': (21999, 4, 128, 'PANTONE Capri', 'MOBHHVFYHG7QUTDZ'),
     'page|realme-14x-5g': (14999, 6, 128, 'Crystal Black', 'MOBH6YGY3S7ZQHHF'),
-    'page|redmi-a7-pro-5g': (14743, 4, 64, 'Sunset Orange', 'MOBHMJZYNVJ7T2GB'),
+    'page|redmi-a7-pro-5g': (14750, 4, 64, 'Sunset Orange', 'MOBHMJZYNVJ7T2GB'),
     'poco|c85 5g': (16320, 4, 128, 'Power Black', 'MOBHMGG5DNYPWU9Q'),
     'poco|m7 5g': (12499, 6, 128, 'Satin Black', 'MOBH9HFJYHYGC9DB'),
     'poco|m7 pro': (14999, 6, 128, 'Lunar Dust', 'MOBH7443YUP5EJXZ'),
@@ -174,7 +176,7 @@ CATALOGUE_CHECKS = {
     'samsung|galaxy a16 5g': (13047, 6, 128, 'Light Green', 'MOBH92AD5DJ3RM6B'),
     'samsung|galaxy a55 5g': (31999, 12, 256, 'Awesome Navy', 'MOBGYT2HY8JZCSPW'),
     'samsung|galaxy f05': (6499, 4, 64, 'Twilight Blue', 'MOBH4GTXZ9ZRQ3SU'),
-    'samsung|galaxy f16 5g': (12499, 4, 128, 'Bling Black', 'MOBH9ASGZWYBDPUD'),
+    'samsung|galaxy f16 5g': (15999, 4, 128, 'Bling Black', 'MOBH9ASGZWYBDPUD'),
     'samsung|galaxy m04': (10399, 4, 128, 'Dark Blue', 'MOBGMB5DNAGA9FTR'),
     'samsung|galaxy m14 4g': (7125, 4, 64, 'Arctic Blue', 'MOBGYYZJ8ZUBWGJH'),
     'realme|c61 6gb ram': (7249, 4, 64, 'Marble Black', 'MOBHFRKRAHPWY9JA'),

@@ -33,6 +33,15 @@ class PriceRecheckDay(unittest.TestCase):
         self.assertEqual([(r[0], r[1]["observed_at"][:10]) for r in rows], [(34188.0, "2026-12-28")])
         self.assertIsNone(recheck_of("MOBUNKNOWN"))
 
+    def test_f16_price_matches_latest_exact_guide_observation(self):
+        from python.phone_detail_prices import DIRECT_RECHECKS
+        data = json.loads((Path(__file__).resolve().parent / "data/guide_price_history.json").read_text())
+        history = next(row for row in data["series"] if row.get("id") == "MOBH9ASGZWYBDPUD")
+        day = max(history["seen"])
+        self.assertEqual(recheck_of(history["id"]), (history["seen"][day], day))
+        exact = DIRECT_RECHECKS["samsung-galaxy-f16-5g"]
+        self.assertEqual((exact[1], exact[3]), (history["seen"][day], day))
+
     @unittest.skipUnless(KNOWN.is_file(), "build public/ first")
     def test_no_older_amount_survives_for_a_sold_out_phone(self):
         for phone in json.loads(KNOWN.read_text("utf-8"))["phones"]:
