@@ -1,10 +1,10 @@
-name: Six-hour mobile source, link and answer integrity
+name: Daily mobile source, link and answer integrity
 
 on:
-  # 07:09, 13:09, 19:09 and 01:09 India Standard Time.
+  # Once a day, 13:09 India Standard Time.
   # GitHub scheduled jobs can be delayed; this is NOT a real-time merchant feed.
   schedule:
-    - cron: "39 1,7,13,19 * * *"
+    - cron: "39 7 * * *"
   workflow_dispatch:
   push:
     branches: [main]
