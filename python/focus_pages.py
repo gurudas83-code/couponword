@@ -311,6 +311,7 @@ def _say_once(markup: str, hi: bool) -> str:
 VOLT = 3.87
 # Average draw in watts: browsing from the page's own lab table, the rest rough, as its calculator says.
 USES = (("इंटरनेट चलाना (Wi-Fi)", .93, 1.31), ("वीडियो देखना", 1.0, 1.8), ("Maps से रास्ता देखना", 1.5, 3.0), ("भारी गेम", 3.0, 6.0))
+USES_EN = ("Browsing on Wi-Fi", "Watching video", "Maps navigation", "Heavy games")
 
 
 def hours(mah: int, low: float, high: float) -> str:
@@ -334,7 +335,23 @@ def battery(root: Path) -> None:
     markup = swap(markup, "6,000 mAh या उससे ज़्यादा बैटरी वाले फोन", "6,000 mAh या उससे ज़्यादा बैटरी वाले कुछ फोन")
     # Month-old store prices for unrelated phones do not belong in a battery explainer.
     markup = re.sub(r'<section class="budget-lanes".*?</section>', "", markup, count=1, flags=re.S)
-    path.write_text(after_h1(reviewed(retitle(markup, title, description, h1), True), _block("सीधा जवाब", body)), "utf-8")
+    path.write_text(after_h1(reviewed(retitle(markup, title, description, h1), True, "2026-12-31"), _block("सीधा जवाब", body)), "utf-8")
+    battery_english(root)
+
+
+def battery_english(root: Path) -> None:
+    path = _file(root, "/seo/battery-mah-vs-real-runtime.html")
+    markup = path.read_text("utf-8")
+    said = lambda mah, use: hours(mah, *use[1:]).replace(" घंटे", " hours")
+    sizes = (5000, 6000, 7000)
+    title, h1 = "How many hours does a 5000 mAh battery last? 6000 and 7000 too", "How many hours does a 5000 mAh battery last?"
+    description = "About 15 to 21 hours of nonstop browsing, or 3 to 6 hours of heavy games. Compare 6000 and 7000 mAh, see lab tests and fix a battery that drains fast."
+    body = (f"<p><strong>About {said(5000, USES[0])} of nonstop browsing, or {said(5000, USES[3])} of heavy games.</strong> On an ordinary day the phone spends most of its time in your pocket, so one charge usually covers the day.</p>"
+            + _table(["Use", *(f"{s} mAh" for s in sizes)], [[name, *(said(s, use) for s in sizes)] for name, use in zip(USES_EN, USES)], "How long a battery lasts")
+            + "<p>The first row uses the power draw measured on six phones in a lab test, and the same draw for 6000 and 7000 mAh. The other rows are rough estimates, not tests. Hours are nonstop use from full to empty.</p>"
+            "<h3>5000 or 6000 mAh: which should you buy?</h3><p>If the phones are alike, 6000 mAh lasts about 20% longer. Between different phones it can go the other way: in the test below, the 5,000 mAh Galaxy A56 slightly outlasted the 6,000 mAh POCO X7 Pro. So look for a battery test of the exact model.</p>")
+    markup = re.sub(r'<section class="budget-lanes".*?</section>', "", markup, count=1, flags=re.S)
+    path.write_text(after_h1(reviewed(retitle(markup, title, description, h1), False, "2026-12-31"), _block("Short answer", body)), "utf-8")
 
 
 # --- links from the two home pages ------------------------------------------
