@@ -184,8 +184,8 @@ def picks_html(ranked, *, name, phone_url, hi: bool) -> str:
             f'<p>{escape(why[n])}</p><p><strong>{"न लें अगर" if hi else "Skip it if"}</strong> {escape(skip[n])}</p>'
             f'<p><strong>{"असली खर्च:" if hi else "Real cost:"}</strong> {escape(charger[n])}</p></article>')
     head = "₹30,000 से कम में हमारी 5 पसंद" if hi else "Our five picks under ₹30,000"
-    note = ("हर फ़ोन अलग ज़रूरत के लिए है। हमने इन्हें ख़ुद चलाकर नहीं देखा; पसंद कंपनी के बताए स्पेक्स से है। "
+    note = ("हर फ़ोन अलग ज़रूरत के लिए है। हमने इन्हें ख़ुद चलाकर नहीं देखा; पसंद कंपनी के बताए स्पेक्स से है; जहाँ कंपनी चुप है, वहाँ 91mobiles जैसी साइट से। "
             "जहाँ दाम नहीं लिखा, वहाँ लिंक से आज का दाम देखें और ₹30,000 से कम हो तभी लें।" if hi else
-            "Each one suits a different need. We have not used these phones ourselves; the picks come from the makers’ specifications. "
+            "Each one suits a different need. We have not used these phones ourselves; the picks come from the makers’ specifications, or from sites such as 91mobiles where a maker is silent. "
             "Where no amount is shown, open the link for today’s price and make sure it is still under ₹30,000.")
     return CSS + f'<section id="top-picks"><h2>{head}</h2><p>{note}</p>{"".join(cards)}</section>'

@@ -287,16 +287,21 @@ def short_refresh(row, lang):
     hz = native_refresh(row)
     if hz:
         return f"{hz} Hz"
-    if not value:
-        return ""
     if row.get("code") == "QA55QN90FAULXL":
-        return T(lang, "Native rate unconfirmed; retailer lists 120 Hz",
-                 "नेटिव रेट की पुष्टि बाकी; रिटेलर पर 120 Hz")
+        return T(lang, "120 Hz (store listing)", "120 Hz (दुकान की लिस्टिंग)")
     rate = re.match(r"^(\d+ Hz)", value)
     if rate:
-        return T(lang, f"{rate[1]} from retailer listings; native rate unconfirmed",
-                 f"रिटेलर पर {rate[1]}; नेटिव रेट की पुष्टि बाकी")
-    return T(lang, "Native rate unconfirmed; see source", "नेटिव रेट की पुष्टि बाकी; स्रोत देखें")
+        return T(lang, f"{rate[1]} (store listing)", f"{rate[1]} (दुकान की लिस्टिंग)")
+    # The model page already records a rate and its source; show the same figure here.
+    from python.tv_facts_page import facts
+    known = (facts().get(row.get("code")) or {}) if row.get("code") else {}
+    if known.get("hz") and not known.get("hzc"):
+        if known.get("hzn") == "upto":
+            return T(lang, f'Up to {known["hz"]} Hz', f'{known["hz"]} Hz तक')
+        if known["kind"] == "maker" and known.get("hzn") != "listing":
+            return f'{known["hz"]} Hz'
+        return T(lang, f'{known["hz"]} Hz (store listing)', f'{known["hz"]} Hz (दुकान की लिस्टिंग)')
+    return "" if not value else T(lang, "Native rate unconfirmed; see source", "नेटिव रेट की पुष्टि बाकी; स्रोत देखें")
 
 
 def card(row, index, lang="en", *, show_store_notes=False):

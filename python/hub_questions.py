@@ -173,7 +173,7 @@ def tv(pg: Page, size: int) -> list[tuple[str, str]]:
         out += [("Can I get a 43-inch TV under ₹20,000?", have_tv(pg, rows, 20000) + " A lower price in a sale is possible. Check the panel, HDMI ports and warranty before you buy an unfamiliar brand."),
                 ("Is a 43-inch TV too small?", "Not for a bedroom or a seat 5 to 7 ft away. In a bigger hall with the sofa 8 ft or more from the wall, most people are happier with 50 or 55 inches."),
                 ("Is a 43-inch TV good for a bedroom?", "Yes. It is the easy choice when the bed is about 5 to 7 ft from the wall. Mount it a little higher than in a hall and tilt it down so you can watch lying down."),
-                ("Is a 43-inch TV good for gaming?", "For casual play, yes. Look for 4K, a game mode with low lag and three HDMI ports. The 43-inch TVs on our list are 60 Hz or slower, or the rate is not confirmed, so do not expect 120 fps."),
+                ("Is a 43-inch TV good for gaming?", "For casual play, yes. Look for 4K, a game mode with low lag and three HDMI ports. The 43-inch TVs on our list are 60 Hz or slower, so do not expect 120 fps."),
                 ("43 inch or 50 inch: which should I buy?", f"A 50-inch picture is {cm(50)[0]} × {cm(50)[1]} cm, about 35% more area. Take 50 inches if you sit 7 ft or farther and the wall has room. Stay with 43 inches for a small room or a tight cabinet."),
                 ("How wide should the table or stand be for a 43-inch TV?", f"The TV is about {w} cm wide plus the frame, so plan for 100 cm or more. Many TVs stand on two feet near the ends; check the distance between the feet in the maker’s drawing.")]
     else:

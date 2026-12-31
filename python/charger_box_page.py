@@ -25,6 +25,7 @@ from python.phone_fact_pages import CSS, NS, SITE, _cards, _shell, day, host, nu
 from python.phone_list_facts import _key
 
 ROUTE = "/guides/charger-in-box/"
+ADAPTERS = Path(__file__).resolve().parents[1] / "data/box_adapter_watts.json"
 esc = lambda v: html.escape(str(v), quote=True)
 CHARGER = re.compile(r"\b(?:adapter|adaptor|charger)\b", re.I)
 NOT_WALL = re.compile(r"data-transfer|quick switch|wireless|magsafe", re.I)
@@ -138,6 +139,11 @@ def collect(root: Path) -> list[dict]:
             add(by_key.get(key), [] if re.search(r"no charger|not included|sold separately", text, re.I) else [text],
                 [text] if re.search(r"no charger|not included|sold separately", text, re.I) else [], item.get("source_url") or item.get("source"))
     rows = [{"phone": p, "state": s, "watts": w, "source": u} for p, s, w, u in packs.values()]
+    opened = json.loads(ADAPTERS.read_text("utf-8"))["phones"]
+    for row in rows:
+        found = opened.get(row["phone"]["n"])
+        if found and row["state"] == "yes" and not row["watts"]:
+            row.update(watts=str(found["watts"]), watts_source=found["source"])
     return sorted(rows, key=lambda r: ((r["phone"].get("p") or [10 ** 9])[0], r["phone"]["n"]))
 
 
@@ -293,7 +299,7 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
             kind = (f"{num(takes)} W USB-C (PD PPS)",)
         lightning = "iPhone SE" in r["phone"]["n"] or re.search(r"iPhone 1[1-4]\b", r["phone"]["n"])
         advice = (t("20 W USB-C adapter; the cable in the box is USB-C to Lightning", "20 W USB-C अडैप्टर; डिब्बे की केबल USB-C से Lightning है") if kind and lightning else kind[0] if kind else (t(f"USB-C charger, up to {num(w)} W", f"USB-C चार्जर, {num(w)} W तक") if (w := r["phone"]["s"].get("w")) else t("USB-C charger for this phone", "इस फ़ोन का USB-C चार्जर")))
-        limit = t(f"Phone up to {num(takes)} W", f"फ़ोन {num(takes)} W तक") if takes else t("Phone limit unconfirmed", "फ़ोन की सीमा अपुष्ट")
+        limit = t(f"Phone up to {num(takes)} W", f"फ़ोन {num(takes)} W तक") if takes else (t("Google asks for a 30 W or bigger PPS charger", "Google 30 W या बड़ा PPS चार्जर माँगता है") if r["phone"]["n"] in ("Google Pixel 10", "Google Pixel 11") else t("Google asks for 45 W PPS or bigger", "Google 45 W या बड़ा PPS चार्जर माँगता है") if r["phone"]["n"] == "Google Pixel 10a" else t("Google does not publish the limit", "Google ने सीमा नहीं बताई"))
         advice = iphone_need(r["phone"]["n"], hi) or advice
         if r["phone"]["n"] in ("Nothing Phone (3a)", "Nothing Phone (3a) Pro"):
             advice += f'<br><a href="{NOTHING_FIRST}">' + t("Croma: Nothing’s first phone with a charger came later", "Croma: चार्जर वाला Nothing का पहला फ़ोन इसके बाद आया") + "</a>"
@@ -332,9 +338,14 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
     head = [t("Phone", "फ़ोन"), t("Charger in the box", "डिब्बे का चार्जर"), t("Phone accepts", "फ़ोन लेता है"), t("Price seen", "देखा गया दाम")]
     unstated = t("Yes, watts not stated", "हाँ, वॉट नहीं लिखा")
 
+    def watts_source(r):
+        url = r.get("watts_source")
+        return "" if not url else (f'<a class="cb-src" href="{esc(url)}" rel="nofollow noopener noreferrer" title="{esc(host(url))}" '
+                                   f'aria-label="{t("Adapter watts", "अडैप्टर के वॉट")}: {esc(host(url))}">{t("Watts", "वॉट")}</a>')
+
     def line(r):
         w = r["phone"]["s"].get("w")
-        return [model(r), (f'{t("Yes", "हाँ")}, {r["watts"]} W' if r["watts"] else unstated) + pack_label(r) + source(r), t(f"up to {num(w)} W", f"{num(w)} W तक") if w else "–", price_cell(r["phone"])]
+        return [model(r), (f'{t("Yes", "हाँ")}, {r["watts"]} W' if r["watts"] else unstated) + pack_label(r) + source(r) + watts_source(r), t(f"up to {num(w)} W", f"{num(w)} W तक") if w else "–", price_cell(r["phone"])]
 
     def current(r):
         phone = r["phone"]

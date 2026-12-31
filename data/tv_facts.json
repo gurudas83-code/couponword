@@ -83,7 +83,9 @@
 "vesa": "200 × 200",
 "voice": "Bixby",
 "cast": "Phone mirroring, Apple AirPlay",
-"war": 1
+"war": 1,
+"hz": 50,
+"hzn": "listing"
 },
 "UA32H4610FUXXL": {
 "src": "https://www.samsung.com/in/tvs/hd-tv/h5000-32-inch-ua32h4610fuxxl/",
@@ -1721,7 +1723,9 @@
 "voice": "Bixby, Alexa",
 "cast": "Phone mirroring, Apple AirPlay",
 "war": 2,
-"warn": 1
+"warn": 1,
+"hz": 60,
+"hzn": "listing"
 },
 "65Q6C": {
 "src": "https://www.tcl.com/in/en/tvs/65q6c",

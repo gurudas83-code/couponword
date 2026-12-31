@@ -128,6 +128,16 @@
     "value": "IP64",
     "source": "https://www.realme.com/in/realme-p4x-5g/specs",
     "checked": "2026-12-22"
+   },
+   "sec": {
+    "value": 3,
+    "source": "https://www.91mobiles.com/realme-p4x-price-in-india",
+    "checked": "2026-12-31"
+   },
+   "ois": {
+    "value": "NO",
+    "source": "https://www.91mobiles.com/realme-p4x-price-in-india",
+    "checked": "2026-12-31"
    }
   },
   "Lava Yuva 5G": {
@@ -656,6 +666,11 @@
     "value": 4,
     "source": "https://boltt.com/products/ace-5g",
     "checked": "2026-12-22"
+   },
+   "w": {
+    "value": 18,
+    "source": "https://www.91mobiles.com/boltt-ace-5g-price-in-india",
+    "checked": "2026-12-31"
    }
   },
   "Redmi A7 Pro 5G": {
@@ -740,6 +755,11 @@
     "value": "IP65",
     "source": "https://www.iqoo.com/in/products/z11-Lite-44w",
     "checked": "2026-12-24"
+   },
+   "ois": {
+    "value": "NO",
+    "source": "https://www.91mobiles.com/iqoo-z11-lite-price-in-india",
+    "checked": "2026-12-31"
    }
   },
   "iQOO Z11x": {
@@ -757,6 +777,11 @@
     "value": 4,
     "source": "https://www.iqoo.com/in/products/z11x",
     "checked": "2026-12-24"
+   },
+   "ois": {
+    "value": "NO",
+    "source": "https://www.91mobiles.com/iqoo-z11x-price-in-india",
+    "checked": "2026-12-31"
    }
   },
   "realme 14x 5G": {
@@ -874,6 +899,16 @@
     "value": "IP66 / IP68 / IP69",
     "source": "https://www.realme.com/in/realme-p3-5g",
     "checked": "2026-12-29"
+   },
+   "sec": {
+    "value": 4,
+    "source": "https://www.fonearena.com/blog/461755/realme-p4-series-realme-p3-series-android-updates-extended.html",
+    "checked": "2026-12-31"
+   },
+   "ois": {
+    "value": "NO",
+    "source": "https://www.91mobiles.com/realme-p3-price-in-india",
+    "checked": "2026-12-31"
    }
   },
   "realme P3 Ultra": {
@@ -888,6 +923,16 @@
     "value": "IP65",
     "source": "https://www.realme.com/in/realme-p4r-5g",
     "checked": "2026-12-29"
+   },
+   "sec": {
+    "value": 3,
+    "source": "https://www.fonearena.com/blog/?p=484741",
+    "checked": "2026-12-31"
+   },
+   "ois": {
+    "value": "NO",
+    "source": "https://www.91mobiles.com/index.php/realme-p4r-price-in-india",
+    "checked": "2026-12-31"
    }
   },
   "realme narzo 100x 5G": {
@@ -895,6 +940,16 @@
     "value": "IP65",
     "source": "https://www.realme.com/in/realme-narzo-100x-5g",
     "checked": "2026-12-29"
+   },
+   "sec": {
+    "value": 3,
+    "source": "https://www.91mobiles.com/realme-narzo-100x-5g-price-in-india",
+    "checked": "2026-12-31"
+   },
+   "ois": {
+    "value": "NO",
+    "source": "https://www.91mobiles.com/realme-narzo-100x-5g-price-in-india",
+    "checked": "2026-12-31"
    }
   },
   "iQOO 15": {
@@ -944,6 +999,60 @@
     "value": "YES",
     "source": "https://www.iqoo.com/in/products/neo9pro",
     "checked": "2026-12-29"
+   }
+  },
+  "Nothing Phone (2a)": {
+   "sec": {
+    "value": 4,
+    "source": "https://www.91mobiles.com/index.php/nothing-phone-2a-price-in-india",
+    "checked": "2026-12-31"
+   }
+  },
+  "vivo T5x 5G": {
+   "sec": {
+    "value": 4,
+    "source": "https://www.fonearena.com/blog/477626/vivo-t5x-5g-price-india-specifications.html",
+    "checked": "2026-12-31"
+   }
+  },
+  "OPPO K14x 5G": {
+   "sec": {
+    "value": 3,
+    "source": "https://www.91mobiles.com/oppo-k14x-price-in-india",
+    "checked": "2026-12-31"
+   },
+   "ois": {
+    "value": "NO",
+    "source": "https://www.91mobiles.com/oppo-k14x-price-in-india",
+    "checked": "2026-12-31"
+   }
+  },
+  "vivo T4x 5G": {
+   "ois": {
+    "value": "NO",
+    "source": "https://www.91mobiles.com/vivo-t4x-price-in-india",
+    "checked": "2026-12-31"
+   }
+  },
+  "realme P4s 5G": {
+   "sec": {
+    "value": 4,
+    "source": "https://www.fonearena.com/blog/490580/realme-p4s-5g-price-india-specifications.html",
+    "checked": "2026-12-31"
+   }
+  },
+  "POCO X8 5G": {
+   "sec": {
+    "value": 6,
+    "source": "https://www.fonearena.com/blog/491534/poco-x8-price-india-specifications.html",
+    "checked": "2026-12-31"
+   }
+  },
+  "Lava Virat V1 Pro 5G": {
+   "w": {
+    "value": 18,
+    "source": "https://www.fonearena.com/blog/?p=492333",
+    "checked": "2026-12-31"
    }
   }
  },
