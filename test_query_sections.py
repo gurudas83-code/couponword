@@ -118,6 +118,20 @@ class QuerySections(unittest.TestCase):
             study = block(page(prefix + qs.COLLEGE_PAGE), "from-phone-for-student-under-25000")
             self.assertNotIn("Galaxy F16", study)  # a 4 GB phone among 8 GB picks
 
+    def test_forum_questions_are_answered_in_both_languages(self):
+        from python.forum_questions import SETS
+        for route, topic in (("/tvs/tv-size-calculator/", "tv"), ("/seo/battery-mah-vs-real-runtime.html", "battery"), ("/guides/charger-in-box/", "charger"), (qs.COLLEGE_PAGE, "college")):
+            for n, prefix in enumerate(("", "/hi")):
+                markup = page(prefix + route)
+                body = block(markup, "cwq-forum")
+                self.assertEqual(body.count("<details>"), len(SETS[topic]), prefix + route)
+                for question, answer in (pair[n] for pair in SETS[topic]):
+                    self.assertEqual(markup.count(f"<summary>{question}</summary>"), 1, question)
+                    self.assertLess(len(re.sub(r"<[^>]+>", "", answer).split()), 75, question)  # short enough for a phone screen
+                self.assertEqual(bool(re.search("[\u0900-\u097f]", re.sub(r"<[^>]+>", "", body))), bool(prefix), prefix + route)
+        english = page("/seo/battery-mah-vs-real-runtime.html")
+        self.assertIn("15–21 hours", block(english, "answer-first") if '<section id="answer-first"' in english else english[:english.index("cwq-drain")])
+
 
 if __name__ == "__main__":
     unittest.main()

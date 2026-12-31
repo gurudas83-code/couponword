@@ -15,6 +15,7 @@ from datetime import date
 from html import escape, unescape
 from pathlib import Path
 
+from python.forum_questions import forum
 from python.phone_fact_pages import chip_name, day, num, rupees
 
 MAX_AGE = 30  # days a seen price may be repeated in these tables
@@ -23,6 +24,7 @@ CSS = """<style>.cwq{font-feature-settings:"calt" 0;margin:26px 0;color:#142d42;
 .cwq table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;background:#fff;font-size:.95rem}.cwq :is(th,td){padding:.55rem .5rem;border:1px solid #d3dfe9;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;color:#142d42}
 .cwq thead th{background:#eaf1f8}.cwq thead th{width:auto}.cwq thead th:first-child{width:30%}.cwq ul,.cwq ol{padding-left:1.25rem}.cwq li{margin:.3rem 0}
 .cwq-wide{overflow-x:auto}.cwq-wide table{min-width:560px}.cwq-wide td{overflow-wrap:normal}
+.cwq-ask details{margin:0 0 .5rem;border:1px solid #cbd9e6;border-radius:10px;background:#fff}.cwq-ask summary{padding:.75rem .9rem;font-weight:650;cursor:pointer;color:#10283f}.cwq-ask details p{margin:0;padding:0 .9rem .85rem}
 .cwq-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.cwq-nav a{padding:.5rem .8rem;border:1px solid #b9cbdc;border-radius:999px;background:#fff;text-decoration:none;font-size:.92rem}</style>"""
 
 
@@ -209,7 +211,7 @@ def college(pg):
     ram = lambda p: re.match(r"(8|12|16) ?GB", p["p"][3] or "")
     return (by_budget(pg, "cwq-ram", pg.t("8 GB RAM phones by budget: ₹15,000 to ₹30,000", "8 GB RAM वाले फ़ोन: ₹15,000 से ₹30,000 तक"),
                       pg.t("Physical RAM only. “8 GB + 8 GB” in an advert means 8 GB is real and the rest is borrowed from storage.", "सिर्फ़ असली RAM गिनी है। विज्ञापन में “8 GB + 8 GB” लिखा हो तो असली 8 GB ही है, बाकी स्टोरेज से ली जाती है।"),
-                      ram, lambda p: (p["n"] not in picked, p["p"][0]), lambda p: chip(p), bands=((0, 15000), (15000, 20000), (20000, 25000), (25000, 30000)), most=4),)
+                      ram, lambda p: (p["n"] not in picked, p["p"][0]), lambda p: chip(p), bands=((0, 15000), (15000, 20000), (20000, 25000), (25000, 30000)), most=4), forum("college")(pg))
 
 
 def gaming(pg):
@@ -684,19 +686,28 @@ def battery_help(pg):
     from python.unread_answers import LAB
     drain = out("https://www.samsung.com/in/support/mobile-devices/what-to-do-when-your-samsung-galaxy-device-battery-drains-faster/", "Samsung India")
     swell = out("https://support.google.com/pixelphone/answer/15738128?hl=en-as", "Google")
-    rows = [(f"{mah:,} mAh", escape(name), out(url, hours.replace(" h", " घंटे").replace(" min", " मिनट"))) for name, (mah, hours, url) in sorted(LAB.items(), key=lambda x: (x[1][0], x[0])) if name in
+    spell = lambda hours: hours.replace(" h", " घंटे").replace(" min", " मिनट") if pg.hi else hours
+    rows = [(f"{mah:,} mAh", escape(name), out(url, spell(hours))) for name, (mah, hours, url) in sorted(LAB.items(), key=lambda x: (x[1][0], x[0])) if name in
             {"realme P3", "vivo T4x 5G", "Redmi 15 5G", "realme P4x", "OnePlus N6 5G", "realme P4R 5G", "realme P4s 5G", "vivo T5 Pro 5G"}]
-    return (section("cwq-hours", "6000, 7000 और 8000 mAh बैटरी कितने घंटे चलती है?",
-                    "<p>एक ही लैब, एक ही टेस्ट: 91mobiles ने 100% से 20% तक चलाया। देखें कि बड़ी बैटरी हर बार ज़्यादा नहीं चली।</p>" + table(("बैटरी", "फ़ोन", "टेस्ट में चला"), rows)
-                    + "<p><strong>10,000 mAh:</strong> ऐसे फ़ोन आ गए हैं, पर इस टेस्ट में हमें उनका नतीजा नहीं मिला, इसलिए घंटे नहीं लिखते।</p>"),
-            section("cwq-drain", "मोबाइल की बैटरी जल्दी ख़त्म होती है? ये 5 काम करें",
-                    f"<ol><li>काम न हो तो Wi-Fi, Bluetooth और लोकेशन बंद करें।</li><li>Settings → Battery में देखें कौन सा ऐप सबसे ज़्यादा बैटरी खा रहा है। ज़रूरी न हो तो हटा दें।</li>"
-                    "<li>कम इस्तेमाल वाले ऐप को पीछे चलने से रोकें। Samsung में: Settings → Battery → Background usage limits।</li><li>Power saving चालू करें और स्क्रीन की रोशनी कम रखें।</li><li>फ़ोन रीस्टार्ट करें और सॉफ़्टवेयर अपडेट देखें।</li></ol>"
-                    f"<p>पहले चार कदम {drain} की सलाह पर टिके हैं। Samsung फ़ोन में बैटरी की सेहत Samsung Members ऐप → Support → Phone diagnostics में दिखती है।</p>"
-                    "<p><strong>सर्विस सेंटर कब जाएँ?</strong> फ़ोन अपने आप बंद हो, ठीक से चार्ज न हो, या ये सब करने के बाद भी आधे दिन में ख़त्म हो जाए।</p>"),
-            section("cwq-swell", "मोबाइल की बैटरी क्यों फूलती है और फूल जाए तो क्या करें?",
-                    "<p>बैटरी समय के साथ कमज़ोर होती है। ज़्यादा गर्मी, चार्जिंग की आदत और बहुत इस्तेमाल इसे तेज़ कर देते हैं। स्क्रीन या पीछे का कवर उठने लगे तो यह बैटरी फूलने का निशान हो सकता है।</p>"
-                    f"<ul><li>फ़ोन चार्ज पर न लगाएँ। उसे अलग रख दें।</li><li>स्क्रीन या कवर दबाकर बंद करने की कोशिश न करें।</li><li>फ़ोन ख़ुद न खोलें और बैटरी में छेद न करें।</li><li>अपनी कंपनी के सर्विस सेंटर में बदलवाएँ। पुरानी बैटरी घर के कूड़े में न डालें।</li></ul><p><small>स्रोत: {swell} की बैटरी वाली मदद। बचाव के लिए फ़ोन को धूप और गर्म कार में न छोड़ें।</small></p>"))
+    steps = pg.t(("Turn off Wi-Fi, Bluetooth and location when you do not need them.", "Open Settings → Battery and see which app uses the most. Remove it if you can live without it.",
+                  "Stop rarely used apps from running in the background. On a Samsung: Settings → Battery → Background usage limits.", "Turn on power saving and lower the brightness.", "Restart the phone and look for a software update."),
+                 ("काम न हो तो Wi-Fi, Bluetooth और लोकेशन बंद करें।", "Settings → Battery में देखें कौन सा ऐप सबसे ज़्यादा बैटरी खा रहा है। ज़रूरी न हो तो हटा दें।",
+                  "कम इस्तेमाल वाले ऐप को पीछे चलने से रोकें। Samsung में: Settings → Battery → Background usage limits।", "Power saving चालू करें और स्क्रीन की रोशनी कम रखें।", "फ़ोन रीस्टार्ट करें और सॉफ़्टवेयर अपडेट देखें।"))
+    care = pg.t(("Do not charge it. Set it aside.", "Do not press the screen or cover back into place.", "Do not open the phone or pierce the battery.", "Have it replaced at the maker’s service centre, and do not put the old battery in household rubbish."),
+                ("फ़ोन चार्ज पर न लगाएँ। उसे अलग रख दें।", "स्क्रीन या कवर दबाकर बंद करने की कोशिश न करें।", "फ़ोन ख़ुद न खोलें और बैटरी में छेद न करें।", "अपनी कंपनी के सर्विस सेंटर में बदलवाएँ। पुरानी बैटरी घर के कूड़े में न डालें।"))
+    items = lambda texts: "".join(f"<li>{x}</li>" for x in texts)
+    return (section("cwq-drain", pg.t("Is your phone’s battery draining fast? Do these 5 things", "मोबाइल की बैटरी जल्दी ख़त्म होती है? ये 5 काम करें"),
+                    f"<ol>{items(steps)}</ol>"
+                    + pg.t(f"<p>The first four follow {drain}’s advice. On a Samsung, the Samsung Members app → Support → Phone diagnostics shows the battery’s health.</p><p><strong>When to visit a service centre:</strong> the phone switches off by itself, will not charge properly, or still dies in half a day after all this.</p>",
+                           f"<p>पहले चार कदम {drain} की सलाह पर टिके हैं। Samsung फ़ोन में बैटरी की सेहत Samsung Members ऐप → Support → Phone diagnostics में दिखती है।</p><p><strong>सर्विस सेंटर कब जाएँ?</strong> फ़ोन अपने आप बंद हो, ठीक से चार्ज न हो, या ये सब करने के बाद भी आधे दिन में ख़त्म हो जाए।</p>")),
+            forum("battery")(pg),
+            section("cwq-hours", pg.t("How long do 6000, 7000 and 8000 mAh batteries last?", "6000, 7000 और 8000 mAh बैटरी कितने घंटे चलती है?"),
+                    pg.t("<p>One lab, one test: 91mobiles ran each phone from 100% to 20%. A bigger battery did not always last longer.</p>", "<p>एक ही लैब, एक ही टेस्ट: 91mobiles ने 100% से 20% तक चलाया। देखें कि बड़ी बैटरी हर बार ज़्यादा नहीं चली।</p>")
+                    + table((pg.t("Battery", "बैटरी"), pg.t("Phone", "फ़ोन"), pg.t("Ran for", "टेस्ट में चला")), rows)
+                    + pg.t("<p><strong>10,000 mAh:</strong> such phones exist, but we found no result for one in this test, so we give no hours.</p>", "<p><strong>10,000 mAh:</strong> ऐसे फ़ोन आ गए हैं, पर इस टेस्ट में हमें उनका नतीजा नहीं मिला, इसलिए घंटे नहीं लिखते।</p>")),
+            section("cwq-swell", pg.t("Why does a phone battery swell, and what should you do?", "मोबाइल की बैटरी क्यों फूलती है और फूल जाए तो क्या करें?"),
+                    pg.t("<p>Batteries weaken with age. Heat, charging habits and heavy use speed that up. A screen or back cover that starts to lift can mean a swollen battery.</p>", "<p>बैटरी समय के साथ कमज़ोर होती है। ज़्यादा गर्मी, चार्जिंग की आदत और बहुत इस्तेमाल इसे तेज़ कर देते हैं। स्क्रीन या पीछे का कवर उठने लगे तो यह बैटरी फूलने का निशान हो सकता है।</p>")
+                    + f"<ul>{items(care)}</ul>" + pg.t(f"<p><small>Source: {swell}’s battery help. To prevent it, keep the phone out of the sun and hot cars.</small></p>", f"<p><small>स्रोत: {swell} की बैटरी वाली मदद। बचाव के लिए फ़ोन को धूप और गर्म कार में न छोड़ें।</small></p>")))
 
 
 def which_phone(pg):
@@ -738,11 +749,12 @@ ROUTES = {
     "/seo/phones-under-10000.html": budget(10000), "/answers/5g-mobile-under-20000/": budget(20000), "/answers/5g-mobile-under-25000/": budget(25000, 18000), "/answers/5g-mobile-under-30000/": budget(30000),
     "/answers/25000-tak-8gb-ram-mobile-college-use/": college, "/answers/camera-mast-hona-chahiye-20k-tak/": camera20, "/answers/camera-sabse-acha-under-30k/": camera30,
     "/answers/galaxy-a36-vs-galaxy-a56/": a36_size, "/compare/": compare, "/tvs/": lambda pg: (tv_budget(pg), tv_ps5(pg)), "/tvs/42-inch/": forty_two, "/tvs/75-inch/": big_brands,
-    "/guides/charger-in-box/": in_box, "/tvs/tv-size-calculator/": lambda pg: (rooms(pg),),
+    "/guides/charger-in-box/": lambda pg: (forum("charger")(pg), *in_box(pg)), "/tvs/tv-size-calculator/": lambda pg: (rooms(pg), forum("tv")(pg)),
+    "/seo/battery-mah-vs-real-runtime.html": battery_help,
 }
 ENGLISH = {"/seo/gaming-phone-buying-guide.html": gaming, "/tvs/how-to-choose/": lambda pg: (panels(pg), size_chart(pg), fitting(pg)), "/accessories/samsung-ep-t2510-25w/": genuine, "/accessories/apple-20w-usb-c-adapter/": apple_20w, "/accessories/xiaomi-power-bank-4i-20000-33w/": power_bank, "/accessories/": type_c,
            "/accessories/earbuds-20/": earbuds, "/accessories/earbuds-20/eb12/": buds_pro, "/accessories/oneplus-buds-3/": buds_three, "/answers/": which_phone, "/guides/": buying}
-HINDI = {"/hi/seo/battery-mah-vs-real-runtime.html": battery_help, "/hi/tvs/tv-size-calculator/": lambda pg: (rooms(pg), size_chart(pg), panels(pg), fitting(pg)),
+HINDI = {"/hi/tvs/tv-size-calculator/": lambda pg: (rooms(pg), forum("tv")(pg), size_chart(pg), panels(pg), fitting(pg)),
          "/hi/compare/": lambda pg: (best_hindi(pg), *compare(pg))}
 # The first of these a page has is its own answer; the new sections follow it.
 AFTER = ("top-picks", "phone-fit", "fit", "answer-first", "answer-quick", "tv-desk", "tv-42-desk", "tv-angle")
