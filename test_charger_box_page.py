@@ -9,6 +9,17 @@ PUBLIC = Path(__file__).resolve().parent / "public"
 
 
 class Rules(unittest.TestCase):
+    def test_oem_box_is_exact_and_independent_of_phone_limit(self):
+        from python.charger_box_page import oem_pack
+        phone = {"n": "OPPO K13 5G", "p": [None, "", "", "8 GB RAM / 128 GB"], "s": {"w": 80}}
+        self.assertEqual(oem_pack(phone)[1:], ("CPH2729", "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/", ""))
+        self.assertIsNone(oem_pack(phone | {"n": "OPPO K13 Turbo 5G"}))
+        self.assertIsNone(oem_pack(phone | {"p": [None, "", "", "8 GB RAM / 256 GB"]}))
+        self.assertIsNone(oem_pack(phone | {"o": [None, "", "8 GB + 256 GB"]}))
+        self.assertIsNone(oem_pack(phone | {"p": [None, "", ""]}))
+        self.assertEqual(oem_pack({"n": "realme GT 6T"})[-1], "120")
+        self.assertEqual(oem_pack({"n": "vivo V40 Pro", "o": [None, "", "8 GB + 256 GB"]})[-1], "")
+
     def test_stock_uses_only_matching_dated_packs(self):
         from datetime import date
         from python.charger_box_page import _sold_out_date, INDIA_PACKS
@@ -90,6 +101,8 @@ class BuyerJourneys(unittest.TestCase):
             for identifier in names:
                 self.assertEqual(guide.count(f'id="{identifier}"'), 1, identifier)
             self.assertIn('id="cb-pending"', guide)
+            self.assertIn("my-device-displays-a-water-drop-icon-and-will-not-charge/", guide)
+            self.assertIn("Just Scan", page(prefix+"/tvs/42-inch/"))
             self.assertIn('id="tv-all-in"', page(prefix+"/tvs/42-inch/"))
             self.assertIn('id="cw-42-compare"', page(prefix+"/tvs/42-inch/"))
         calc = page("/hi/tvs/tv-size-calculator/")
@@ -97,6 +110,9 @@ class BuyerJourneys(unittest.TestCase):
         self.assertNotIn("10 फ़ुट पर 75 इंच", calc)
         budget = page("/hi/seo/phones-under-10000.html")
         self.assertIn('id="bp-total"', budget)
+        self.assertIn("open-box-delivery-flipkart-customer-trust", budget)
+        for word in ("21:9", "61.7", "71.2", "articles/00031431"):
+            self.assertIn(word, calc)
         for name in PACKS:
             self.assertIn(f'/hi{ROUTE}#{anchor(name)}', budget)
             self.assertIn(anchor(name), names)

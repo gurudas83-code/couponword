@@ -194,7 +194,7 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
     extra = quick = ""
     if cap == 10000:
         from python import hindi_under_ten as ten
-        extra = ten.f16_comparison(hi, today)
+        extra = ten.f16_comparison(hi, today) + ten.open_box_delivery(hi)
     if hi and cap == 10000:
         links = {name: "/hi" + phones[name]["u"] if _file(root, "/hi" + phones[name]["u"].split("#")[0]).is_file() and "#" not in phones[name]["u"] else phones[name]["u"] for name in newest}
         quick, wait = ten.quick_table(newest, links, today), ""

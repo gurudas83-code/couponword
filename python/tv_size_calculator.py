@@ -245,6 +245,23 @@ def with_room_tools(body: str, hi: bool) -> str:
 <template id="cw-stores">{"".join(listings)}</template>
 <a id="cw-jump" href="{"/hi" if hi else ""}/tvs/">{t("Browse TVs", "सभी TV देखें")}</a><br>
 <a class="cw-action" id="cw-share" rel="noopener noreferrer" target="_blank" data-analytics-intent="tv_share">{t("Share result on WhatsApp", "WhatsApp पर नतीजा शेयर करें")}</a></div>'''
+    # Height when a 21:9 picture occupies the full width of a nominal 16:9 screen.
+    def film_height(diagonal):
+        width = diagonal * 2.54 * 16 / (16**2 + 9**2)**0.5
+        return round(width * 9 / 21, 1)
+
+    h65, h75 = film_height(65), film_height(75)
+    source = "https://www.sony.co.in/electronics/support/articles/00031431"
+    movie = t("<h2>Will a 75-inch TV remove the black bars I see on a 65-inch TV?</h2>"
+              "<p>No. A 21:9 film shown at full width on either 16:9 screen leaves space above and below. "
+              f"The picture itself is about {h65} cm tall on a 65-inch TV and {h75} cm on a 75-inch TV "
+              "(screen width × 9 ÷ 21). Keep the original ratio to avoid cropping the sides. ",
+              "<h2>65 की जगह 75 इंच का TV लेने से फ़िल्म की काली पट्टियाँ हट जाएँगी?</h2>"
+              "<p>नहीं। 16:9 स्क्रीन की पूरी चौड़ाई में 21:9 की फ़िल्म देखें तो ऊपर और नीचे जगह बचती है। "
+              f"तस्वीर की ऊँचाई 65 इंच पर करीब {h65} सेमी और 75 इंच पर {h75} सेमी होगी "
+              "(स्क्रीन की चौड़ाई × 9 ÷ 21)। किनारे कटने से बचाने के लिए मूल अनुपात रखें। ")
+    movie += f'<a href="{source}" rel="noopener noreferrer">Sony India</a></p>'
+    body = body.replace("</article>", f'<section class="tvcalc-card" id="movie-bars">{movie}</section></article>', 1)
     start = body.index("</label>", body.index('id="distance"')) + len("</label>")
     body = body[:start] + extra + body[start:]
     start = body.index('<div class="scene-shell">')

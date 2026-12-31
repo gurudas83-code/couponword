@@ -1198,6 +1198,16 @@ def publish_sizes(destination, rows, lang="en"):
         if size == 42:
             from python.buyer_tools import tv_cost
             quick += tv_cost(lang == "hi")
+            lg_help = "https://www.lg.com/in/support/product-support/troubleshoot/help-library/cs-CT52006776-20155658828170/"
+            visible_faq += T(lang,
+                "<h3>Why is the taskbar cut off on my 42-inch LG TV over HDMI?</h3>"
+                "<p>Set Picture → Aspect Ratio to Original or 16:9. If the edges are still missing, turn on Just Scan "
+                "where available. Label the HDMI input PC and check the computer’s display resolution. "
+                "For a set-top box, check its output settings too. ",
+                "<h3>42 इंच के LG TV पर HDMI से कंप्यूटर जोड़ने पर टास्कबार क्यों कट रही है?</h3>"
+                "<p>Picture → Aspect Ratio में Original या 16:9 चुनें। किनारे फिर भी कटें तो Just Scan का विकल्प हो तो उसे चालू करें। "
+                "HDMI इनपुट को PC नाम दें और कंप्यूटर का डिस्प्ले रिज़ॉल्यूशन मिलाएँ। सेट-टॉप बॉक्स लगा है तो उसकी आउटपुट सेटिंग भी देखें। ")
+            visible_faq += f'<a href="{lg_help}" rel="noopener noreferrer">LG India</a></p>'
         if lang == "hi" and size == 42:
             title = "42 इंच OLED TV: मेज़ पर आएगा या नहीं, दाम और 48 इंच से तुलना"
             description = "LG के 42 इंच OLED TV: 42 और 48 इंच C6 को अपनी मेज़ या कैबिनेट के नाप से मिलाएँ, फिर तारीख़ वाले दाम, आवाज़ और गेमिंग देखें।"

@@ -155,6 +155,26 @@ def nearest_5g(today=None, hi: bool = False) -> str:
     return f'<a href="{url}">{name}</a> · {rupees(price)} <small>{ram}/{rom} GB · {"28 दिसंबर" if hi else "28 Dec"}</small>' if fresh(SEEN, today) else ""
 
 
+def open_box_delivery(hi: bool) -> str:
+    source = "https://stories.flipkart.com/open-box-delivery-flipkart-customer-trust"
+    pack = ("/hi" if hi else "") + "/guides/charger-in-box/#box-samsung-galaxy-f05"
+    answer = (
+        "<h2>Flipkart पर फ़ोन लेते समय चार्जर न मिले तो क्या करें?</h2>"
+        "<p>पहले अपने ऑर्डर की “In the box” सूची मिलाएँ। "
+        f'<a href="{pack}">Galaxy F05 के 4/64 GB पैक</a> में केबल मिलती है, अडैप्टर अलग लेना पड़ता है। '
+        "अगर ऑर्डर पर Open Box Delivery है, तो डिलीवरी की पुष्टि से पहले मॉडल, RAM, स्टोरेज, टूट-फूट और सूची का हर सामान जाँचें। "
+        "गलत फ़ोन, नुकसान या वादा किया सामान गायब हो तो डिलीवरी स्वीकार करने से पहले ही एजेंट को दिखाकर वापस करने को कहें। "
+        if hi else
+        "<h2>What if there’s no charger when my Flipkart phone arrives?</h2>"
+        "<p>Check the order’s “In the box” list. The "
+        f'<a href="{pack}">Galaxy F05 4/64 GB pack</a> includes a cable and needs a separate adapter. '
+        "If your order offers Open Box Delivery, check the model, RAM, storage, visible damage and listed accessories "
+        "before confirming delivery. If the phone is wrong, damaged or missing a promised item, show the agent "
+        "and request a return before accepting it. ")
+    return (f'<section class="cwq" id="phone-open-box">{answer}'
+            f'<a href="{source}" rel="noopener noreferrer">Flipkart Open Box Delivery</a></p></section>')
+
+
 def buy_or_wait() -> str:
     series = [s for s in json.loads(HISTORY.read_text("utf-8"))["series"] if s["topic"] == "budget"]
     days = sorted(set.intersection(*(set(s["seen"]) for s in series))) if series else []
