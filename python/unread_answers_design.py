@@ -126,3 +126,130 @@ def publish(root: Path, answers, accessories) -> int:
         _finish(path, markup, _actions(route, title, "stores", "Check the price", False))
         done += 1
     return done
+
+
+# Four newly indexed buyer pages, 31 December. Keep the existing answers and
+# exact source links in the response HTML; the tiles are ordinary anchor links.
+INDEXED_BOX_ROUTES = (
+    "/accessories/apple-20w-usb-c-adapter/",
+    "/accessories/xiaomi-power-bank-4i-20000-33w/",
+    "/tvs/tv-size-calculator/",
+    "/hi/",
+)
+INDEXED_BOX_SHEET = "/assets/indexed-buyer-boxes.css?v=20261231"
+
+
+def _once(markup: str, old: str, new: str) -> str:
+    if markup.count(old) != 1:
+        raise ValueError(f"Indexed buyer layout: expected one {old[:100]!r}")
+    return markup.replace(old, new, 1)
+
+
+def _nav(items, hi=False) -> str:
+    label = "सीधे इस जानकारी पर जाएँ" if hi else "Jump to the answer you need"
+    return (f'<nav class="ib-jump" aria-label="{label}"><p>{label}</p><div>'
+            + "".join(f'<a href="#{key}"><span>{escape(title)}</span><small>{escape(note)}</small></a>'
+                      for key, title, note in items)
+            + '</div></nav>')
+
+
+def _panel(key, body):
+    return f'<section class="ib-panel" id="{key}">{body}</section>'
+
+
+def _accessory_boxes(markup: str, apple: bool) -> str:
+    opening = '<section class="cw-ua" id="fit">'
+    beginning = markup.index(opening) + len(opening)
+    end = markup.index("</section>", beginning)
+    parts = re.split(r"(?=<h2>)", markup[beginning:end])
+    if len(parts) != 6 or parts[0].strip():
+        raise ValueError("Accessory buyer headings changed; check group boundaries")
+    items = (
+        ("ib-fit", "Your iPhone", "Which models can charge fast"),
+        ("ib-specs", "Electrical specifications", "Power, plug and cable"),
+        ("ib-use", "Keep or upgrade?", "Charging speed and MagSafe"),
+        ("ib-order", "Before you buy", "Warranty and original adapter"),
+        ("stores", "Store links", "Check the exact product and price"),
+    ) if apple else (
+        ("ib-fit", "How many charges?", "Realistic estimated refills"),
+        ("ib-specs", "Size and specifications", "Weight, ports and power"),
+        ("ib-use", "Refill and travel", "Input, charging time and flight rules"),
+        ("ib-order", "Phone compatibility", "Fast charging, ports and warranty"),
+        ("stores", "Store links", "Check the exact product and price"),
+    )
+    content = "".join(_panel(items[n][0], body) for n, body in enumerate(
+        (parts[1], parts[2], parts[3] + parts[4], parts[5])))
+    markup = markup[:beginning] + content + markup[end:]
+    # The quick answer, illustrations and existing price action stay first.
+    markup = _once(markup, '<figure class="cr-product-art"', _nav(items) + '<figure class="cr-product-art"')
+    markup = _once(markup, '<div class="cwq">', '<div class="cwq ib-panel" id="ib-questions">')
+    # Existing maker specification table, reviewed date, store links and follow-on links.
+    match = re.search(r'<h2>[^<]+: maker specifications</h2>', markup)
+    if not match:
+        raise ValueError("Maker specifications heading missing")
+    start, end = match.start(), markup.index('<section id="stores">', match.end())
+    markup = markup[:start] + _panel("ib-maker", markup[start:end]) + markup[end:]
+    markup = _once(markup, '<section id="stores">', '<section id="stores" class="ib-panel">')
+    return _once(markup, '<section><h2>Continue researching</h2>',
+                 '<section class="ib-panel"><h2>Continue researching</h2>')
+
+
+def _tv_boxes(markup: str) -> str:
+    items = (
+        ("ib-room", "Calculate my TV size", "Distance, wall and room preview"),
+        ("ib-video", "Watch the guide", "One-minute explanation"),
+        ("ib-distance", "Quick size chart", "Distance and dimensions"),
+        ("ib-seats", "Compare two seats", "55, 65 or 75 inches"),
+        ("ib-questions", "Before buying", "Fit, installation and common questions"),
+    )
+    markup = _once(markup, '<div class="tvcalc-grid">', _nav(items) + '<div class="tvcalc-grid" id="ib-room">')
+    for heading, tag, new in (
+        ("1-minute video: choosing the size (Hindi)", "<section>", '<section class="ib-panel" id="ib-video">'),
+        ("Viewing distance to TV size: quick table", "<section>", '<section class="ib-panel" id="ib-distance">'),
+        ("55, 65 or 75 inches: which works for both seats?", '<section class="tvcalc-card">', '<section class="tvcalc-card" id="ib-seats">'),
+        ("How to use this result", "<section>", '<section class="ib-panel" id="ib-questions">'),
+    ):
+        markup = _once(markup, tag + f"<h2>{heading}</h2>", new + f"<h2>{heading}</h2>")
+    return _once(markup, '<div class="cwq">', '<div class="cwq ib-panel">')
+
+
+def _hindi_home_boxes(markup: str) -> str:
+    items = (
+        ("hi-home-decisions", "ख़रीदने से पहले", "कैमरा, बैटरी, चार्जर, TV"),
+        ("budget-picks", "बजट से सही फ़ोन", "अलग-अलग बजट की पहली पसंद"),
+        ("hub-questions", "लोगों के सवाल", "ख़रीदने से पहले जवाब"),
+        ("top-answers", "सबसे काम के जवाब", "सीधे अपने सवाल की गाइड"),
+        ("new-phones", "नए फ़ोन", "लें या छोड़ें?"),
+    )
+    heading = '<h2>ख़रीदने से पहले इन उलझनों को सुलझाएँ</h2>'
+    markup = _once(markup, heading, '<section class="ib-panel ib-home-decision">' + heading)
+    start = markup.index('id="hi-home-decisions"')
+    end = markup.index("</ul>", start) + len("</ul>")
+    markup = markup[:end] + "</section>" + markup[end:]
+    # Keep the existing eight category tiles and their working interactions.
+    markup = _once(markup, '<nav class="hb-nav" id="home-boxes"', _nav(items, True) + '<nav class="hb-nav" id="home-boxes"')
+    markup = _once(markup, '<section id="budget-picks">', '<section id="budget-picks" class="ib-panel">')
+    markup = _once(markup, '<section class="hubq" id="hub-questions"', '<section class="hubq ib-panel" id="hub-questions"')
+    for key in ("top-answers", "new-phones"):
+        pattern = rf'<section class="([^"]+)" id="{key}">'
+        if len(re.findall(pattern, markup)) != 1:
+            raise ValueError(f"Hindi homepage: {key} block moved")
+        markup = re.sub(pattern, lambda m: f'<section class="{m[1]} ib-panel" id="{key}">', markup, count=1)
+    return markup
+
+
+def publish_indexed_boxes(root: Path) -> int:
+    """Last layout step. No schema, copy, retailer, price or catalogue changes."""
+    for route in INDEXED_BOX_ROUTES:
+        path = root / route.strip("/") / "index.html"
+        markup = path.read_text("utf-8")
+        if route.startswith("/accessories/"):
+            markup = _accessory_boxes(markup, route == INDEXED_BOX_ROUTES[0])
+        elif route == "/tvs/tv-size-calculator/":
+            markup = _tv_boxes(markup)
+        else:
+            markup = _hindi_home_boxes(markup)
+        markup = _once(markup, "<body ", '<body data-cw-indexed-boxes ')
+        markup = _once(markup, "</head>", f'<link rel="stylesheet" href="{INDEXED_BOX_SHEET}"></head>')
+        path.write_text(markup, "utf-8")
+    return len(INDEXED_BOX_ROUTES)
