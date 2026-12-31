@@ -230,7 +230,7 @@ def check_indexed_buyer_boxes(browser, url, width):
     print(f"PASS {width}px, four indexed buyer pages: all five anchors and answer boxes visible without JS")
 
 
-BOX_PAGES = ("tvs/42-inch/", "hi/tvs/55-inch/", "tvs/65-inch/", "answers/5g-mobile-under-25000/", "hi/answers/5g-mobile-under-30000/",
+BOX_PAGES = ("tvs/42-inch/", "hi/tvs/55-inch/", "tvs/65-inch/", "tvs/43-inch/", "hi/tvs/32-inch/", "tvs/75-inch/", "answers/5g-mobile-under-25000/", "hi/answers/5g-mobile-under-30000/",
              "answers/gaming-phone-under-30000/", "hi/answers/phone-under-20k-camera-achha-but-battery-more-important/",
              "seo/phones-under-10000.html", "hi/guides/smartphone-buying-guide/")
 

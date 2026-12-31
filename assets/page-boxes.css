@@ -56,7 +56,7 @@ body[data-bx] footer :is(p,span,strong,small,div){color:#4a5568;background:none;
 body[data-bx] footer a{color:#12489f;text-decoration-color:var(--blue)}
 @media(max-width:695px){body[data-bx] main .bx-tap:last-child:nth-child(odd){grid-column:1/-1}}
 /* One blue on the page: the store buttons and pick cards follow the boxes. */
-body[data-bx] main .bx-panel :is(.buy .primary,.cw-buy,.budget-lane-cta){background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
+body[data-bx] main .bx-panel :is(.buy .primary,.cw-buy,.budget-lane-cta,#tv32-filter button){background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
 body[data-bx] main .bx-panel .cw-pick{border-color:var(--line)!important;border-inline-start:4px solid var(--blue)!important;border-radius:12px}
 body[data-bx] main .bx-panel .cw-role{color:#103f81!important}
 @media(max-width:760px){body[data-bx] main .bg .bx-panel tbody th{width:auto!important}}
