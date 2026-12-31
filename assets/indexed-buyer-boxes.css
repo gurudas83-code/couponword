@@ -1,5 +1,7 @@
 /* A37-style buyer navigation: all answers already exist in the HTML.
    No JavaScript, display:none, or interaction-triggered content fetch. */
+/* Instant section jumps avoid competing smooth-scroll animations on mobile. */
+html:has(body[data-cw-indexed-boxes]) {scroll-behavior:auto!important}
 body[data-cw-indexed-boxes] main {
   --ib-blue:#175ed4;
   --ib-line:#cbd8ea;

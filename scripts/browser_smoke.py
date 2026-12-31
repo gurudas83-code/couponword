@@ -217,7 +217,11 @@ def check_indexed_buyer_boxes(browser, url, width):
             for link in nav.all():
                 target = link.get_attribute("href")
                 assert page.locator(target).is_visible(), (route, target, width)
+                # Return to the navigation after each actual anchor jump.
+                # Scrolling the tile into view also tests that it remains reachable.
+                link.scroll_into_view_if_needed()
                 link.click()
+                page.wait_for_url("**" + target)
                 assert page.url.endswith(target), (route, target, width)
             assert page.locator(".ib-panel:visible").count() >= 4, (route, width)
             assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (route, width)
