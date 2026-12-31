@@ -994,6 +994,10 @@ def build(output: Path) -> Path:
     print("Repeated lines and page size:", publish_page_slimming(output))
     from python.answer_first import publish as publish_answers_first
     print("Direct answers near the top:", publish_answers_first(output))
+    from python.phone_answers import publish as publish_phone_answers
+    print("Phone pages that answer buyers first:", publish_phone_answers(output))
+    from python.ten_pages import publish as publish_ten_pages
+    print("Ten pages to lift first:", publish_ten_pages(output))
     _write_discovery_release_manifest(output)
     _validate_public_content(output)
     return output
