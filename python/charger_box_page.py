@@ -93,6 +93,40 @@ INDIA_PACKS = {
 }
 
 
+# Manufacturer India pack lists checked 31 Dec 2026. These are pack examples,
+# never a price source. Only explicit bundled adapter ratings belong here.
+# (RAM/storage GB, model code where supplied, source, adapter watts)
+OEM_PACKS = {
+    "OPPO A5 5G": ("8/128", "CPH2751", "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/", ""),
+    "OPPO A6x 5G": ("4/64", "CPH2823", "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/", ""),
+    "OPPO K13 5G": ("8/128", "CPH2729", "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/", ""),
+    "OPPO K14x 5G": ("4/64", "CPH2871", "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/", ""),
+    "vivo T4x 5G": ("8/128", "", "https://www.vivo.com/in/products/param/t4x-5g", ""),
+    "vivo V40 Pro": ("8/256", "", "https://www.vivo.com/in/products/param/v40-pro", ""),
+    "vivo V60": ("8/256", "", "https://www.vivo.com/in/products/param/v60", ""),
+    "vivo V70 Elite": ("8/256", "", "https://www.vivo.com/in/products/param/v70-elite", ""),
+    "vivo X200 FE": ("12/256", "", "https://www.vivo.com/in/products/param/x200-fe", ""),
+    "vivo X200 Pro": ("16/512", "", "https://www.vivo.com/in/products/param/x200-pro", ""),
+    "realme GT 6": ("16/512", "", "https://www.realme.com/in/realme-gt-6/specs", "120"),
+    "realme GT 6T": ("8/128", "", "https://www.realme.com/in/realme-gt-6t/specs", "120"),
+    "realme GT 7 Pro": ("12/256", "", "https://www.realme.com/in/realme-gt-7-pro/specs", "120"),
+}
+
+
+def oem_pack(phone):
+    pack = OEM_PACKS.get(phone["n"])
+    if not pack:
+        return None
+    # A later quote for a different memory option must not inherit this evidence.
+    for quote, index in ((phone.get("p"), 3), (phone.get("o"), 2)):
+        if quote:
+            variant = quote[index] if len(quote) > index else ""
+            match = re.fullmatch(r"(\d+)\s*GB(?:\s*RAM)?\s*[/+]\s*(\d+)\s*GB", variant or "", re.I)
+            if not match or "/".join(match.groups()) != pack[0]:
+                return None
+    return pack
+
+
 def collect(root: Path) -> list[dict]:
     """One row per phone that has a page and a recorded box list."""
     phones = json.loads((root / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]
@@ -138,6 +172,12 @@ def collect(root: Path) -> list[dict]:
             text = str(item["value"])
             add(by_key.get(key), [] if re.search(r"no charger|not included|sold separately", text, re.I) else [text],
                 [text] if re.search(r"no charger|not included|sold separately", text, re.I) else [], item.get("source_url") or item.get("source"))
+    # Keep existing evidence first, including explicit exclusions.
+    for phone in by_key.values():
+        pack = oem_pack(phone)
+        if pack:
+            _, _, url, rating = pack
+            add(phone, [f"{rating} W charger" if rating else "Charger", "USB cable"], [], url)
     rows = [{"phone": p, "state": s, "watts": w, "source": u} for p, s, w, u in packs.values()]
     opened = json.loads(ADAPTERS.read_text("utf-8"))["phones"]
     for row in rows:
@@ -244,6 +284,12 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
             return notices[phone["n"]]
         return pins[phone["n"]][1] if phone["n"] in pins else _price(phone, hi, series)
 
+    def oem_label(r):
+        pack = OEM_PACKS.get(r["phone"]["n"])
+        if pack and pack[2] == r["source"]:
+            return f'{pack[0]} GB' + (f' · {pack[1]}' if pack[1] else "")
+        return ""
+
     def model(r):
         phone = r["phone"]
         price = phone.get("p")
@@ -263,6 +309,9 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         if pack and r["source"] == pack[2]:
             checked = "30 Dec 2026" if phone["n"] in ("Infinix Hot 50 5G", "Samsung Galaxy F16 5G", "Lava Yuva 5G") else "29 Dec 2026"
             proof = f"{checked} · {pack[0]} · " + t(pack[3], pack[4])
+        if label := oem_label(r):
+            proof = t(f"31 Dec 2026 · {label} · The India pack lists a charger and USB cable. Check the exact seller pack.",
+                      f"31 दिसंबर 2026 · {label} · भारतीय पैक में चार्जर और USB केबल दर्ज हैं। विक्रेता की सूची भी मिलाएँ।")
         if r["state"] == "unlisted" and r["source"].startswith("https://in.nothing.tech/"):
             proof = t("Nothing India lists a USB-C to USB-C cable. Confirm the adapter for your exact pack.",
                       "Nothing India ने USB-C से USB-C केबल लिखी है। अपने पैक में अडैप्टर की पुष्टि करें।")
@@ -271,6 +320,8 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
                 f'{_link(root, phone, hi)}</span>')
     source = lambda r: f'<a class="cb-src" href="{esc(r["source"])}" rel="nofollow noopener noreferrer" title="{esc(host(r["source"]))}" aria-label="{t("Source", "स्रोत")}: {esc(host(r["source"]))}">{t("Source", "स्रोत")}</a>'
     def pack_label(r):
+        if label := oem_label(r):
+            return f'<br><small> {esc(label)}</small>'
         pack = INDIA_PACKS.get(r["phone"]["n"])
         return f'<br><small>{esc(pack[0])}</small>' if pack and pack[2] == r["source"] else ""
 
@@ -374,6 +425,15 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         name, a, b = esc(g["phone"]["n"]), g["watts"], num(g["phone"]["s"]["w"])
         out += t(f"<h3>Is the charger’s wattage the phone’s charging speed?</h3><p>Not always. The {name} box lists a {a} W charger, while the phone itself is rated for up to {b} W. The lower of the two is the limit.</p>",
                  f"<h3>क्या चार्जर के वॉट ही फ़ोन की चार्जिंग स्पीड हैं?</h3><p>हमेशा नहीं। {name} के डिब्बे में {a} W का चार्जर लिखा है, जबकि फ़ोन {b} W तक लेता है। दोनों में जो कम है, सीमा वही है।</p>")
+    moisture = "https://www.samsung.com/in/support/mobile-devices/my-device-displays-a-water-drop-icon-and-will-not-charge/"
+    out += t("<h3>My Galaxy shows a water drop and won’t charge. Do I need a new adapter?</h3>"
+             "<p>Unplug the cable first. On supported phones, even high humidity can pause USB charging. "
+             "Leave the phone in a well-ventilated place. Once the port is completely dry, restart the phone. "
+             "The icon alone doesn’t tell you the charger is faulty. ",
+             "<h3>Galaxy पर पानी की बूँद दिख रही है और चार्जिंग बंद है। नया चार्जर लूँ?</h3>"
+             "<p>पहले केबल निकालें। नमी पहचानने वाले फ़ोन में हवा की नमी से भी USB चार्जिंग रुक सकती है। "
+             "फ़ोन हवादार जगह रखें। पोर्ट पूरी तरह सूख जाए तभी फ़ोन रीस्टार्ट करें। सिर्फ़ इस निशान से चार्जर खराब साबित नहीं होता। ")
+    out += f'<a href="{moisture}" rel="noopener noreferrer">Samsung India</a></p>'
     out += t("<h3>My phone is not in the list. Does it have a charger?</h3><p>We have not confirmed it yet, so we leave it out instead of guessing. On the store listing, open “In the box” or “Sales package”. If it says only cable, or nothing about an adapter, ask the seller before you pay.</p>",
              "<h3>मेरा फ़ोन लिस्ट में नहीं है, क्या उसमें चार्जर मिलेगा?</h3><p>उसका जवाब हमें अभी पक्का नहीं मिला, इसलिए अंदाज़ा नहीं लिखा। दुकान की लिस्टिंग में “In the box” या “Sales package” खोलें। वहाँ सिर्फ़ केबल लिखी हो या अडैप्टर का नाम न हो, तो पैसे देने से पहले विक्रेता से पूछें।</p>")
     out += t('<p><a href="/seo/phone-charging-watts-vs-time.html">What watts mean for charging time</a> · <a href="/phones/all/">All phones with filters</a></p>',
