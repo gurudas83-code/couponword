@@ -176,11 +176,35 @@ def read(rows: list[tuple[str, str]]) -> dict:
     return {key: value for key, value in found.items() if value is not None}
 
 
+AUDITED = Path(__file__).resolve().parents[1] / "data/phone_spec_completeness_reviews.json"
+BATTERY_FIELDS = (("battery_capacity_description", "Battery capacity"), ("battery_rated_mah", "Battery capacity (rated)"), ("battery_mah", "Battery capacity"))
+
+
+def audited_batteries() -> dict[str, tuple[str, str]]:
+    """Battery sizes from the specification audit, keyed by model key.
+
+    Apple prints no mAh on its specification pages, so for iPhones the figure
+    exists only here, read from Apple's own product information sheets.
+    """
+    models = next(v for v in json.loads(AUDITED.read_text("utf-8")).values() if isinstance(v, dict))
+    result = {}
+    for key, model in models.items():
+        for field, label in BATTERY_FIELDS:
+            value = str(((model.get("fields") or {}).get(field) or {}).get("value") or "")
+            # "9000 mAh in India; global model is 8340 mAh" states another phone's size too.
+            value = "; ".join(part for part in value.split(";") if "global" not in part.lower()).strip()
+            if _battery([(label, value)]):
+                result[key] = (label, value)
+                break
+    return result
+
+
 def feed_rows(root: Path, key_of) -> dict[str, list[tuple[str, str]]]:
     """Sentences each phone's feed record carries, keyed like the list anchors."""
     from python.phone_repository import SAME_PHONE, phone_name
 
     result: dict[str, list[tuple[str, str]]] = {}
+    audited, sizes = audited_batteries(), {}
     for feed in FEEDS:
         path = root / "data" / f"{feed}.json"
         if not path.is_file():
@@ -188,19 +212,25 @@ def feed_rows(root: Path, key_of) -> dict[str, list[tuple[str, str]]]:
         payload = json.loads(path.read_text("utf-8"))
         for card in (payload.get("model_cards") or []) + (payload.get("current_review_cards") or []):
             name = phone_name(card)
-            rows = result.setdefault(key_of(SAME_PHONE.get(name, name)), [])
+            key = key_of(SAME_PHONE.get(name, name))
+            rows = result.setdefault(key, [])
+            if card.get("model_key") in audited:
+                sizes.setdefault(key, audited[card["model_key"]])
             for field, label in FIELD_LABELS.items():
                 item = (card.get("specifications") or {}).get(field)
                 value = item.get("value") if isinstance(item, dict) else item
                 if value not in (None, "", []):
                     rows.append((label, str(value)))
+    for key, row in sizes.items():
+        if _battery(result[key]) is None:
+            result[key].append(row)
     return result
 
 
 FILLS = Path(__file__).resolve().parents[1] / "data/phone_fact_fills.json"
 STORES = ("amazon.in", "flipkart.com", "croma.com")
 # Named outlets, used only where the maker and the stores are silent.
-OUTLETS = ("deccanherald.com", "notebookcheck.net", "fonearena.com", "gsmarena.com", "91mobiles.com", "androidauthority.com")
+OUTLETS = ("deccanherald.com", "notebookcheck.net", "fonearena.com", "gsmarena.com", "91mobiles.com", "androidauthority.com", "9to5mac.com")
 MAKERS = ("samsung.com", "apple.com", "mi.com", "po.co", "poco.in", "oneplus.in", "oneplus.com", "oppo.com", "vivo.com", "iqoo.com", "realme.com",
           "motorola.in", "motorola.com", "motorolanews.com", "nothing.tech", "google.com", "lavamobiles.com", "infinixmobiles.in", "infinixmobility.com",
           "tecno-mobile.com", "tecno-mobile.in", "hmd.com", "honor.com", "karbonnr-bel.com", "boltt.com", "mivi.in", "aiplusphones.com")
