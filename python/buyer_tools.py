@@ -187,25 +187,42 @@ def price_note(name, hi):
             f'<a href="{prefix}/guides/charger-in-box/#{anchor(name)}">{label}</a></p>')
 
 
+def guide_tv_quote(item, series, today=None):
+    """Use only matching public observations, never a PIN quote or another screen size."""
+    q = retailer_quotes(item)
+    url = q.get("flipkart", "")
+    if not url or q.get("pin") or q.get("available_at_check") is False:
+        return q
+    cutoff = (today or date.today()).isoformat()
+    for row in series:
+        if (row.get("topic") not in ("TV", "calculator") or row.get("store") != "Flipkart"
+                or row.get("size") != item["size"] or row.get("item") != f'{item["brand"]} {item["code"]}'
+                or row.get("url") != url or not url.endswith("?pid=" + row["id"])):
+            continue
+        stamp = max((d for d in row["seen"] if q.get("date", "") <= d <= cutoff), default=None)
+        if stamp:
+            if row.get("availability", {}).get(stamp) in ("sold_out", "notify_only", "unavailable", "offline_only"):
+                return dict(q, available_at_check=False)
+            return dict(q, date=stamp, flipkart_price=row["seen"][stamp],
+                        protect_fee=row.get("protect_fees", {}).get(stamp))
+    return q
+
+
 def tv_cost(hi):
     def t(en, hin):
         return hin if hi else en
     source = "https://www.samsung.com/in/tvs/uhd-4k-tv/ue81a-43-inch-crystal-4k-uhd-smart-tv-ua43ue81afulxl/"
-    q = retailer_quotes({"code": "UA43UE81AFULXL", "size": 43})
+    series = json.loads((Path(__file__).resolve().parents[1] / "data/guide_price_history.json").read_text("utf-8"))["series"]
+    q = guide_tv_quote({"brand": "Samsung", "code": "UA43UE81AFULXL", "size": 43}, series)
     price = ""
     notes = ""
     if q.get("flipkart", "").endswith("pid=TVSHBCDQGHZKDQHN"):
-        series = json.loads((Path(__file__).resolve().parents[1] / "data/guide_price_history.json").read_text("utf-8"))["series"]
-        match = next((r for r in series if r["item"] == "Samsung UA43UE81AFULXL" and r["url"] == q["flipkart"]), None)
-        latest = max(match["seen"]) if match else ""
-        if latest and latest >= q.get("date", ""):
-            q = dict(q, date=latest, flipkart_price=match["seen"][latest])
-        fee = match.get("protect_fees", {}).get(latest) if match and q.get("date") == latest else None
+        fee = q.get("protect_fee")
         if fee is not None:
             subtotal = q["flipkart_price"] + fee
             notes = t(f"Flipkart showed a separate ₹{fee} Protect Promise Fee, bringing the subtotal to ₹{subtotal:,} before delivery. ",
                       f"Flipkart की ₹{fee} Protect Promise फ़ीस जोड़कर ₹{subtotal:,} बनते हैं। डिलीवरी अलग जाँचें। ")
-        if latest in ("2026-12-30", "2026-12-31") and q.get("date") == latest:
+        if fee is not None and q["date"] in ("2026-12-30", "2026-12-31"):
             notes += t("The installer offers one wall mount or one table stand at no extra charge. Confirm with the seller. ",
                        "इंस्टॉलेशन में वॉल माउंट या टेबल स्टैंड में से एक मुफ़्त लिखा है। विक्रेता से पुष्टि करें। ")
     if q.get("flipkart_price") and q.get("available_at_check") is not False and timedelta(0) <= date.today() - date.fromisoformat(q["date"]) <= timedelta(days=7):

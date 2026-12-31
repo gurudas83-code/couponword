@@ -1,5 +1,5 @@
 {
-  "about": "Dated INR listings, never a live offer. Separate SKU, store, listing and delivery context. Only add a day when actually checked. Earlier Flipkart checks are in phone_public_price_checks.py (50560d7, 9c1e5d3, a4686e8) and tv_retailer_quote_checks.json (aa88e08, 9c1e5d3, 1ab33e5). Do not mix PIN-specific unavailability with general quotes. A seller, separate Protect Promise Fee or Notify Me button describes the dated public listing without a delivery PIN unless the item specifies one. Fees are excluded from seen. No checkout or API results in this file.",
+  "about": "Dated INR listings, never a live offer. Separate SKU, store, listing and delivery context. Only add a day when actually checked. Earlier Flipkart checks are in phone_public_price_checks.py (50560d7, 9c1e5d3, a4686e8) and tv_retailer_quote_checks.json (aa88e08, 9c1e5d3, 1ab33e5). Do not mix PIN-specific unavailability with general quotes. A seller, separate Protect Promise Fee or Notify Me button describes the dated public listing without a delivery PIN unless the item specifies one. Fees are excluded from seen. No checkout or API results in this file. Calculator TV rows retain the public 28 Dec records from tv_retailer_quote_checks.json at 85baac5d and use the same exact India code, size and Flipkart PID.",
   "series": [
     {
       "topic": "budget",
@@ -96,7 +96,8 @@
       "protect_fees": {
         "2026-12-30": 186,
         "2026-12-31": 186
-      }
+      },
+      "size": 43
     },
     {
       "topic": "TV",
@@ -265,6 +266,66 @@
       "sellers": {
         "2026-12-30": "mmkekin",
         "2026-12-31": "BTPLD"
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Samsung QA55QN90FAULXL",
+      "size": 55,
+      "store": "Flipkart",
+      "id": "TVSHBWJEFDJGFYAC",
+      "url": "https://www.flipkart.com/samsung-mini-led-138-cm-55-inch-ultra-hd-4k-neo-qled-smart-tizen-tv/p/itm83db97b9bf172?pid=TVSHBWJEFDJGFYAC",
+      "seen": {
+        "2026-12-28": 120690,
+        "2026-12-31": 120690
+      },
+      "sellers": {
+        "2026-12-31": "MANGALOREDIGITAL"
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Sony K-55S25M2",
+      "size": 55,
+      "store": "Flipkart",
+      "id": "TVSHJSSQ9AYHFGHJ",
+      "url": "https://www.flipkart.com/sony-bravia-2-139-cm-55-inch-ultra-hd-4k-led-smart-google-tv-resolution-4k-3840-x-2160-refresh-rate-60-hertz-connectivity-4-hdmi-ports-connect-set-top-box-blu-ray-players-gaming-console-usb-hard-drives-other-devices-sound-20-watts-output-2ch-open-baffle-speaker-dts-digital-surround-dts-x-dolby-atmos-audio-features-watchlist-assistant-google-cast-game-menu-allm-earc-hdmi-2-1-compatible-additional-apple-airplay-homekit-alexa-energy-rating-star-annual-consumption-186-76-kwh-display-processor-x1-live-color-x-reality-pro-motionflow-xr-200-hdr10-hlg/p/itm810810479121d?pid=TVSHJSSQ9AYHFGHJ",
+      "seen": {
+        "2026-12-28": 59989,
+        "2026-12-31": 59989
+      },
+      "sellers": {
+        "2026-12-31": "SameDayDelivery"
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Sony K-43S22M2",
+      "size": 43,
+      "store": "Flipkart",
+      "id": "TVSHBYPVUQVUZHPT",
+      "url": "https://www.flipkart.com/sony-bravia-2-ii-108-cm-43-inch-ultra-hd-4k-led-smart-google-tv/p/itmfcc0fa647a566?pid=TVSHBYPVUQVUZHPT",
+      "seen": {
+        "2026-12-28": 52990,
+        "2026-12-31": 47981
+      },
+      "sellers": {
+        "2026-12-31": "24HOURSEXPRESSDELIVERY"
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Hisense 55E75Q",
+      "size": 55,
+      "store": "Flipkart",
+      "id": "TVSHF74KVH8UYJXG",
+      "url": "https://www.flipkart.com/hisense-55e75q-139-cm-55-inch-qled-ultra-hd-4k-smart-vidaa-tv/p/itm9f1e48ea2781f?pid=TVSHF74KVH8UYJXG",
+      "seen": {
+        "2026-12-28": 39990,
+        "2026-12-31": 39990
+      },
+      "sellers": {
+        "2026-12-31": "OmniTechRetail"
       }
     }
   ]

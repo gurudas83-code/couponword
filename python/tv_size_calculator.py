@@ -135,7 +135,7 @@ SCRIPT = r"""<script>
       if (!cards.length) {
         list.textContent = HI ? 'इस चुनाव के लिए पिछले 7 दिन का मिलान किया दाम नहीं मिला। दुकान पर स्टॉक और डिलीवरी जाँचें।' : 'No matching dated listing from the last 7 days. Check store stock and delivery.';
       } else {
-        list.textContent = HI ? 'दर्ज दाम • अपने PIN पर स्टॉक जाँचें।' : 'Dated prices • Check stock for your PIN.';
+        list.textContent = HI ? 'बजट में दर्ज अलग फ़ीस जोड़ी है। अपने PIN पर स्टॉक, बाकी फ़ीस और डिलीवरी जाँचें।' : 'Budget includes recorded extra fees. Check stock, other fees and delivery for your PIN.';
         cards.forEach(a=>{list.append(document.createElement('br'),a.cloneNode(true))});
       }
       const note = (HI ? 'मेरी दूरी ' : 'Viewing distance ') + Number(distance.toFixed(3)) + ' '+ft +
@@ -206,7 +206,7 @@ def with_room_tools(body: str, hi: bool) -> str:
     from datetime import date
     import json
     from html import escape
-    from python.tv_retailer_quotes import retailer_quotes
+    from python.buyer_tools import guide_tv_quote
 
     def t(en, hin):
         return hin if hi else en
@@ -215,14 +215,18 @@ def with_room_tools(body: str, hi: bool) -> str:
         ("everyday", "Everyday", "रोज़ का इस्तेमाल"), ("dth", "DTH", "DTH"),
         ("cricket", "Cricket", "क्रिकेट"), ("films", "Films", "फ़िल्में"), ("gaming", "Gaming", "गेमिंग")))
     listings = []
+    series = json.loads((Path(__file__).resolve().parents[1] / "data/guide_price_history.json").read_text("utf-8"))["series"]
     for item in json.loads((Path(__file__).resolve().parents[1] / "data/tv_50_catalogue.json").read_text("utf-8")):
-        q = retailer_quotes(item)
+        q = guide_tv_quote(item, series)
         if (not q.get("flipkart_price") or q.get("available_at_check") is False or
                 not 0 <= (date.today() - date.fromisoformat(q["date"])).days <= 7):
             continue
-        listings.append(f'<a data-diagonal="{int(item["size"])}" data-amount="{q["flipkart_price"]}" '
+        fee = q.get("protect_fee")
+        subtotal = q["flipkart_price"] + (fee or 0)
+        detail = f' + ₹{fee:,} {t("fee", "फ़ीस")} = ₹{subtotal:,}' if fee else ""
+        listings.append(f'<a data-diagonal="{int(item["size"])}" data-amount="{subtotal}" '
                         f'href="{escape(q["flipkart"])}" rel="sponsored nofollow noopener noreferrer">'
-                        f'{escape(item["brand"])} {escape(item["code"])} · ₹{q["flipkart_price"]:,} · Flipkart · {q["date"]}</a>')
+                        f'{escape(item["brand"])} {escape(item["code"])} · ₹{q["flipkart_price"]:,}{detail} · Flipkart · {q["date"]}</a>')
     extra = f'''<label>{t("Extra inches (0–11)", "अतिरिक्त इंच (0–11)")}<input id="cw-inches" type="number" min="0" max="11" value="0" step="1"></label>
 <label>{t("Usage", "किसके लिए?")}<select id="cw-use">{options}</select></label>
 <label>{t("Budget in ₹ (optional)", "बजट ₹ (वैकल्पिक)")}<input id="cw-budget" type="number" min="1" max="10000000" step="1"></label>'''
