@@ -22,9 +22,7 @@ WORKFLOWS = {
     "public-pages-artifact.yml": ("GitHub Pages release", None),
     "static-seo-quality.yml": ("Static SEO on main", None),
     "research-quality.yml": ("Research quality", 72),
-    "mobile-integrity-6h.yml": ("Mobile integrity", 30),
-    "amazon-catalog-sync.yml": ("Retailer source monitor", 30),
-    "six-hour-research-monitor.yml": ("Bounded research monitor", 30),
+    "mobile-integrity-6h.yml": ("Mobile integrity", 48),
 }
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 

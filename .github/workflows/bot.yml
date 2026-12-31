@@ -1,8 +1,6 @@
 name: Daily Coupon Bot (review-only)
 on:
-  # 09:00 IST. This job NEVER pushes generated affiliate links to production.
-  schedule:
-    - cron: '30 3 * * *'
+  # By hand only since 31 Dec 2026: the timed runs produced nothing the site used.
   workflow_dispatch:
 
 permissions:
