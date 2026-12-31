@@ -3,7 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
-from python.charger_box_page import ROUTE, answer, collect
+from python.charger_box_page import ROUTE, answer, collect, iphone_need
 
 PUBLIC = Path(__file__).resolve().parent / "public"
 
@@ -48,8 +48,13 @@ class Built(unittest.TestCase):
         for name in ("Lava Yuva 5G", "Lava Bold N2"):
             self.assertEqual(states[name], "yes")
             self.assertFalse(next(r["watts"] for r in rows if r["phone"]["n"] == name))
-        for name in ("Nothing Phone (3a)", "Nothing Phone (3a) Pro", "Samsung Galaxy F16 5G"):
-            self.assertEqual(states[name], "unlisted")
+        self.assertEqual(states["Samsung Galaxy F16 5G"], "unlisted")
+        for name in ("Nothing Phone (3a)", "Nothing Phone (3a) Pro"):  # Croma: the later CMF Phone 2 Pro was Nothing's first with one
+            self.assertEqual(states[name], "no")
+        self.assertIn("40 W", iphone_need("Apple iPhone 17 Pro", False))
+        self.assertIn("60 W", iphone_need("Apple iPhone 18 Pro", True))
+        for name in ("Apple iPhone 17e", "Apple iPhone 16", "Apple iPhone Air"):
+            self.assertEqual(iphone_need(name, False), "")
         for prefix in ("", "/hi"):
             markup = (PUBLIC / (prefix + ROUTE).strip("/") / "index.html").read_text("utf-8")
             self.assertNotIn("<!--cb:", markup)

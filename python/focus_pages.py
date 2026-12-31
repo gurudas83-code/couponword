@@ -157,7 +157,7 @@ def tv_choose(root: Path) -> None:
     path = _file(root, "/tvs/how-to-choose/")
     markup = path.read_text("utf-8")
     title, h1 = "What size TV for my room? Distance in feet, LED vs QLED", "What size TV should you buy for your room?"
-    description = "6 ft away: 43 inch. 8 ft: 50–55. 10 ft: 65. 12 ft: 75. Then match the panel to your room’s light. A TV size table in feet for Indian homes."
+    description = "6 ft away: 43 inch. 8 ft: 50–55. 10 ft: 65. 12 ft: 75 or 85. Then match the panel to your room’s light. A TV size table in feet for Indian homes."
     body = ("<p><strong>Measure from your eyes at the sofa to the front of the screen.</strong> Then find your distance in the table. The sizes in the banner above sit near the relaxed column. If you watch mostly 4K films, use the cinema column.</p>"
             + _distance_table(False, (43, 50, 55, 65, 75))
             + f"<p>Brands disagree because they assume different viewing. {LINK(SAMSUNG, 'Samsung UK')} uses a cinema-like 40° view, so it puts a 55-inch TV at 5.5 ft. {LINK(LG, 'LG India')} says 1.8 to 2.3 m for 55 inches, about 6 to 7.5 ft. The table is our own arithmetic from screen width and angle.</p>"
@@ -170,7 +170,7 @@ def tv_choose(root: Path) -> None:
     lead = "See the science, feel the difference, and decide with confidence. Size, light, technology and comfort—one guided experience."
     if lead not in markup:
         raise RuntimeError("TV guide banner changed; update focus_pages.tv_choose")
-    markup = markup.replace(lead, "6 ft away: 43 inches. 8 ft: 50 to 55. 10 ft: 65. 12 ft: 75. Films in 4K? Go one size up.", 1)
+    markup = markup.replace(lead, "6 ft away: 43 inches. 8 ft: 50 to 55. 10 ft: 65. 12 ft: 75 or 85. Films in 4K? Go one size up.", 1)
     hero = re.search(r'<section class="world-hero">', markup)
     # The headline sits inside a decorative banner, so the answer goes right under the banner.
     at = markup.index('<div class="world-strap">', hero.end())

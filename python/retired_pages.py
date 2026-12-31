@@ -193,6 +193,11 @@ def _part(old: str, markup: str, target: str) -> tuple[str, str]:
     styles = "".join(dict.fromkeys(re.sub(r"(\.cw-pick) h3", r"\1 h4", x).replace("#top-picks", ".cw-merged-picks").replace("#answer-extra", ".cw-ua")
                                    for x in re.findall(r"<style>.*?</style>", markup, re.S) if "#top-picks" in x or ".cw-ua" in x))
     heading = plain(re.search(r"<h1\b.*?</h1>", main, re.S).group(0))
+    if old.endswith("/answers/phone-for-student-under-25000/"):
+        # Its own shortlist (one phone with 4 GB) argues with the 8 GB picks on the page it joins; the study questions stay.
+        said, body = "", re.sub(r'<div class="amoled-guide">.*?</div>(?=<div|$)', "", body, count=1, flags=re.S)
+        body = re.sub(r'<a href="(?:/hi)?/answers/25000-tak-8gb-ram-mobile-college-use/">[^<]*</a> · ', "", body)  # that is this page
+        heading = "पढ़ाई के लिए फ़ोन: 8 GB RAM, 120 Hz और ऑनलाइन क्लास" if old.startswith("/hi/") else "Phones for study: 8 GB RAM, 120 Hz and online classes"
     return f'<section class="cw-merged" id="{anchor(old)}"><h2>{html.escape(heading, quote=False)}</h2>{said}{body}</section>', styles
 
 

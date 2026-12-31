@@ -39,6 +39,20 @@ BUY = {"Apple": ("20 W USB-C", "/accessories/apple-20w-usb-c-adapter/", "Apple+2
        "Samsung": ("45 W USB-C (PD PPS)", "", "Samsung+45W+charger"),
        "Google": ("45 W USB-C (PD)", "", "Google+45W+USB-C+charger")}
 
+NOTHING_FIRST = "https://www.croma.com/unboxed/cmf-phone-2-pro-will-be-the-first-phone-from-nothing-to-arrive-with-a-charger-in-the-box"
+APPLE_FAST = "https://support.apple.com/en-in/102574"
+
+
+def iphone_need(name: str, hi: bool) -> str:
+    """Apple's own fast-charge requirement where 20 W is not enough for it."""
+    if re.search(r"iPhone 18 Pro|iPhone Duo", name):
+        need = "60 W USB-C (PD 3.2, AVS); 20 W पर भी चार्ज होगा, पर धीमा" if hi else "60 W USB-C (PD 3.2 with AVS) for the fastest charge; 20 W works, slower"
+    elif re.search(r"iPhone 17(?!e)", name):
+        need = "40 W या ज़्यादा USB-C (PD); 20 W पर भी चार्ज होगा, पर धीमा" if hi else "40 W or more USB-C (PD) for the fastest charge; 20 W works, slower"
+    else:
+        return ""
+    return f'{need}<br><a href="{APPLE_FAST}">Apple</a>'
+
 
 def _file(root: Path, route: str) -> Path:
     return root / route.strip("/") / "index.html"
@@ -99,13 +113,11 @@ def collect(root: Path) -> list[dict]:
                 continue
             packs[phone["u"]] = phone, state, "", source
 
-    # India box lists read 29 Dec 2026. Both list a C-C cable, neither says
-    # whether a wall adapter is included. Never turn that silence into "no".
-    for name, url in (
-        ("Nothing Phone (3a)", "https://in.nothing.tech/products/phone-3a?Colour=Black"),
-        ("Nothing Phone (3a) Pro", "https://in.nothing.tech/products/phone-3a-pro?Colour=Grey"),
-    ):
-        add(by_key.get(_key(name)), ["Nothing Cable (c-c)"], [], url)
+    # Nothing's own box lists show a C-C cable and stay silent on an adapter; silence
+    # alone is not a "no". Croma reports Nothing India's CEO saying the CMF Phone 2 Pro
+    # was the first phone from Nothing with a charger in the box, and these two are older.
+    for name in ("Nothing Phone (3a)", "Nothing Phone (3a) Pro"):
+        add(by_key.get(_key(name)), ["Nothing Cable (c-c)"], ["Charger"], NOTHING_FIRST)
 
     for route, note in PRIORITY_BOXES.items():
         add(by_url.get(route), [i[0] for i in note["included"]], [], note["source"])
@@ -281,6 +293,9 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         lightning = "iPhone SE" in r["phone"]["n"] or re.search(r"iPhone 1[1-4]\b", r["phone"]["n"])
         advice = (t("20 W USB-C adapter; the cable in the box is USB-C to Lightning", "20 W USB-C अडैप्टर; डिब्बे की केबल USB-C से Lightning है") if kind and lightning else kind[0] if kind else (t(f"USB-C charger, up to {num(w)} W", f"USB-C चार्जर, {num(w)} W तक") if (w := r["phone"]["s"].get("w")) else t("USB-C charger for this phone", "इस फ़ोन का USB-C चार्जर")))
         limit = t(f"Phone up to {num(takes)} W", f"फ़ोन {num(takes)} W तक") if takes else t("Phone limit unconfirmed", "फ़ोन की सीमा अपुष्ट")
+        advice = iphone_need(r["phone"]["n"], hi) or advice
+        if r["phone"]["b"] == "Apple" and not takes:
+            limit = t("Apple does not state a limit in watts", "Apple ने वॉट की सीमा नहीं बताई")
         if r["phone"]["n"] == "Samsung Galaxy F05":
             advice += '<br><a href="https://news.samsung.com/in/samsung-launches-galaxy-f05-with-stylish-leather-pattern-design-and-high-resolution-50-mp-dual-camera-in-india">Samsung India · 25 W</a>'
         buy.append([model(r), t("No", "नहीं") + source(r), f"{advice}<br><small>{limit}</small>", price_cell(r["phone"])])

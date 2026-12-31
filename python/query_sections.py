@@ -207,9 +207,9 @@ def college(pg):
     from python.budget_picks import COLLEGE
     picked = {name for name, *_ in COLLEGE}  # the page's own picks lead their budget
     ram = lambda p: re.match(r"(8|12|16) ?GB", p["p"][3] or "")
-    return (by_budget(pg, "cwq-ram", pg.t("8 GB RAM phones by budget: ₹15,000, ₹20,000, ₹25,000", "8 GB RAM वाले फ़ोन: ₹15,000, ₹20,000 और ₹25,000 में"),
+    return (by_budget(pg, "cwq-ram", pg.t("8 GB RAM phones by budget: ₹15,000 to ₹30,000", "8 GB RAM वाले फ़ोन: ₹15,000 से ₹30,000 तक"),
                       pg.t("Physical RAM only. “8 GB + 8 GB” in an advert means 8 GB is real and the rest is borrowed from storage.", "सिर्फ़ असली RAM गिनी है। विज्ञापन में “8 GB + 8 GB” लिखा हो तो असली 8 GB ही है, बाकी स्टोरेज से ली जाती है।"),
-                      ram, lambda p: (p["n"] not in picked, p["p"][0]), lambda p: chip(p), bands=((0, 15000), (15000, 20000), (20000, 25000)), most=4),)
+                      ram, lambda p: (p["n"] not in picked, p["p"][0]), lambda p: chip(p), bands=((0, 15000), (15000, 20000), (20000, 25000), (25000, 30000)), most=4),)
 
 
 def gaming(pg):
@@ -244,12 +244,27 @@ def ois_budget(pg):
                      lambda p: text(p, "ois") == "YES", lambda p: p["p"][0], lambda p: f'{spec(p, "main"):.0f} MP' if spec(p, "main") else "")
 
 
+def sony(pg, cap):
+    """Only phones whose recorded main camera names the Sony part."""
+    rows = []
+    for phone in pg.under(cap):
+        said = json.dumps({k: phone.get(k) for k in ("s", "x", "le")}, ensure_ascii=False)
+        if re.search(r"Sony", said):
+            part = re.search(r"Sony (IMX ?\d+|LYT-? ?\d+)", said)
+            rows.append((pg.row(phone), "Sony " + part.group(1) if part else pg.t("Sony, part not named", "Sony, नाम नहीं लिखा"),
+                         "OIS" if text(phone, "ois") == "YES" else pg.t("No OIS on record", "OIS दर्ज नहीं")))
+    return section("cwq-sony", pg.t(f"Which phones under {rupees(cap)} have a Sony camera sensor?", f"{rupees(cap)} तक के किन फ़ोन में Sony कैमरा सेंसर है?"),
+                   table((pg.t("Phone and the price we saw", "फ़ोन और हमारा देखा दाम"), pg.t("Main sensor", "मुख्य सेंसर"), "OIS"), rows)
+                   + pg.t("<p>These are the ones whose maker or store page names Sony; other phones may use one without saying so. A Sony sensor alone does not make better photos. Software, lens and OIS matter as much, so choose OIS first.</p>",
+                          "<p>ये वे फ़ोन हैं जिनके कंपनी या दुकान वाले पेज पर Sony लिखा है; बाकी में भी हो सकता है, बस लिखा नहीं। सिर्फ़ Sony सेंसर से फ़ोटो अच्छी नहीं हो जाती। सॉफ़्टवेयर, लेंस और OIS भी उतने ही ज़रूरी हैं, इसलिए पहले OIS देखें।</p>")) if len(rows) > 1 else None
+
+
 def camera20(pg):
-    return by_brand(pg, 20000, only_ois=True), ois_budget(pg), video(pg)
+    return by_brand(pg, 20000, only_ois=True), ois_budget(pg), sony(pg, 20000), video(pg)
 
 
 def camera30(pg):
-    return video(pg), ois_budget(pg), by_brand(pg, 30000, only_ois=True)
+    return video(pg), ois_budget(pg), by_brand(pg, 30000, only_ois=True), sony(pg, 30000)
 
 
 PAIRS = (
@@ -381,6 +396,23 @@ def size_chart(pg):
                           "<p>यह 16:9 स्क्रीन की चौड़ाई × ऊँचाई है। फ़्रेम हर तरफ़ करीब 1 से 3 cm और बढ़ाता है। TV का साइज़ एक कोने से सामने वाले कोने तक नापा जाता है, इसलिए 55 इंच का TV 55 इंच चौड़ा नहीं होता।</p>"))
 
 
+def rooms(pg):
+    """Room sizes people type, turned into a sofa distance and then a TV size."""
+    from python.tv_size_calculator import SIZES, size_for
+    relaxed = lambda ft: max([s for s in SIZES if s <= 2 * ft * 12 * 0.23087 / 0.8716] or [32])  # 26 degrees of view, as on the 75-inch page
+    ft = pg.t("ft", "फ़ुट")
+    rows = []
+    for name, sofa in ((pg.t("Bedroom, watching from bed", "बेडरूम, बिस्तर से देखना"), 7), ("10 × 10 " + ft, 8), ("12 × 12 " + ft, 10), (pg.t("12 × 15 or 15 × 15 ft", "12 × 15 या 15 × 15 फ़ुट"), 13), (pg.t("Large hall", "बड़ा हॉल"), 15)):
+        small, big = sorted((relaxed(sofa), size_for(sofa)))
+        rows.append((name, f"{sofa} {ft}", f"{small}″" if small == big else pg.t(f"{small}″ to {big}″", f"{small}″ से {big}″")))
+    return section("cwq-rooms", pg.t("What size TV for a 10×10, 12×12 or 15×15 ft room?", "10×10, 12×12 या 15×15 फ़ुट के कमरे में कितने इंच का TV?"),
+                   table((pg.t("Room", "कमरा"), pg.t("Eyes to screen, about", "आँख से स्क्रीन, करीब"), pg.t("TV size", "TV साइज़")), rows)
+                   + pg.t("<p>We assume the sofa is against the wall opposite the TV, which leaves about 2 ft less than the room’s length. Measure yours; the distance decides, not the room. Take the smaller size for news, DTH and serials, the bigger one for films, cricket and games.</p>"
+                          '<p>Will it fit the wall? See the <a href="/tvs/how-to-choose/#cwq-chart">width and height of every size</a> and <a href="/tvs/how-to-choose/#cwq-wall">how high to mount it</a>.</p>',
+                          "<p>हमने माना है कि सोफ़ा TV के सामने वाली दीवार से लगा है, इसलिए दूरी कमरे की लंबाई से करीब 2 फ़ुट कम है। अपनी दूरी नाप लें; साइज़ कमरे से नहीं, दूरी से तय होता है। समाचार, DTH और सीरियल के लिए छोटा साइज़ लें; फ़िल्म, क्रिकेट और गेम के लिए बड़ा।</p>"
+                          "<p>भारत में घर के TV ज़्यादातर 32, 43, 50, 55, 65, 75, 85 और 98 इंच में आते हैं। 40, 42 और 48 इंच के मॉडल कम हैं।</p>"))
+
+
 def panels(pg):
     maker = out("https://www.samsung.com/in/tvs/tv-buying-guide/what-is-qled-oled-and-neo-qled/", pg.t("Samsung India’s explanation", "Samsung India की जानकारी"))
     rows = ((pg.t("LED, “UHD”, “Crystal 4K”", "LED, “UHD”, “Crystal 4K”"), pg.t("Ordinary LED light behind the screen. UHD and 4K only mean the number of pixels", "स्क्रीन के पीछे साधारण LED रोशनी। UHD और 4K सिर्फ़ पिक्सेल की गिनती है"), pg.t("DTH, news, tight budget", "DTH, समाचार, कम बजट")),
@@ -457,9 +489,47 @@ def genuine(pg):
                     "<li><strong>OnePlus, realme, OPPO or vivo phone?</strong> It will charge, but may not reach the speed the brand advertises. Use the brand’s own charger for that.</li></ul>"))
 
 
+def apple_20w(pg):
+    fast = out("https://support.apple.com/en-in/102574", "Apple")
+    forum = out("https://discussions.apple.com/thread/255800617", "answers on Apple’s own forum")
+    shop = out("https://www.apple.com/in/shop/product/mhjd3hn/a/20w-usb-c-power-adapter", "Apple India")
+    return (section("cwq-real", "Apple 20W charger: original or fake? Can you check the serial number?",
+                    f"<p><strong>Not online.</strong> Apple’s coverage page does not verify power adapters, according to {forum}, and a fake can carry a copied number. So a serial number that “fails” there does not prove a fake, and one that looks right proves nothing.</p>"
+                    "<ol><li><strong>Buy where it cannot be swapped:</strong> Apple’s India store, an Apple Authorised Reseller, or a listing sold by a named authorised seller. This matters more than any mark on the plug.</li>"
+                    "<li><strong>Look for the BIS mark</strong> and its R- number on the adapter, and look the number up in the BIS Care app. The maker shown should match.</li>"
+                    "<li><strong>Read the label.</strong> Spelling mistakes, blurred print or a missing 20 W rating are reasons to return it.</li>"
+                    "<li><strong>Still unsure?</strong> Take it to an Apple Authorised Service Provider, and stop using it if it gets very hot, buzzes or smells.</li></ol>"),
+            section("cwq-cable", "Does the Apple 20W charger come with a cable?",
+                    "<p>No, you get only the adapter. Which cable you need depends on the phone:</p>"
+                    + table(("Your iPhone", "Cable"), (("iPhone 15 and newer", "USB-C to USB-C. One comes in the phone’s box"), ("iPhone 8 to iPhone 14", "USB-C to Lightning. An old USB-A Lightning cable will not fit this adapter")))),
+            section("cwq-20-40", "Apple 20W charger: common questions",
+                    f"<ul><li><strong>20 W or 40 W: which one?</strong> For an iPhone 17, 17 Pro or 17 Pro Max, {fast} lists about 20 minutes to 50% with 40 W or more. Up to the iPhone 16, and on the 17e and Air, 20 W already gives the 30-minute figure, so 40 W is not needed.</li>"
+                    "<li><strong>What about the iPhone 18 Pro?</strong> Apple asks for its 40W Dynamic adapter, or another brand’s 60 W adapter with USB PD 3.2 and AVS. An older 60 W laptop charger may not reach that speed.</li>"
+                    "<li><strong>Does it work with an Android phone?</strong> Yes, on any USB-C phone, but usually slower than the brand’s own charger.</li>"
+                    "<li><strong>iPad and AirPods?</strong> Yes to both. A large iPad simply takes longer.</li>"
+                    f"<li><strong>What does it cost?</strong> {shop} showed an MRP of ₹2,190 on 31 December 2026. A “new, original” one at a small part of that is a warning sign.</li></ul>"))
+
+
+def power_bank(pg):
+    xiaomi = out("https://www.mi.com/in/product/xiaomi-power-bank-4i-20000mah-33w-sonic-charge/specs/", "Xiaomi India’s specification page")
+    return (section("cwq-ports", "Xiaomi Power Bank 4i 20,000 mAh: which port for which device?",
+                    table(("Port", "Most it gives", "Use it for"), (("USB-C", "33 W (11 V, 3 A)", "Your main phone"), ("USB-A, each", "About 22 W (10 V, 2.25 A)", "A second phone, or an older cable"), ("Two ports together", "15 W shared (5 V, 3 A)", "Overnight, or earbuds and a watch")))
+                    + f"<p><small>From {xiaomi}, read 30 December 2026. Your phone may take less than the port offers.</small></p>"),
+            section("cwq-4i-qa", "Xiaomi Power Bank 4i: common questions",
+                    "<ul><li><strong>How long does it take to charge fully?</strong> About 6.9 hours on an 18 W (9 V, 2 A) charger and 10.5 hours on a 10 W one, Xiaomi says. It accepts up to 30 W, but Xiaomi gives no time for that. Our arithmetic says 3 hours at the very best, so expect longer.</li>"
+                    "<li><strong>Is a charger or cable in the box?</strong> Xiaomi says a USB cable is included and the charger is not.</li>"
+                    "<li><strong>Can it charge a laptop?</strong> Only a small one that accepts 30 W over USB-C (20 V, 1.5 A). Many laptops ask for 45 W or more and will charge very slowly or refuse.</li>"
+                    "<li><strong>Is there a 67 W version?</strong> This one, model PB2030IN, is 33 W. If a listing says 67 W, it is a different product or a mistake, so match the model code.</li>"
+                    "<li><strong>Can it charge a phone while it is being charged?</strong> Xiaomi’s page does not say. Do not count on it.</li>"
+                    "<li><strong>Can you leave it in a hot car?</strong> No. Xiaomi’s working range stops at 35 °C.</li></ul>"
+                    '<p>Need only one refill a day? A 10,000 mAh bank weighs far less. Not sure what your phone accepts? See <a href="/guides/charger-in-box/">which phones come with a charger, and what they take</a>.</p>'))
+
+
 def type_c(pg):
     return (section("cwq-typec", "Which Type-C charger should you buy?",
-                    table(("Your phone", "Adapter", "Cable"), (("iPhone 15 or newer", '<a href="/accessories/apple-20w-usb-c-adapter/">20 W USB-C PD</a>', "USB-C to USB-C, comes with the phone"),
+                    table(("Your phone", "Adapter", "Cable"), (("iPhone 15, 16, 17e, Air", '<a href="/accessories/apple-20w-usb-c-adapter/">20 W USB-C PD</a>', "USB-C to USB-C, comes with the phone"),
+                                                              ("iPhone 17, 17 Pro, 17 Pro Max", "40 W or more USB-C PD, Apple says", "USB-C to USB-C, comes with the phone"),
+                                                              ("iPhone 18 Pro, 18 Pro Max", "60 W USB-C PD 3.2 with AVS, Apple says", "USB-C to USB-C, comes with the phone"),
                                                               ("Galaxy that takes 25 W", '<a href="/accessories/samsung-ep-t2510-25w/">25 W PD with PPS</a>', "USB-C to USB-C, 3 A"),
                                                               ("Galaxy A36, A56, S25 Ultra", "45 W PD with PPS", "USB-C to USB-C, 5 A"),
                                                               ("Google Pixel", "45 W PD", "USB-C to USB-C, comes with the phone"),
@@ -668,11 +738,11 @@ ROUTES = {
     "/seo/phones-under-10000.html": budget(10000), "/answers/5g-mobile-under-20000/": budget(20000), "/answers/5g-mobile-under-25000/": budget(25000, 18000), "/answers/5g-mobile-under-30000/": budget(30000),
     "/answers/25000-tak-8gb-ram-mobile-college-use/": college, "/answers/camera-mast-hona-chahiye-20k-tak/": camera20, "/answers/camera-sabse-acha-under-30k/": camera30,
     "/answers/galaxy-a36-vs-galaxy-a56/": a36_size, "/compare/": compare, "/tvs/": lambda pg: (tv_budget(pg), tv_ps5(pg)), "/tvs/42-inch/": forty_two, "/tvs/75-inch/": big_brands,
-    "/guides/charger-in-box/": in_box,
+    "/guides/charger-in-box/": in_box, "/tvs/tv-size-calculator/": lambda pg: (rooms(pg),),
 }
-ENGLISH = {"/seo/gaming-phone-buying-guide.html": gaming, "/tvs/how-to-choose/": lambda pg: (panels(pg), size_chart(pg), fitting(pg)), "/accessories/samsung-ep-t2510-25w/": genuine, "/accessories/": type_c,
+ENGLISH = {"/seo/gaming-phone-buying-guide.html": gaming, "/tvs/how-to-choose/": lambda pg: (panels(pg), size_chart(pg), fitting(pg)), "/accessories/samsung-ep-t2510-25w/": genuine, "/accessories/apple-20w-usb-c-adapter/": apple_20w, "/accessories/xiaomi-power-bank-4i-20000-33w/": power_bank, "/accessories/": type_c,
            "/accessories/earbuds-20/": earbuds, "/accessories/earbuds-20/eb12/": buds_pro, "/accessories/oneplus-buds-3/": buds_three, "/answers/": which_phone, "/guides/": buying}
-HINDI = {"/hi/seo/battery-mah-vs-real-runtime.html": battery_help, "/hi/tvs/tv-size-calculator/": lambda pg: (size_chart(pg), panels(pg), fitting(pg)),
+HINDI = {"/hi/seo/battery-mah-vs-real-runtime.html": battery_help, "/hi/tvs/tv-size-calculator/": lambda pg: (rooms(pg), size_chart(pg), panels(pg), fitting(pg)),
          "/hi/compare/": lambda pg: (best_hindi(pg), *compare(pg))}
 # The first of these a page has is its own answer; the new sections follow it.
 AFTER = ("top-picks", "phone-fit", "fit", "answer-first", "answer-quick", "tv-desk", "tv-42-desk", "tv-angle")
