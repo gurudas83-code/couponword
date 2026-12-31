@@ -205,6 +205,31 @@ def check_home_boxes(page, url, width, last="box-hindi", search="#heroSearch"):
     print(f"PASS {width}px homepage boxes ({last}): search first, each box, Back, a direct link and the disclaimer last")
 
 
+def check_indexed_buyer_boxes(browser, url, width):
+    routes = ("accessories/apple-20w-usb-c-adapter/", "accessories/xiaomi-power-bank-4i-20000-33w/",
+              "tvs/tv-size-calculator/", "hi/")
+    page = browser.new_page(viewport={"width": width, "height": 900}, java_script_enabled=False)
+    try:
+        for route in routes:
+            page.goto(url + route, wait_until="domcontentloaded")
+            nav = page.locator(".ib-jump a")
+            assert nav.count() == 5, (route, width)
+            for link in nav.all():
+                target = link.get_attribute("href")
+                assert page.locator(target).is_visible(), (route, target, width)
+                # Return to the navigation after each actual anchor jump.
+                # Scrolling the tile into view also tests that it remains reachable.
+                link.scroll_into_view_if_needed()
+                link.click()
+                page.wait_for_url("**" + target)
+                assert page.url.endswith(target), (route, target, width)
+            assert page.locator(".ib-panel:visible").count() >= 4, (route, width)
+            assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (route, width)
+    finally:
+        page.close()
+    print(f"PASS {width}px, four indexed buyer pages: all five anchors and answer boxes visible without JS")
+
+
 def run(root: Path):
     root = root.resolve()
     if not (root / "index.html").is_file():
@@ -304,6 +329,7 @@ def run(root: Path):
                     check_tv_pages(page, url, width)
                     check_home_boxes(page, url, width)
                     check_home_boxes(page, url + "hi/", width, last="box-video", search=".cwh-find input")
+                    check_indexed_buyer_boxes(browser, url, width)
                     visit = page.goto
 
                     def goto_with_open_panels(*args, visit=visit, page=page, **kwargs):

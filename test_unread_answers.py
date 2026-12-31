@@ -180,6 +180,40 @@ class Built(unittest.TestCase):
             self.assertIn("open a search, not a checked listing", page(route))
 
 
+@unittest.skipUnless(BUILT, "Build public first")
+class IndexedBuyerBoxes(unittest.TestCase):
+    def test_visible_boxes_and_native_section_links(self):
+        for route in design.INDEXED_BOX_ROUTES:
+            markup = page(route)
+            self.assertIn(design.INDEXED_BOX_SHEET, markup)
+            self.assertIn("data-cw-indexed-boxes", markup)
+            nav = re.search(r'<nav class="ib-jump".*?</nav>', markup, re.S).group(0)
+            targets = re.findall(r'href="#([^"]+)"', nav)
+            self.assertEqual(len(targets), 5)
+            for target in targets:
+                self.assertEqual(markup.count(f'id="{target}"'), 1, (route, target))
+            self.assertGreaterEqual(markup.count("ib-panel"), 4)
+            self.assertEqual(len(re.findall(r"<h1[ >]", markup)), 1)
+            self.assertIn(f'https://coupon-world.in{route}', markup)
+            self.assertNotRegex(markup, r'<meta name="robots" content="[^"]*noindex')
+
+    def test_buyer_information_remains_in_initial_html(self):
+        markers = (
+            ("Find your iPhone", "100–240 V AC", "Keep your current charger or upgrade?", "Before you order", "maker specifications"),
+            ("How many times will it fill your phone?", "74 Wh", "Can you take it on a flight in India?", "Will it fast-charge your phone?", "maker specifications"),
+            ("Viewing distance to TV size: quick table", "55, 65 or 75 inches", "data-reference-angle", "How to use this result"),
+            ("hi-home-decisions", "budget-picks", "hub-questions", "top-answers", "new-phones"),
+        )
+        for route, values in zip(design.INDEXED_BOX_ROUTES, markers):
+            markup = page(route)
+            # No extra fetch is needed to obtain any of the main answers.
+            main = re.search(r"<main.*?</main>", markup, re.S).group(0)
+            for marker in values:
+                self.assertIn(marker, main, route)
+        css = (PUBLIC / "assets/indexed-buyer-boxes.css").read_text("utf-8")
+        self.assertNotRegex(re.sub(r"/\*.*?\*/", "", css, flags=re.S), r"display\s*:\s*none")
+
+
 class LaunchGap(unittest.TestCase):
     ROW = {"phone": {"launch": 14999, "now": 18999, "memory": "8/128 GB", "date": "2026-12-20", "store": "Flipkart", "launch_url": "https://www.vivo.com/in"}}
 

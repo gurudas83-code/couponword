@@ -1,0 +1,86 @@
+/* A37-style buyer navigation: all answers already exist in the HTML.
+   No JavaScript, display:none, or interaction-triggered content fetch. */
+/* Instant section jumps avoid competing smooth-scroll animations on mobile. */
+html:has(body[data-cw-indexed-boxes]) {scroll-behavior:auto!important}
+body[data-cw-indexed-boxes] main {
+  --ib-blue:#175ed4;
+  --ib-line:#cbd8ea;
+  --ib-bg:#f2f7ff;
+  --ib-ink:#101f38;
+}
+body[data-cw-indexed-boxes] main .ib-jump {
+  margin:16px 0 20px;
+  padding:clamp(12px,2.4vw,20px);
+  border:1px solid var(--ib-line);
+  border-radius:16px;
+  background:var(--ib-bg);
+}
+body[data-cw-indexed-boxes] main .ib-jump p {
+  margin:0 0 10px;
+  color:var(--ib-ink);
+  font-size:1rem;
+  font-weight:700;
+}
+body[data-cw-indexed-boxes] main .ib-jump>div {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));
+  gap:8px;
+}
+body[data-cw-indexed-boxes] main .ib-jump a {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+  min-height:62px;
+  padding:10px 12px;
+  border:1px solid var(--ib-blue);
+  border-radius:12px;
+  background:#fff;
+  color:#123b82;
+  font-weight:700;
+  text-decoration:none;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+body[data-cw-indexed-boxes] main .ib-jump a small {
+  display:block;
+  font-size:.83rem;
+  font-weight:400;
+  color:#34465e;
+  margin-top:4px;
+}
+body[data-cw-indexed-boxes] main .ib-jump a:hover {background:#e7f0ff}
+body[data-cw-indexed-boxes] main .ib-jump a:focus-visible {
+  outline:3px solid var(--ib-blue); outline-offset:3px;
+}
+body[data-cw-indexed-boxes] main .ib-panel {
+  box-sizing:border-box;
+  min-width:0;
+  margin:16px 0;
+  padding:clamp(14px,2.4vw,22px);
+  border:1px solid var(--ib-line);
+  border-radius:16px;
+  background:#fff;
+  color:var(--ib-ink);
+  box-shadow:0 4px 16px #102a4309;
+  overflow-wrap:anywhere;
+}
+body[data-cw-indexed-boxes] main .ib-panel :is(h2,h3) {
+  color:var(--ib-ink);
+  line-height:1.35;
+}
+body[data-cw-indexed-boxes] main .ib-panel>h2:first-child {margin-top:0;font-size:clamp(1.14rem,2.5vw,1.4rem)}
+body[data-cw-indexed-boxes] main :is(.ib-panel,#hi-home-decisions,#ib-room,#ib-seats,#stores) {
+  scroll-margin-top:110px;
+}
+body[data-cw-indexed-boxes] main .ib-panel:target {border-color:var(--ib-blue);box-shadow:0 0 0 2px #175ed425}
+body[data-cw-indexed-boxes] main .ib-panel table {max-width:100%;overflow-wrap:anywhere}
+body[data-cw-indexed-boxes] main .ib-panel :is(td,th,dd) {white-space:normal;overflow-wrap:anywhere}
+body[data-cw-indexed-boxes] main .ib-panel .cr-detail-facts {min-width:0}
+body[data-cw-indexed-boxes] main .cw-ua#fit {padding:0;border:0;background:transparent}
+body[data-cw-indexed-boxes] main .ib-home-decision {background:var(--ib-bg)}
+@media(max-width:500px) {
+  body[data-cw-indexed-boxes] main .ib-jump>div {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-cw-indexed-boxes] main .ib-jump a {padding:9px;font-size:.92rem}
+  body[data-cw-indexed-boxes] main .ib-panel {padding:12px}
+}

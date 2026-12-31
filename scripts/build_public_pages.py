@@ -998,6 +998,8 @@ def build(output: Path) -> Path:
     print("Phone pages that answer buyers first:", publish_phone_answers(output))
     from python.ten_pages import publish as publish_ten_pages
     print("Ten pages to lift first:", publish_ten_pages(output))
+    from python.unread_answers_design import publish_indexed_boxes
+    print("New indexed buyer pages in boxes:", publish_indexed_boxes(output))
     _write_discovery_release_manifest(output)
     _validate_public_content(output)
     return output
