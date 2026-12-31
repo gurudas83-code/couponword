@@ -15,7 +15,8 @@ KEPT = {route: row for route, row in ua.PAGES.items() if route not in merged()}
 
 
 def page(route, hi=False):
-    return (PUBLIC / (("hi" if hi else "") + route).strip("/") / "index.html").read_text("utf-8")
+    path = PUBLIC / (("hi" if hi else "") + route).strip("/")
+    return (path if route.endswith(".html") else path / "index.html").read_text("utf-8")
 
 
 class Data(unittest.TestCase):
@@ -178,6 +179,43 @@ class Built(unittest.TestCase):
                 self.assertEqual(page(route, hi).split('class="cw-merged"')[0].count('class="cw-buy"'), len(picks), route)
         for route in ua.ACCESSORIES:
             self.assertIn("open a search, not a checked listing", page(route))
+
+
+class BoxParts(unittest.TestCase):
+    """The layout step moves parts of a page and may not drop a word."""
+
+    BEFORE = ('<html><body data-x=""><main id="main"><h1>T</h1><section id="answer-quick"><h2>Short</h2><p>Yes.</p></section>'
+              '<nav class="answer-toc"><a href="#a">Jump</a></nav><h2>Odd heading</h2><p>Kept text</p>'
+              '<section id="answer-compare"><h2>Table</h2><p>Rows</p></section></main></body></html>')
+
+    def test_unknown_parts_go_to_the_last_box_and_nothing_is_lost(self):
+        from python import box_pages as bp
+        after = bp.boxes(self.BEFORE, "/answers/gaming-phone-under-30000/", False)
+        self.assertFalse(bp.lost(self.BEFORE, after))
+        self.assertIn("Kept text", after.split('id="bx-questions"')[1])
+        self.assertIn("Rows", after.split('id="bx-rank"')[1].split('id="bx-questions"')[0])
+        self.assertLess(after.index("Yes."), after.index('id="bx-boxes"'))
+        self.assertNotIn("Jump", after)
+        self.assertTrue(bp.lost(self.BEFORE, after.replace("Kept text", "")))
+
+
+@unittest.skipUnless(BUILT, "Build public first")
+class GuidePagesInBoxes(unittest.TestCase):
+    def test_answer_first_then_boxes_with_the_whole_page_in_the_html(self):
+        from python import box_pages as bp
+        for route in bp.PAGES:
+            for hi in (False, True):
+                markup = page(route, hi)
+                nav = re.search(r'<nav class="bx-nav".*?</nav>', markup, re.S)[0]
+                targets = re.findall(r'href="#([^"]+)"', nav)
+                self.assertGreaterEqual(len(targets), 4, route)
+                self.assertEqual(targets, re.findall(r'<section class="bx-panel" id="([^"]+)"', markup), route)
+                self.assertLess(markup.index('class="bx-short"'), markup.index('class="bx-nav"'), route)
+                self.assertEqual(len(re.findall(r"<h1[ >]", markup)), 1, route)
+                ids = re.findall(r'\sid="([^"]+)"', markup[markup.index("<main"):markup.index("</main>")])
+                self.assertEqual(len(ids), len(set(ids)), (route, hi))
+                for target in set(re.findall(r'href="#([^"]+)"', markup[markup.index("<main"):])):
+                    self.assertIn(f'id="{target}"', markup, (route, hi))
 
 
 @unittest.skipUnless(BUILT, "Build public first")

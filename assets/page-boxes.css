@@ -1,0 +1,62 @@
+/* Guide pages in the boxes of the TV and phone pages. Loaded last. */
+body[data-bx]{--blue:#175ed4;--line:#d9e0e9;background:#fff!important;color:#0c0d10;color-scheme:light}
+html:has(body[data-bx]){scroll-behavior:auto!important}
+body[data-bx] .cwg-bar .cwg-s,body[data-bx] .cwg-logo b{background:var(--blue);border-color:var(--blue);color:#fff}
+body[data-bx] .cwg-nav a[aria-current],body[data-bx] .cwg-nav a:hover{color:#103f81;background:#edf4ff;border-color:var(--blue)}
+body[data-bx] main{box-sizing:border-box;width:100%;max-width:1010px;margin:0 auto;padding:clamp(14px,3.1vw,32px);background:#fff;box-shadow:none;border:0}
+body[data-bx] main>article{margin:0;padding:0;border:0;background:none;box-shadow:none;max-width:none;width:100%}
+body[data-bx] main :is(.bx-tap,.bx-close,.bx-panel,.bx-head,.bx-short,.bx-facts,.bx-facts *){box-sizing:border-box;min-width:0}
+body[data-bx] main :is(a,button,summary,input,select):focus-visible{outline:3px solid #1253c5;outline-offset:3px}
+body[data-bx] main .bx-top h1{font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.13;letter-spacing:-.035em;font-weight:780;margin:6px 0 14px;color:#0c0d10;max-width:none}
+body[data-bx] main .bx-top :is(.eyebrow,.bg-eyebrow){margin:0;font-size:13px;color:#4a5568}
+body[data-bx] main .bx-top :is(.eyebrow,.bg-eyebrow)::before{display:none}
+body[data-bx] main .bx-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 14px;padding:15px 0;border:1px solid var(--line);border-radius:15px;background:#fff}
+body[data-bx] main .bx-facts div{display:grid;align-content:start;justify-items:center;gap:6px;padding:0 5px;text-align:center}
+body[data-bx] main .bx-facts div+div{border-left:1px solid var(--line)}
+body[data-bx] main .bx-facts dt{display:grid;justify-items:center;gap:5px;font-size:14px;font-weight:560}
+body[data-bx] main .bx-facts dd{margin:0;font-size:clamp(15px,2vw,22px);font-weight:740;line-height:1.25;letter-spacing:-.02em}
+body[data-bx] main .bx-facts small{display:block;margin-top:4px;font-size:13px;font-weight:450;letter-spacing:0;line-height:1.3}
+body[data-bx] main .bx-short{border:1px solid #cfd9e6;border-left:4px solid var(--blue);border-radius:13px;background:#f6f9ff;padding:14px 16px;margin:0 0 14px;color:#0c0d10}
+body[data-bx] main .bx-short>*,body[data-bx] main .bx-short .ten-answer{margin:0;padding:0;border:0;background:none;box-shadow:none;max-width:none;color:inherit}
+body[data-bx] main .bx-short h2{font-size:1.2rem;line-height:1.3;margin:0 0 8px;letter-spacing:-.02em;color:#0c0d10}
+body[data-bx] main .bx-short :is(p,li){font-size:1rem;line-height:1.55;color:#0c0d10}
+body[data-bx] main .bx-short p{margin:0}
+body[data-bx] main .bx-short p+p{margin-top:9px}
+body[data-bx] main .bx-short table{background:#fff}
+body[data-bx] main .bx-share{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+body[data-bx] main .bx-share :is(.cwg-share,.cw-go){min-height:44px;display:inline-flex;align-items:center;margin:0;padding:9px 15px;border:1px solid #c7d2e4;border-radius:11px;background:#fff!important;color:#112340!important;font-size:15px;font-weight:600;text-decoration:none;box-shadow:none}
+body[data-bx] main .bx-share .cw-go{background:var(--blue)!important;border-color:var(--blue);color:#fff!important}
+body[data-bx] main .bx-share .cw-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+body[data-bx] main .bx-nav{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;border:0;background:none;scroll-margin-top:116px}
+body[data-bx] main .bx-tap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px;padding:12px 14px;border:1px solid var(--blue);border-radius:13px;background:#fff;color:#0c0d10!important;font-size:1rem;font-weight:690;line-height:1.3;letter-spacing:-.01em;text-decoration:none}
+body[data-bx] main .bx-tap::after{content:"+";flex:none;font-size:23px;line-height:1;font-weight:450;color:var(--blue)}
+body[data-bx] main .bx-tap:hover{background:#f4f8ff}
+body[data-bx] main .bx-tap[aria-expanded=true]{background:#eef5ff;box-shadow:inset 0 0 0 1.5px var(--blue)}
+body[data-bx] main .bx-tap[aria-expanded=true]::after{content:"−"}
+.bx-js body[data-bx] .bx-panel:not(.bx-open){display:none}
+body[data-bx] main .bx-panel{margin:14px 0 0;padding:clamp(12px,3vw,26px);border:1px solid #bccce0;border-radius:16px;background:#fff;scroll-margin-top:116px;max-width:none}
+body[data-bx] main .bx-panel [id]{scroll-margin-top:116px}
+body[data-bx] main .bx-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}
+body[data-bx] main .bx-head h2{margin:0;font-size:clamp(1.3rem,2.75vw,1.8rem);line-height:1.15;letter-spacing:-.035em;color:#0c0d10;outline:none}
+body[data-bx] main .bx-close{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--blue);border-radius:10px;color:#0c0d10;font-size:.9rem;font-weight:620;text-decoration:none}
+html:not(.bx-js) body[data-bx] .bx-close{display:none}
+body[data-bx] main .bx-panel>:not(.bx-head){max-width:none}
+body[data-bx] main .bx-panel>:is(section,div,details,aside):not(.bx-head):not(:last-child){margin-bottom:22px}
+body[data-bx] main .bx-panel h2:not(.bx-head h2){font-size:1.2rem;line-height:1.3;letter-spacing:-.015em}
+body[data-bx] main .bx-below{margin-top:22px}
+body[data-bx] main .bx-below>*{max-width:none}
+body[data-bx] main .bx-below :is(.byline,.bg-byline){margin:16px 0 0;font-size:14px}
+@media(max-width:695px){body[data-bx] main .bx-nav{grid-template-columns:1fr 1fr;gap:10px}}
+body[data-bx] main .bx-share:empty{display:none}
+body[data-bx] main .bx-top+.cwg-share,body[data-bx] main .bx-top .cwg-share{display:inline-flex;align-items:center;min-height:44px;margin:0 0 14px;padding:8px 14px;border:1px solid #c7d2e4;border-radius:11px;background:#fff!important;color:#112340!important;font-size:14px;font-weight:600;box-shadow:none}
+body[data-bx] main :is(.bx-short,.bx-below,.bx-top,.bx-panel) a:not([class]),body[data-bx] .cwg-crumbs a{color:#12489f;text-decoration-color:var(--blue)}
+body[data-bx] footer{box-sizing:border-box;width:100%;max-width:1010px;margin:0 auto;padding:18px clamp(14px,3.1vw,32px);border:0;border-top:1px solid var(--line);background:#fff;color:#4a5568;font-size:14px;line-height:1.55}
+body[data-bx] main .bx-below footer{margin-top:18px;padding:14px 0 0}
+body[data-bx] footer :is(p,span,strong,small,div){color:#4a5568;background:none;font-size:14px}
+body[data-bx] footer a{color:#12489f;text-decoration-color:var(--blue)}
+@media(max-width:695px){body[data-bx] main .bx-tap:last-child:nth-child(odd){grid-column:1/-1}}
+/* One blue on the page: the store buttons and pick cards follow the boxes. */
+body[data-bx] main .bx-panel :is(.buy .primary,.cw-buy,.budget-lane-cta){background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
+body[data-bx] main .bx-panel .cw-pick{border-color:var(--line)!important;border-inline-start:4px solid var(--blue)!important;border-radius:12px}
+body[data-bx] main .bx-panel .cw-role{color:#103f81!important}
+@media(max-width:760px){body[data-bx] main .bg .bx-panel tbody th{width:auto!important}}
