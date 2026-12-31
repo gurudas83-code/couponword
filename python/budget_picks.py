@@ -53,9 +53,9 @@ UNDER_20 = (
      ("Launched with 6 years of security updates, and its 6000 mAh battery is larger than the F16’s below.",
       "लॉन्च से 6 साल के security update, और 6000 mAh की बैटरी नीचे वाले F16 से बड़ी है।"),
      ("you watch a lot of video; the screen is LCD and only 720p.", "आप वीडियो बहुत देखते हैं; स्क्रीन LCD है और सिर्फ़ 720p।")),
-    ("Samsung Galaxy F16 5G", ("Lowest price, six years of updates", "सबसे कम दाम, छह साल अपडेट"),
-     ("Six years of security updates from launch and an AMOLED screen, at the lowest price of these five.",
-      "लॉन्च से छह साल के security update और AMOLED स्क्रीन, इन पाँचों में सबसे कम दाम पर।"),
+    ("Samsung Galaxy F16 5G", ("Six years of updates, AMOLED screen", "छह साल अपडेट, AMOLED स्क्रीन"),
+     ("Six years of security updates from launch and an AMOLED screen, for less than the M17e.",
+      "लॉन्च से छह साल के security update और AMOLED स्क्रीन, M17e से कम दाम में।"),
      ("you play heavy games or keep many apps open; the version we checked has 4 GB of RAM.", "आप भारी गेम खेलते हैं या कई ऐप साथ चलाते हैं; हमने जो वेरिएंट देखा उसमें 4 GB RAM है।")),
 )
 UNDER_25 = (

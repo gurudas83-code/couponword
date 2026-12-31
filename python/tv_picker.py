@@ -81,7 +81,7 @@ USES = {
     "movies": ("फ़िल्में", "Dolby Vision या OLED पैनल।"),
     "bedroom": ("बेडरूम", "32 से 43 इंच की स्क्रीन।"),
     "sound": ("आवाज़", "कम से कम 40 W स्पीकर या Dolby Atmos।"),
-    "cricket": ("क्रिकेट", "दर्ज नेटिव रिफ़्रेश कम से कम 120 Hz।"),
+    "cricket": ("क्रिकेट", "120 Hz स्क्रीन। इससे मदद मिलती है, पर ज़रूरी नहीं: अच्छे 60 Hz TV पर भी क्रिकेट ठीक दिखता है।"),
 }
 USES_EN = {
     "gaming": ("Gaming / PS5", "Documented native refresh of at least 120 Hz, plus HDMI 2.1 or confirmed 4K 120 Hz+ input."),
@@ -89,7 +89,7 @@ USES_EN = {
     "movies": ("Movies", "Dolby Vision or an OLED panel."),
     "bedroom": ("Bedroom", "A 32 to 43-inch screen."),
     "sound": ("Sound", "At least 40 W of speakers or Dolby Atmos."),
-    "cricket": ("Cricket", "Documented native refresh of at least 120 Hz."),
+    "cricket": ("Cricket", "120 Hz screen. Helpful, not essential: a good 60 Hz TV also shows cricket well."),
 }
 FAQ = (
     ("QLED और Mini-LED में क्या फ़र्क़ है?", "QLED रंग की परत (quantum dot) बताता है, Mini-LED बैकलाइट बताता है। कुछ TV में दोनों होते हैं।"),
@@ -417,7 +417,7 @@ def size_collections(rows, lang):
         groups.append(f'''<details class="tv-size-group size-{size}" id="tv-size-{size}" data-tv-size="{size}">
 <summary><span class="tv-size-art"><b>{size}″</b></span>
 <span class="tv-size-copy"><strong>{T(lang, en, hi)}</strong><small>{esc(types)}</small>
-<span class="tv-size-meta"><span data-group-count>{len(items)} {T(lang, "models", "मॉडल")}</span> · {T(lang, f"≈{width} cm wide", f"लगभग {width} सेमी चौड़ी")}</span></span>
+<span class="tv-size-meta"><span data-group-count>{len(items)} {T(lang, "model" if len(items) == 1 else "models", "मॉडल")}</span> · {T(lang, f"≈{width} cm wide", f"लगभग {width} सेमी चौड़ी")}</span></span>
 <span class="tv-size-caret" aria-hidden="true"></span></summary>
 <div class="tv-size-content">{info}<div class="tv-grid">{group_cards}</div></div></details>''')
     return "".join(groups)
@@ -457,7 +457,7 @@ def gaming_quick_table(rows):
 def room_size_example():
     return ('<section class="tv-tools" aria-labelledby="tv-seven-foot">'
             '<h2 id="tv-seven-foot">43 or 55 inches at 7 feet?</h2>'
-            '<p>Start with 55 inches for a bigger picture: about 32° of your view versus 25° for 43 inches. '
+            '<p>At 7 ft, 50 inches is the everyday size. Go to 55 for films: it fills about 32° of your view, against 25° for 43 inches. '
             'For DTH, try your usual channel on both from the same seat.</p>'
             '<ul><li><strong>100 cm cabinet opening:</strong> 55-inch screen alone is about 122 cm wide, so it cannot fit. '
             'A 43-inch screen is about 95 cm; check the full body, stand and clearance.</li>'
@@ -510,7 +510,7 @@ def page(rows, updated, lang="en"):
 {(room_size_example() + chr(10) + gaming_quick_table(rows)) if lang == "en" else ""}
 <section id="picker" aria-labelledby="catalogue-heading">
 <p class="tv-kicker">{T(lang, "THE TV COLLECTION", "TV कलेक्शन")}</p>
-<h2 id="catalogue-heading" tabindex="-1">{T(lang, "Choose your exact screen size", "स्क्रीन का एक्ज़ैक्ट साइज़ चुनें")}</h2>
+<h2 id="catalogue-heading" tabindex="-1">{T(lang, "Choose your exact screen size", "स्क्रीन का साइज़ चुनें")}</h2>
 <p class="grid-note">{T(lang, "Open a size to see its TVs and compare 2–3 picks. QuickCommerce prices can vary by PIN. Confirm stock and price at the store. Store links may earn us a commission at no extra cost to you.", "साइज़ खोलकर उसके TV देखें और 2–3 मॉडल की तुलना करें। QuickCommerce के दाम PIN के हिसाब से बदल सकते हैं। दुकान पर दाम और स्टॉक जाँचें। दुकान के लिंक से हमें कमीशन मिल सकता है, आपकी कीमत नहीं बढ़ती।")}</p>
 {tv_graphic_note(lang)}
 <div id="tv-filter-status" class="tv-filter-status" hidden><p id="tv-count" role="status"></p><a href="#panel-picker">{T(lang, "Change panel ↓", "पैनल बदलें ↓")}</a><button type="button" id="tv-budget-clear" hidden>{T(lang, "Clear budget only", "सिर्फ बजट हटाएँ")}</button><button type="reset" form="tv-picker">{T(lang, "Clear filters", "फ़िल्टर हटाएँ")}</button></div>
@@ -1202,7 +1202,7 @@ def publish_sizes(destination, rows, lang="en"):
             title = "42 इंच OLED TV: मेज़ पर आएगा या नहीं, दाम और 48 इंच से तुलना"
             description = "LG के 42 इंच OLED TV: 42 और 48 इंच C6 को अपनी मेज़ या कैबिनेट के नाप से मिलाएँ, फिर तारीख़ वाले दाम, आवाज़ और गेमिंग देखें।"
         if lang == "hi":
-            body = (f'<h1>{esc(title)}</h1><p class="byline">TV सूची में कंपनी-स्रोत की सबसे नई जाँच: {esc(latest_check())}</p>'
+            body = (f'<h1>{esc(title)}</h1><p class="byline">स्पेक्स आख़िरी बार जाँचे: {esc(latest_check())}</p>'
                     f'<p>{esc(intro)} नीचे {len(matches)} मॉडल हैं; हर जानकारी कंपनी या दुकान के स्रोत से ली गई है, जो पक्की नहीं है वह नहीं दिखाई गई।</p>'
                     f'<p><a href="/hi/tvs/tv-size-calculator/">कमरे का साइज़ जाँचें</a> · <a href="/hi/tvs/?size={size}#picker">यह साइज़ TV चुनने वाले टूल में खोलें</a> · <a href="/tvs/how-to-choose/">TV खरीदने की गाइड (English)</a></p>'
                     f'{desk42_hindi() if size == 42 and any(r.get("code") == "OLED42C6PLA" for r in matches) else ""}{quick}<h2>{size} इंच स्क्रीन कितनी बड़ी होती है</h2><p>16:9 की {size} इंच स्क्रीन लगभग {width} सेमी चौड़ी और {height} सेमी ऊँची होती है (फ़्रेम और स्टैंड अलग)। वेंटिलेशन और माउंट की जगह के लिए उसी मॉडल का मैनुअल देखें।</p>'
@@ -1212,7 +1212,7 @@ def publish_sizes(destination, rows, lang="en"):
                     f'<h2>अक्सर पूछे जाने वाले सवाल</h2>{visible_faq}<nav aria-label="दूसरे साइज़">दूसरे साइज़: {others}</nav>'
                     '<footer><p>Coupon World एफ़िलिएट प्रोग्राम में शामिल है, जिसमें Amazon Associates भी है। As an Amazon Associate I earn from qualifying purchases.</p></footer>')
         else:
-            body = (f'<h1>{esc(title)}</h1><p class="byline">Latest maker-source check in the TV catalogue: {esc(latest_check())}</p>'
+            body = (f'<h1>{esc(title)}</h1><p class="byline">Specs last checked: {esc(latest_check())}</p>'
                     f'<p>{esc(intro)} Below are {len(matches)} models; every spec comes from a maker or retailer source, and unconfirmed fields are left out.</p>'
                     f'<p><a href="/tvs/tv-size-calculator/">Check your room size</a> · <a href="/tvs/?size={size}#picker">Open this size in the TV picker</a> · <a href="/tvs/how-to-choose/">TV buying guide</a></p>'
                     f'{quick}<h2>How big is a {size}-inch screen?</h2><p>A 16:9 {size}-inch screen is about {width} cm wide and {height} cm tall (frame and stand extra). Check the model’s manual for ventilation and mounting clearance.</p>'

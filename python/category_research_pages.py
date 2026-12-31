@@ -241,8 +241,8 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 <h2 id="charger-title">When a 45 W charger is no upgrade</h2>
 <p>A USB-C plug can fit without delivering the fastest charge. For that, the <strong>device, adapter and cable</strong> must support the same charging mode. If you keep the same phone, check its supported input before replacing a working adapter.</p>
 <div class="ax-matrix">
-<div><h3>iPhone</h3><p>Look up the exact generation and connector before buying. Apple’s 20 W adapter is one documented option, but not a promise of peak speed for every iPhone. The adapter does not include a cable.</p><a href="/accessories/apple-20w-usb-c-adapter/">Apple 20 W evidence card</a> · <a href="https://support.apple.com/en-in/102574">Apple charging by model</a></div>
-<div><h3>Galaxy</h3><p>Samsung’s EP-T2510 is a 25 W PD 3.0 PPS unit without a cable. Buy a 45 W setup only if your Galaxy supports it; Samsung specifies a suitable 5 A cable for its documented 45 W setup.</p><a href="/accessories/samsung-ep-t2510-25w/">Samsung 25 W evidence card</a> · <a href="https://www.samsung.com/in/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/">Samsung setup guide</a></div>
+<div><h3>iPhone</h3><p>Look up the exact generation and connector before buying. Apple’s 20 W adapter is one documented option, but not a promise of peak speed for every iPhone. The adapter does not include a cable.</p><a href="/accessories/apple-20w-usb-c-adapter/">Apple 20 W details</a> · <a href="https://support.apple.com/en-in/102574">Apple charging by model</a></div>
+<div><h3>Galaxy</h3><p>Samsung’s EP-T2510 is a 25 W PD 3.0 PPS unit without a cable. Buy a 45 W setup only if your Galaxy supports it; Samsung specifies a suitable 5 A cable for its documented 45 W setup.</p><a href="/accessories/samsung-ep-t2510-25w/">Samsung 25 W details</a> · <a href="https://www.samsung.com/in/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/">Samsung setup guide</a></div>
 <div><h3>Pixel or shared desk</h3><p>Google lists PPS adapters rated 30 W or more and other USB PD adapters rated 15 W or more as charging options. That is not the peak rate of every Pixel. For a laptop and phone together, check the output available to each port when both are used.</p><a href="https://support.google.com/pixelphone/answer/7106961?hl=en-in">Google Pixel charging help</a></div>
 </div>
 <p class="ax-insight"><strong>Easy mistake:</strong> A cable’s charging rating does not tell you its data speed or video support. If you also need a monitor or fast file transfers, check those capabilities separately. For an India-market adapter, check the exact model and its BIS registration. <a href="https://www.usb.org/cable_connector">USB-IF cable guidance</a> · <a href="https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-ii-registration-scheme/?lang=en">BIS product scope</a></p>
@@ -255,7 +255,7 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 <div><h3>Calls</h3><p>ANC mainly describes what you hear. If noisy calls matter, look for comparable mic recordings in traffic or wind. More mics or a higher ANC number do not establish clearer calls.</p></div>
 <div><h3>Workout &amp; everyday</h3><p>Check tip sizes, exact device/app and codec support, and the separate water-resistance wording for the buds and case. Confirm the retailer’s return policy before buying for fit.</p></div>
 </div>
-<p class="ax-insight"><strong>Read the claim correctly:</strong> OnePlus documents up to 49 dB ANC for Buds 3. That is a manufacturer maximum, not an independent score or a promise of uniform noise reduction. <a href="/accessories/oneplus-buds-3/">Buds 3 evidence card</a> · <a href="https://www.oneplus.in/oneplus-buds-3/specs">OnePlus India specifications</a></p>
+<p class="ax-insight"><strong>Read the claim correctly:</strong> OnePlus documents up to 49 dB ANC for Buds 3. That is a manufacturer maximum, not an independent score or a promise of uniform noise reduction. <a href="/accessories/oneplus-buds-3/">Buds 3 details</a> · <a href="https://www.oneplus.in/oneplus-buds-3/specs">OnePlus India specifications</a></p>
 <div class="ax-links"><a href="/accessories/earbuds-20/">Compare 20 India-market earbuds →</a></div>
 </section>
 <section class="ax-brief" id="power-bank-guide" aria-labelledby="power-bank-title">
@@ -267,7 +267,7 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 <div><h3>Fly with it</h3><p>Read the printed Wh rating, protect the terminals, and check your airline’s current carriage and in-flight rules. Keep power banks in carry-on, not checked luggage. <a href="https://www.iata.org/batteries">IATA passenger guidance</a></p></div>
 </div>
 <div class="ax-calculator">
-<div><h3>Convert a cell label to Wh</h3><p>Wh = mAh × nominal cell voltage ÷ 1,000. The estimate is stored energy, not energy delivered to your phone. Use the printed Wh label for travel.</p><p><a href="/accessories/xiaomi-power-bank-4i-20000-33w/">Xiaomi 4i evidence card</a>: Xiaomi lists <strong>74 Wh</strong> for the 20,000 mAh model. <a href="https://www.mi.com/in/product/xiaomi-power-bank-4i-20000mah-33w-sonic-charge/specs/">Xiaomi specifications</a></p></div>
+<div><h3>Convert a cell label to Wh</h3><p>Wh = mAh × nominal cell voltage ÷ 1,000. The estimate is stored energy, not energy delivered to your phone. Use the printed Wh label for travel.</p><p><a href="/accessories/xiaomi-power-bank-4i-20000-33w/">Xiaomi 4i details</a>: Xiaomi lists <strong>74 Wh</strong> for the 20,000 mAh model. <a href="https://www.mi.com/in/product/xiaomi-power-bank-4i-20000mah-33w-sonic-charge/specs/">Xiaomi specifications</a></p></div>
 <form id="ax-wh-form" hidden aria-label="Power bank watt-hour calculator">
 <label for="ax-mah">Cell capacity (mAh)</label><input id="ax-mah" type="number" min="1" max="1000000" step="1" value="20000" required>
 <label for="ax-volts">Nominal cell voltage (V)</label><input id="ax-volts" type="number" min="0.1" max="100" step="0.01" value="3.7" required>
@@ -287,7 +287,7 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 </section>
 """ if category == "accessories" else ""
     hero_class = "cr-hero ax-hero" if category == "accessories" else "cr-hero"
-    hero_heading = "Mobile accessories, without the guesswork." if category == "accessories" else esc(title) + ", with the sources visible."
+    hero_heading = "Which charger, earbuds or power bank should you buy?" if category == "accessories" else esc(title) + ", with the sources visible."
     hero_art = """<div class="ax-art" aria-hidden="true"><svg viewBox="0 0 320 236" fill="none" focusable="false">
 <rect x="22" y="21" width="276" height="194" rx="25" stroke="#456762"/><path d="M94 21v194M160 21v194M226 21v194M22 85h276M22 150h276" stroke="#3a5b56"/>
 <rect x="47" y="89" width="64" height="68" rx="16" fill="#a1f4cb"/><path d="M68 89V72m23 17V72m-21 54h17" stroke="#a1f4cb" stroke-width="6" stroke-linecap="round"/><path d="M70 132h18" stroke="#193e38" stroke-width="5" stroke-linecap="round"/>
@@ -295,21 +295,23 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 <rect x="209" y="81" width="65" height="84" rx="15" fill="#ffdaa8"/><path d="M234 81v-5a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v5m-6 22-12 21h14l-8 18" stroke="#ffdaa8" stroke-width="5" stroke-linecap="round"/><path d="m245 103-12 21h14l-8 18" stroke="#563e2d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div>""" if category == "accessories" else ""
     hub_link = '<a href="#accessory-study">Start with the buying guide</a>' if category == "accessories" else f'<a href="/{other}/">Explore mobile accessories</a>'
-    body = f'''<p class="cr-crumb"><a href="/">Home</a> / {esc(title)}</p>
-<section class="{hero_class}"><div class="ax-hero-copy"><p class="cr-eyebrow">India · evidence-first research</p>
-<h1>{hero_heading}</h1>
-<p>{esc(meta["description"])}</p>
-<div class="cr-stat-row" aria-label="Research coverage">
+    # Counts of our own records are no help to someone looking for a charger.
+    counters = "" if category == "accessories" else f'''<div class="cr-stat-row" aria-label="Research coverage">
 <span><strong>{len(items)}</strong><small>models reviewed</small></span>
 <span><strong>{sum(len(r["specifications"]) for r in items)}</strong><small>maker facts</small></span>
 <span><strong>{len(brands)}</strong><small>manufacturers</small></span>
-</div>
+</div>'''
+    body = f'''<p class="cr-crumb"><a href="/">Home</a> / {esc(title)}</p>
+<section class="{hero_class}"><div class="ax-hero-copy"><p class="cr-eyebrow">{"Chargers, earbuds and power banks · India" if category == "accessories" else "India · evidence-first research"}</p>
+<h1>{hero_heading}</h1>
+<p>{"Find your phone in the table below to see the charger and cable it needs. Then compare 20 earbuds, or check a power bank before you fly." if category == "accessories" else esc(meta["description"])}</p>
+{counters}
 <div class="cr-actions"><a class="cr-primary" href="#cr-explore-title">{'Browse accessories' if category == 'accessories' else 'Browse televisions'}</a>
 {hub_link}
 <a href="/guides/about-coupon-world/">How our evidence works</a></div></div>{hero_art}</section>
 {accessory_guide}
 {power_comparison() if category == "accessories" else ""}
-<section aria-labelledby="cr-explore-title"><h2 id="cr-explore-title">Explore the source-reviewed catalogue</h2>
+<section aria-labelledby="cr-explore-title"><h2 id="cr-explore-title">{"Chargers, earbuds and power banks we have checked" if category == "accessories" else "TVs we have checked"}</h2>
 <p class="cr-section-intro">Use search and filters to narrow the list. Each card shows a small preview; open the full page for every documented fact, its maker link, compatibility caution and what remains unknown.</p>
 <p>Filter by manufacturer or product type, then compare up to three <strong>same-type</strong> models side by side. Start with the facts relevant to your phone, laptop, console or listening habits and follow the linked source before buying.</p>
 <form class="cr-filters" id="cr-filters" role="search">

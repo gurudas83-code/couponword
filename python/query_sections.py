@@ -233,17 +233,21 @@ def video(pg):
     poco = pg.phones.get("POCO X7 Pro 5G", {})
     if "60 fps" not in str((poco.get("x") or {}).get("Rear video")):
         return None
+    # realme India, P3 Ultra specs, read 31 Dec 2026: "720P/1080P/4K@60fps".
+    if "realme P3 Ultra" not in pg.phones:
+        return None
+    ultra = pg.link(pg.phones["realme P3 Ultra"])
     return section("cwq-60fps", pg.t("Which phone under ₹30,000 records 4K at 60 fps?", "₹30,000 तक कौन सा फ़ोन 4K 60fps वीडियो बनाता है?"),
-                   pg.t(f'<p>The {pg.link(poco)}. POCO lists rear video up to 4K at 60 fps. We found no other phone on our list under ₹30,000 whose maker states that.</p>'
+                   pg.t(f'<p>The {pg.link(poco)} and the {ultra}. Both makers list rear video up to 4K at 60 fps. Compare the prices on their pages before you choose.</p>'
                         '<p>The CMF Phone 1 stops at 4K 30 fps, and so did the Motorola Edge 60 Fusion and Redmi Note 13 Pro. At 60 fps moving children, sport and traffic look smoother, but files are larger. For family videos in a dim room, 30 fps usually lets in more light.</p>',
-                        f'<p>{pg.link(poco)}। POCO के मुताबिक यह पीछे के कैमरे से 4K 60fps तक बनाता है। हमारी सूची में ₹30,000 से कम का कोई और फ़ोन नहीं मिला जिसके लिए कंपनी ने यह लिखा हो।</p>'
+                        f'<p>{pg.link(poco)} और {ultra}। दोनों कंपनियाँ पीछे के कैमरे से 4K 60fps तक बताती हैं। लेने से पहले दोनों के पेज पर दाम मिलाएँ।</p>'
                         '<p>CMF Phone 1 में 4K 30fps तक है। Motorola Edge 60 Fusion और Redmi Note 13 Pro में भी इतना ही था। 60fps पर दौड़ते बच्चे और खेल ज़्यादा साफ़ चलते दिखते हैं, पर फ़ाइल बड़ी बनती है। कम रोशनी में 30fps अक्सर बेहतर रहता है, क्योंकि कैमरे को ज़्यादा रोशनी मिलती है।</p>'))
 
 
 def ois_budget(pg):
     return by_budget(pg, "cwq-ois", pg.t("Camera phones by budget: ₹15,000, ₹20,000, ₹25,000, ₹30,000", "कैमरा फ़ोन: ₹15,000, ₹20,000, ₹25,000 और ₹30,000 में"),
                      pg.t("Only phones whose main camera has OIS on record. OIS steadies your hand; it does not promise good photos on its own.", "सिर्फ़ वे फ़ोन जिनके मुख्य कैमरे में OIS दर्ज है। OIS हाथ का हिलना सँभालता है, अच्छी फ़ोटो की गारंटी नहीं है।"),
-                     lambda p: text(p, "ois") == "YES", lambda p: p["p"][0], lambda p: f'{spec(p, "main"):.0f} MP' if spec(p, "main") else "")
+                     lambda p: text(p, "ois") == "YES", lambda p: p["p"][0], lambda p: f'{spec(p, "main"):.0f} MP' if spec(p, "main") else "", most=6)
 
 
 def sony(pg, cap):
@@ -282,10 +286,10 @@ PAIRS = (
      "X8 Pro नया है और उसमें चार की जगह छह साल के security update हैं। X7 Pro काफ़ी सस्ता है और अब भी तेज़ है, इसलिए ज़्यादातर लोग वही लें।"),
     ("POCO X7 Pro 5G", "POCO F7", "The F7 has the bigger battery. If games run well enough on the X7 Pro for you, keep the difference.",
      "F7 की बैटरी बड़ी है। आपके गेम X7 Pro पर ठीक चलते हैं तो बाकी पैसे बचाएँ।"),
-    ("POCO X7 Pro 5G", "realme P3 Ultra", "They are close. The POCO has a larger battery, faster charging and a water rating we could confirm.",
-     "दोनों पास-पास हैं। POCO में बैटरी बड़ी है, चार्जिंग तेज़ है और पानी से बचाव की रेटिंग पक्की मिली है।"),
-    ("Samsung Galaxy A56 5G", "Samsung Galaxy A57 5G", "The A57 is lighter and rated IP68. Cameras and battery size are the same on paper, so buy the A56 if it costs clearly less.",
-     "A57 हल्का है और IP68 रेटिंग वाला है। काग़ज़ पर कैमरा और बैटरी एक जैसे हैं, इसलिए A56 साफ़ सस्ता मिले तो वही लें।"),
+    ("POCO X7 Pro 5G", "realme P3 Ultra", "They are close. The POCO has a larger battery and faster charging. Both list the same water ratings.",
+     "दोनों पास-पास हैं। POCO में बैटरी बड़ी है और चार्जिंग तेज़ है। पानी से बचाव की रेटिंग दोनों की एक जैसी है।"),
+    ("Samsung Galaxy A56 5G", "Samsung Galaxy A57 5G", "The A57 is lighter and rated IP68. It launched at ₹56,999 (8/256 GB). Cameras and battery size are the same on paper, so most people should take the A56.",
+     "A57 हल्का है और IP68 रेटिंग वाला है। 8/256 GB का लॉन्च दाम ₹56,999 था। काग़ज़ पर कैमरा और बैटरी एक जैसे हैं, इसलिए ज़्यादातर लोग A56 लें।"),
 )
 
 
@@ -369,6 +373,8 @@ def tv_budget(pg):
             rows.append((pg.t(f"Under {rupees(cap)}", f"{rupees(cap)} तक") if not floor else f"{rupees(floor)}–{rupees(cap)}", "<br>".join(tv_cell(pg, r) for r in found[:5])))
     return section("cwq-tvbudget", pg.t("Best smart TV under ₹15,000, ₹20,000, ₹30,000 and ₹50,000: what you get", "₹15,000, ₹20,000, ₹30,000 और ₹50,000 तक का TV: क्या मिलेगा"),
                    table((pg.t("Budget", "बजट"), pg.t("TVs and the price we saw", "TV और हमारा देखा दाम")), rows)
+                   + pg.t('<p>Each row shows the five lowest prices we saw. Want a bigger screen? Prices for <a href="/tvs/75-inch/">75-inch TVs</a> are on their own page.</p>',
+                          '<p>हर बजट में सबसे कम दाम वाले पाँच TV हैं। बड़ी स्क्रीन चाहिए तो <a href="/hi/tvs/75-inch/">75 इंच TV के दाम</a> अलग पेज पर हैं।</p>')
                    + first_price(pg, all_rows)) if len(rows) > 2 else None
 
 
@@ -534,6 +540,7 @@ def type_c(pg):
                                                               ("iPhone 18 Pro, 18 Pro Max", "60 W USB-C PD 3.2 with AVS, Apple says", "USB-C to USB-C, comes with the phone"),
                                                               ("Galaxy that takes 25 W", '<a href="/accessories/samsung-ep-t2510-25w/">25 W PD with PPS</a>', "USB-C to USB-C, 3 A"),
                                                               ("Galaxy A36, A56, S25 Ultra", "45 W PD with PPS", "USB-C to USB-C, 5 A"),
+                                                              ("Galaxy S26 Ultra", "60 W PD with PPS", "USB-C to USB-C, 5 A"),
                                                               ("Google Pixel", "45 W PD", "USB-C to USB-C, comes with the phone"),
                                                               ("OnePlus, OPPO, realme, vivo, Xiaomi", "The one from the box, or the same brand", "The brand’s own cable")))
                     + "<p><strong>Does it matter which charger you use?</strong> Any good USB-C PD charger will charge a USB-C phone safely, because the phone decides how much power to take. The wrong one is only slower. A bigger number does no harm and no good beyond your phone’s own limit.</p>"
@@ -632,7 +639,8 @@ def buds_pro(pg):
                     "<li><strong>Sony WF-1000XM6:</strong> rated longest here with noise cancelling on, and it supports LDAC.</li></ul>" + bud_table(pg, names)
                     + "<p><small>Makers’ figures, not our tests. A dash means the maker’s page does not say.</small></p>"),
             section("cwq-worth", "Are the OnePlus Buds Pro 3 worth buying?",
-                    "<p>Yes, if you have an Android phone that supports LHDC and want wireless charging. No, if you use an iPhone, or mainly want long battery life with noise cancelling: a cheaper pair does that as well on paper.</p>"))
+                    "<p>Yes, if you want wireless charging and the voice sensor for calls. No, if you use an iPhone, or mainly want long battery life with noise cancelling: a cheaper pair does that as well on paper. Do not buy them for Hi-Res alone.</p>"
+                    + ("<p><strong>Compare two stores before you pay.</strong> Croma listed the Midnight Opus pair at ₹7,864 on 21 December 2026; Flipkart had it at ₹12,999 on 28 December. We could not confirm Croma’s delivery, so check your PIN code there first.</p>" if (pg.today - date(2026, 12, 21)).days <= MAX_AGE else "")))
 
 
 def buds_three(pg):
@@ -725,11 +733,12 @@ def which_phone(pg):
 
 def best_hindi(pg):
     """The plainest question of all, answered with one phone for each budget."""
-    picks = ((10000, "Samsung Galaxy F05", "कॉल, WhatsApp और UPI", "/hi/seo/phones-under-10000.html"), (15000, "Samsung Galaxy F16 5G", "5G और छह साल के अपडेट", "/hi/answers/5g-mobile-under-20000/"),
+    picks = ((10000, "Samsung Galaxy F05", "कॉल, WhatsApp और UPI", "/hi/seo/phones-under-10000.html"), (10000, "Lava Bold N2 Lite", "कॉल, WhatsApp और UPI", "/hi/seo/phones-under-10000.html"),
+             (15000, "Samsung Galaxy F16 5G", "5G और छह साल के अपडेट", "/hi/answers/5g-mobile-under-20000/"), (15000, "POCO M7 Pro 5G", "AMOLED स्क्रीन और OIS कैमरा", "/hi/answers/5g-mobile-under-20000/"),
              (20000, "realme P3", "AMOLED स्क्रीन और 6000 mAh बैटरी", "/hi/answers/5g-mobile-under-20000/"), (25000, "Nothing Phone (3a)", "कैमरा, स्क्रीन और अपडेट, तीनों ठीक", "/hi/answers/5g-mobile-under-25000/"),
              (30000, "Samsung Galaxy A36 5G", "पानी से बचाव और लंबे अपडेट", "/hi/answers/5g-mobile-under-30000/"))
-    rows = [(f"{rupees(cap)} तक", pg.row(pg.phones[name]), f'{why}। <a href="{url}">और फ़ोन देखें</a>') for cap, name, why, url in picks
-            if name in pg.phones and pg.fresh(pg.phones[name]) and pg.phones[name]["p"][0] < cap]
+    from python.main_pages import first_in_stock
+    rows = [(f"{rupees(cap)} तक", pg.row(phone), f'{why}। <a href="{url}">और फ़ोन देखें</a>') for cap, phone, (why, url) in first_in_stock(pg, picks)]
     return section("cwq-best", "सबसे अच्छा मोबाइल कौन सा है? अपने बजट से देखें",
                    "<p>एक फ़ोन सबके लिए सबसे अच्छा नहीं होता। पहले बजट तय करें, फिर वह बात जो आपके लिए सबसे ज़रूरी है। हम हर बजट में यह लेते:</p>" + table(("बजट", "फ़ोन", "क्यों"), rows)
                    + '<p><strong>गेम खेलते हैं?</strong> <a href="/hi/answers/gaming-phone-under-30000/">गेमिंग फ़ोन</a> देखें। <strong>फ़ोटो ज़रूरी है?</strong> <a href="/hi/answers/camera-sabse-acha-under-30k/">कैमरा फ़ोन</a> देखें।</p>') if len(rows) > 2 else None
@@ -806,7 +815,7 @@ def link_next(root: Path) -> int:
             more = re.search(r'<[a-z]+\b[^>]*id="browse-more"', markup)
             at = next((e for e in ends if e > 0), more.start() if more else markup.rindex("</main>"))
             if '<div class="cwq">' in markup:  # after the new answers, not between them and the picks
-                at = max(at, section_end(markup, re.findall(r'<section id="(cwq-[a-z0-9]+)"', markup)[-1]) + len("</div>"))
+                at = max(at, section_end(markup, re.findall(r'<section id="(cwq-[a-z0-9-]+)"', markup)[-1]) + len("</div>"))
             markup = markup[:at] + block + markup[at:]
             path.write_text(markup if ".cwq{" in markup else markup.replace("</head>", CSS + "</head>", 1), "utf-8")
             done += 1
@@ -815,7 +824,7 @@ def link_next(root: Path) -> int:
     for hi in (False, True):
         path = file_of(root, ("/hi" if hi else "") + "/tvs/tv-size-calculator/")
         if path.is_file():
-            examples = [6, 8, 9, 10]
+            examples = [6, 7, 8, 10]
             short = ("<strong>रोज़ के लिए शुरुआती साइज़</strong> • " + ", ".join(
                 f"{ft} फ़ुट पर {size_for(ft)} इंच" for ft in examples) + "। फ़िल्मों के लिए जगह हो तो एक साइज़ बड़ा भी मिलाएँ।" if hi else
                 "<strong>Everyday starting points</strong> • " + ", ".join(
@@ -864,7 +873,8 @@ def publish(root: Path, today: date | None = None) -> dict:
         body = "".join(f'<section id="{i}"><h2>{escape(t)}</h2>{b}</section>' for i, t, b in blocks)
         label = "इस पेज के और जवाब" if hi else "More answers on this page"
         block = f'<div class="cwq">{f"<nav class=cwq-nav aria-label={chr(34)}{label}{chr(34)}>{nav}</nav>" if nav else ""}{body}</div>'
-        at = place(markup)
+        # The charger table is what most visitors to the accessories hub came for.
+        at = markup.index("</section>", markup.index("</h1>")) + len("</section>") if route == "/accessories/" else place(markup)
         markup = markup[:at] + block + markup[at:]
         path.write_text(markup.replace("</head>", CSS + "</head>", 1), "utf-8")
         done[route] = len(blocks)

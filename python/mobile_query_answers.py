@@ -1016,7 +1016,8 @@ def _budget_step(g,rows,cards,hi, *, budget_extra=""):
         return ('<section class="answer-step"><h2>Check the exact price before stretching your budget</h2>'
                 '<p>Compare the same memory configuration at today’s unconditional price. Do not count a bank-card '
                 'offer or the value of an exchange unless it actually applies at checkout.</p></section>')
-    if cap and cap+5000<=100000 and norm(g['query']) != TARGET_5G_30000:
+    # The 5G budget pages have their own brand tables; this older count contradicted them.
+    if cap and cap+5000<=100000 and norm(g['query']) not in (TARGET_5G_20000, TARGET_5G_25000, TARGET_5G_30000):
         shown={display_model_title(c).casefold() for c in rows}
         more=[c for c in clean_target_rows(candidates(dict(g,cap=cap+5000),cards))
               if c['model_key'] not in have and display_model_title(c).casefold() not in shown]
