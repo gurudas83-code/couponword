@@ -335,12 +335,6 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
              "<p>जानकारी कंपनी के भारत वाले पेज से है; जहाँ कंपनी ने नहीं लिखा, वहाँ दुकान या खबर के पेज से। हर जवाब के नीचे स्रोत का लिंक है। हमने डिब्बे खुद खोलकर नहीं देखे। पैसे देने से पहले लिस्टिंग में “In the box” ज़रूर पढ़ें।</p>")
     out += (f'<p><label>{t("Find your phone", "अपना फ़ोन खोजें")} <input id="cb-find" type="search" autocomplete="off" placeholder="Galaxy A56, iPhone 16"></label> <span id="cb-none" role="status"></span></p>')
     out += box_panel(hi, phones or [r["phone"] for r in rows], {r["phone"]["n"] for r in rows})
-    if unclear:
-        title = t("Charger not mentioned in the box list", "बॉक्स की सूची में चार्जर का ज़िक्र नहीं")
-        out += f'<h2>{title}</h2>' + _table(
-            [t("Phone", "फ़ोन"), t("Box list", "बॉक्स सूची"), t("Phone accepts", "फ़ोन की सीमा"), t("Price seen", "देखा गया दाम")],
-            [[model(r), t("Ask seller", "विक्रेता से पूछें") + pack_label(r) + source(r),
-              f'{num(r["phone"]["s"]["w"])} W' if r["phone"]["s"].get("w") else "—", price_cell(r["phone"])] for r in unclear], title)
     out += f'<h2>{t("Phones sold without a charger", "इन फ़ोन के साथ चार्जर नहीं मिलता")}</h2>'
     buy = []
     for r in no:
@@ -365,6 +359,8 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         label, page, query = BUY[brand]
         if brand == "Apple":
             label = t("20 W USB-C up to the iPhone 16, 17e and Air; 40 W for the iPhone 17 and 17 Pro; 60 W (PD 3.2, AVS) for the 18 Pro", "iPhone 16 तक, 17e और Air के लिए 20 W USB-C; iPhone 17 और 17 Pro के लिए 40 W; 18 Pro के लिए 60 W (PD 3.2, AVS)")
+        if brand == "Samsung":
+            label = t("match your phone. 25 W for the F05 and S25; 45 W for the A36 and A56; 60 W for the S26 Ultra. All USB-C PD PPS", "अपने फ़ोन से मिलाएँ। F05 और S25 के लिए 25 W; A36 और A56 के लिए 45 W; S26 Ultra के लिए 60 W। सब USB-C PD PPS")
         links.append(f'<li>{brand}: {label}. ' + (f'<a href="{page}">{t("What we checked", "हमारी जाँच")}</a> · ' if page else "")
                      + f'<a href="https://www.amazon.in/s?k={query}&amp;tag={TAG}" rel="sponsored nofollow noopener noreferrer">{t("Search Amazon", "Amazon पर देखें")}</a></li>')
     samsung_45w = "https://www.samsung.com/in/business/mobile-accessories/45w-power-adapter-black-ep-t4511xbegin/"
@@ -385,6 +381,12 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
                 f'<a href="{samsung_45w}">Samsung India का यह USB PD PPS अडैप्टर</a> 5 A केबल के साथ आता है। '
                 'Amazon के एफ़िलिएट लिंक खोज के नतीजे दिखाते हैं। हमने ये चार्जर ख़ुद नहीं आज़माए हैं।</p>'))
     out += adapter_example(hi)
+    if unclear:
+        title = t("Charger not mentioned in the box list", "बॉक्स की सूची में चार्जर का ज़िक्र नहीं")
+        out += f'<h2>{title}</h2>' + _table(
+            [t("Phone", "फ़ोन"), t("Box list", "बॉक्स सूची"), t("Phone accepts", "फ़ोन की सीमा"), t("Price seen", "देखा गया दाम")],
+            [[model(r), t("Ask seller", "विक्रेता से पूछें") + pack_label(r) + source(r),
+              f'{num(r["phone"]["s"]["w"])} W' if r["phone"]["s"].get("w") else "—", price_cell(r["phone"])] for r in unclear], title)
     out += f'<h2>{t("Phones that come with a charger", "इन फ़ोन के डिब्बे में चार्जर मिलता है")}</h2>'
     head = [t("Phone", "फ़ोन"), t("Charger in the box", "डिब्बे का चार्जर"), t("Phone accepts", "फ़ोन लेता है"), t("Price seen", "देखा गया दाम")]
     unstated = t("Yes, watts not stated", "हाँ, वॉट नहीं लिखा")

@@ -6,6 +6,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from python.category_research_pages import SITE, esc, doc, schema
+from python.product_launch_prices import inr
 
 
 ROUTE = "/tvs/tv-size-calculator/"
@@ -232,10 +233,10 @@ def with_room_tools(body: str, hi: bool) -> str:
             continue
         fee = q.get("protect_fee")
         subtotal = q["flipkart_price"] + (fee or 0)
-        detail = f' + ₹{fee:,} {t("fee", "फ़ीस")} = ₹{subtotal:,}' if fee else ""
+        detail = f' + {inr(fee)} {t("fee", "फ़ीस")} = {inr(subtotal)}' if fee else ""
         listings.append(f'<a data-diagonal="{int(item["size"])}" data-amount="{subtotal}" '
                         f'href="{escape(q["flipkart"])}" rel="sponsored nofollow noopener noreferrer">'
-                        f'{escape(item["brand"])} {escape(item["code"])} · ₹{q["flipkart_price"]:,}{detail} · Flipkart · {when(q["date"])}</a>')
+                        f'{escape(item["brand"])} {escape(item["code"])} · {inr(q["flipkart_price"])}{detail} · Flipkart · {when(q["date"])}</a>')
     extra = f'''<label>{t("Extra inches (0–11)", "अतिरिक्त इंच (0–11)")}<input id="cw-inches" type="number" min="0" max="11" value="0" step="1"></label>
 <label>{t("Usage", "किसके लिए?")}<select id="cw-use">{options}</select></label>
 <label>{t("Budget in ₹ (optional)", "बजट ₹ (वैकल्पिक)")}<input id="cw-budget" type="number" min="1" max="10000000" step="1"></label>'''

@@ -37,11 +37,13 @@ UNDER_25 = (
     ("A big battery that fills fast", "OPPO K13 5G", "7,000 mAh battery with 80 W charging and an AMOLED screen.", "you want a camera with OIS, or security updates past three years from launch."),
 )
 HINDI = (
-    (10000, "Samsung Galaxy F05", "25 W चार्जिंग और लॉन्च से 4 साल के security update", "आपको 5G चाहिए; यह 4G फ़ोन है"),
-    (15000, "Samsung Galaxy F16 5G", "AMOLED स्क्रीन और लॉन्च से 6 साल के security update", "आप भारी गेम खेलते हैं; इसमें 4 GB RAM है"),
+    (10000, "Samsung Galaxy F05", "25 W चार्जिंग और लॉन्च से 4 साल के सुरक्षा अपडेट", "आपको 5G चाहिए; यह 4G फ़ोन है"),
+    (10000, "Lava Bold N2 Lite", "5000 mAh बैटरी और Android 15 Go", "आप कई ऐप या गेम चलाते हैं; इसमें 3 GB RAM है और यह 4G फ़ोन है"),
+    (15000, "Samsung Galaxy F16 5G", "AMOLED स्क्रीन और लॉन्च से 6 साल के सुरक्षा अपडेट", "आप भारी गेम खेलते हैं; इसमें 4 GB RAM है"),
+    (15000, "POCO M7 Pro 5G", "OIS कैमरा, AMOLED स्क्रीन और 45 W चार्जिंग", "डिलीवरी या कवर जोड़ने पर बजट ₹15,000 से ऊपर जाए"),
     (20000, "realme P3", "AMOLED स्क्रीन, 8 GB RAM और 6,000 mAh बैटरी", "आपको अल्ट्रावाइड कैमरा चाहिए"),
-    (25000, "Nothing Phone (3a)", "OIS कैमरा, AMOLED स्क्रीन और लॉन्च से 6 साल के security update", "डिब्बे में अडैप्टर चाहिए; USB-C केबल है, लेकिन अडैप्टर नहीं"),
-    (30000, "Samsung Galaxy M47 5G", "6,000 mAh बैटरी, OIS कैमरा और लॉन्च से 6 साल के security update", "आप घंटों भारी गेम खेलते हैं"),
+    (25000, "Nothing Phone (3a)", "OIS कैमरा, AMOLED स्क्रीन और लॉन्च से 6 साल के सुरक्षा अपडेट", "डिब्बे में अडैप्टर चाहिए; USB-C केबल है, लेकिन अडैप्टर नहीं"),
+    (30000, "Samsung Galaxy M47 5G", "6,000 mAh बैटरी, OIS कैमरा और लॉन्च से 6 साल के सुरक्षा अपडेट", "आप घंटों भारी गेम खेलते हैं"),
 )
 BANDS = ((0, 10000), (10000, 15000), (15000, 20000), (20000, 25000), (25000, 30000), (30000, 40000), (40000, 60000))
 
@@ -162,8 +164,20 @@ def tv(pg: Page, size: int) -> str:
     return wrap(("answer-first", "Which 55-inch TV should you buy?", first + tv_picks(pg, 55, TV55) + "<p><small>Chosen from maker specifications and dated prices; we have not tested these TVs.</small></p>"), *asked)
 
 
+def first_in_stock(pg: Page, picks) -> list:
+    """One phone a budget: the next choice steps in when the first has no fresh price or shows only Notify Me."""
+    from python.buyer_tools import guide_phone
+    rows = {}
+    for cap, name, *words in picks:
+        phone = fits(pg, name, cap)
+        phone = phone and guide_phone(phone)
+        if phone and cap not in rows and phone["p"][0] < cap and not phone.get("guide_listing", {}).get("notify"):
+            rows[cap] = (cap, phone, words)
+    return list(rows.values())
+
+
 def hindi_home(pg: Page) -> str:
-    rows = [(f"{rupees(cap)} तक", f"{pg.row(phone)}<br>{escape(why)}<br><strong>न लें अगर</strong> {escape(skip)}") for cap, name, why, skip in HINDI if (phone := fits(pg, name, cap))]
+    rows = [(f"{rupees(cap)} तक", f"{pg.row(phone)}<br>{escape(why)}<br><strong>न लें अगर</strong> {escape(skip)}") for cap, phone, (why, skip) in first_in_stock(pg, HINDI)]
     return wrap(("budget-picks", "किस बजट में पहले कौन सा फ़ोन देखें?", table(("बजट", "फ़ोन और हमारा देखा दाम"), rows)
                  + "<p><small>पसंद स्पेसिफिकेशन से है; हमने ये फ़ोन ख़ुद नहीं चलाए। आज का दाम और स्टॉक दुकान पर देख लें।</small></p>")) if len(rows) > 2 else ""
 
