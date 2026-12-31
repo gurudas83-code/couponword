@@ -35,9 +35,6 @@ PHONES = {
 ON_SALE = "2026-12-23"
 TEN_DAY = "2026-12-28"  # the under-10,000 listings were all opened on this day
 
-# The one pick that is openly above its page's limit.
-STRETCH = {(10000, "Samsung Galaxy F16 5G"): 1.3}
-
 # (phone, role, why, skip), each text as (English, Hindi).
 UNDER_20 = (
     ("realme P3", ("AMOLED screen and a big battery", "AMOLED स्क्रीन और बड़ी बैटरी"),
@@ -114,10 +111,6 @@ UNDER_10 = (
      ("Android 15 Go, the light version of Android, with a 5000 mAh battery and 64 GB of storage in the version we checked.",
       "Android 15 Go, यानी Android का हल्का रूप, साथ में 5000 mAh बैटरी और हमारे देखे वेरिएंट में 64 GB जगह।"),
      ("you use many apps or play games; it has 3 GB of RAM and charges at 10 W.", "आप कई ऐप या गेम चलाते हैं; इसमें 3 GB RAM है और चार्जिंग 10 W की है।")),
-    ("Samsung Galaxy F16 5G", ("If you can add about ₹2,500", "अगर करीब ₹2,500 और जोड़ सकें"),
-     ("5G, an AMOLED screen and 6 years of security updates from launch. For a phone you will keep for years, this is the better use of money.",
-      "5G, AMOLED स्क्रीन और लॉन्च से 6 साल के security update। यह ₹10,000 से ऊपर का विकल्प है। अपने PIN पर स्टॉक और अडैप्टर की कीमत पहले जाँचें।"),
-     ("₹10,000 is your firm limit.", "₹10,000 आपकी पक्की सीमा है।")),
 )
 
 # route: (cap, picks, title, description, h1, place the price block moves to), texts as (English, Hindi)
@@ -139,7 +132,7 @@ PAGES = {
         ("Which 8 GB RAM phone is right for college under ₹25,000?", "कॉलेज के लिए ₹25,000 तक कौन सा 8 GB RAM फ़ोन लें?"), r'<section id="answer-checks"'),
     "/seo/phones-under-10000.html": (10000, UNDER_10,
         ("Phones under ₹10,000 in India: what is left, and when to stretch", "₹10,000 से कम में बेस्ट फ़ोन: दाम, तुलना और 5G का सच"),
-        ("Three 4G phones that still fit under ₹10,000 in India, who should skip each, and why about ₹2,500 more gets you 5G and six years of updates.",
+        ("Compare three 4G phones listed under ₹10,000 in India. Check stock, charger and fees, plus the cost of moving to 5G.",
          "Samsung Galaxy F05, Redmi A3x और Lava Bold N2 Lite की तुलना: देखा गया दाम, RAM, चार्जर और किसे नहीं लेना चाहिए। साथ में ₹10,000 के आसपास के 5G फ़ोन।"),
         ("Which phone should you buy under ₹10,000?", "₹10,000 से कम में बेस्ट फ़ोन: कौन सा लें?"), r'<section class="decision-support"'),
 }
@@ -159,16 +152,17 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
         key, url = PHONES[name], phones[name]["u"]
         observed = seen(key)
         listing_note = ""
-        if hi and cap == 10000:
+        if cap == 10000:
             from python.hindi_under_ten import listing
             observed = (*observed[:-1], listing(observed[-1]))
             entry = manual_listing(name, observed, today)
             if entry:
                 observed = (entry["amount"], *observed[1:4], entry["date"], *observed[5:])
                 if entry["notify"]:
-                    listing_note = '<p><strong>सिर्फ़ Notify Me दिखा। नीचे वाला दाम पिछली लिस्टिंग का है।</strong></p>'
+                    listing_note = ('<p><strong>सिर्फ़ Notify Me दिखा। नीचे वाला दाम पिछली लिस्टिंग का है।</strong></p>' if hi else
+                                    '<p><strong>Notify Me only. The listed price does not confirm stock.</strong></p>')
         newest[name] = observed
-        if observed[0] >= cap * STRETCH.get((cap, name), 1):
+        if observed[0] >= cap:
             raise RuntimeError(f"{name} now costs {observed[0]}; it no longer fits under {cap}")
         if hi and "#" not in url and _file(root, "/hi" + url).is_file():
             url = "/hi" + url
@@ -183,7 +177,7 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
         head = "सीधी बात" if hi else "The short version"
         seen_day = day(TEN_DAY, hi)
         note = (f"<strong>Samsung Galaxy F05 तभी लें जब आपके PIN पर स्टॉक हो और चार्जर, फ़ीस व डिलीवरी समेत कुल ₹10,000 से कम हो।</strong> 128 GB चाहिए तो Redmi A3x का स्टॉक देखें। Lava Bold N2 Lite के जाँचे गए पैक में चार्जर है। सामान्य लिस्टिंग और PIN की तारीख़ें अलग हैं। हमने फ़ोन ख़ुद चलाकर नहीं परखे।" if hi else
-                f"Little is left under ₹10,000, and the 5G phones we opened within it on {seen_day} (Lava Yuva 5G, Infinix Hot 50 5G) were sold out. Below are three 4G phones inside the budget and one 5G phone just above it. We have not used them ourselves.")
+                f"Little is left under ₹10,000, and the 5G phones we opened within it on {seen_day} (Lava Yuva 5G, Infinix Hot 50 5G) were sold out. Check local stock and add delivery, fees and any charger to the listed prices for these three 4G phones. We have not used them ourselves.")
     else:
         head = f"हमारी {len(picks)} पसंद" if hi else f"Our {('four', 'five')[len(picks) - 4]} picks"
         note = (f"हर फ़ोन अलग ज़रूरत के लिए है, और {sale} को बिक्री की लिस्ट में था। हमने इन्हें ख़ुद चलाकर नहीं देखा; पसंद स्पेक्स से है। लिंक से आज का दाम, स्टॉक और विक्रेता देखें और {limit} से कम हो तभी लें।" if hi else
@@ -197,11 +191,13 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
     wait = ('<p><a href="/hi/guides/phone-price-now-or-wait/">दाम बढ़ रहे हैं: फ़ोन अभी लें या रुकें?</a></p>' if hi else
             '<p><a href="/guides/phone-price-now-or-wait/">Prices are rising: buy now or wait?</a></p>')
     extra = quick = ""
-    if hi and cap == 10000:
+    if cap == 10000:
         from python import hindi_under_ten as ten
+        extra = ten.f16_comparison(hi, today)
+    if hi and cap == 10000:
         links = {name: "/hi" + phones[name]["u"] if _file(root, "/hi" + phones[name]["u"].split("#")[0]).is_file() and "#" not in phones[name]["u"] else phones[name]["u"] for name in newest}
         quick, wait = ten.quick_table(newest, links, today), ""
-        extra = ten.five_g(root, today) + budget_tools(newest) + ten.buy_or_wait()
+        extra += ten.five_g(root, today) + budget_tools(newest) + ten.buy_or_wait()
         note += ' <a href="#phone-total">चार्जर और फ़ीस सहित कुल खर्च निकालें</a>'
     if picks is UNDER_25:
         from python import under_25k_5g as five

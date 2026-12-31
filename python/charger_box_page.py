@@ -19,7 +19,7 @@ from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from python.buyer_tools import PACKS, anchor, box_panel, adapter_example, manual_listing
+from python.buyer_tools import PACKS, anchor, box_panel, adapter_example, guide_phone, manual_listing
 from python.phone_box_protection import DATA, PRIORITY_BOXES, STANDALONE
 from python.phone_fact_pages import CSS, NS, SITE, _cards, _shell, day, host, num, rupees
 from python.phone_list_facts import _key
@@ -198,6 +198,7 @@ def _table(head: list[str], rows: list[list[str]], label: str) -> str:
 
 def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
     t = (lambda en, hin: hin) if hi else (lambda en, hin: en)
+    rows = [dict(r, phone=guide_phone(r["phone"])) for r in rows]
     yes = [r for r in rows if r["state"] == "yes"]
     no = [r for r in rows if r["state"] == "no"]
     unclear = [r for r in rows if r["state"] == "unlisted"]

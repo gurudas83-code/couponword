@@ -70,6 +70,8 @@ class Page:
 
     def row(self, phone: dict, extra: str = "") -> str:
         bits = [x for x in (self.memory(phone), extra) if x]
+        if phone.get("guide_listing", {}).get("notify"):
+            bits.append(self.t("Notify Me only", "सिर्फ़ Notify Me"))
         return f'{self.link(phone)} · {rupees(phone["p"][0])}' + (f' <small>{" · ".join(bits)} · {self.when(phone["p"][2])}</small>' if bits else f' <small>{self.when(phone["p"][2])}</small>')
 
     def under(self, cap: int, floor: int = 0, test=lambda p: True) -> list[dict]:
@@ -181,7 +183,15 @@ def by_brand(pg: Page, cap: int, only_ois=False, floor=0) -> tuple | None:
 
 
 def budget(cap: int, floor: int = 0):
-    return lambda pg: (by_brand(pg, cap, floor=floor), by_need(pg, cap, floor=floor))
+    def sections(pg):
+        if cap == 10000:
+            # Keep the same observations as the guide, without changing other pages' rankings.
+            from copy import copy
+            from python.buyer_tools import guide_phone
+            pg = copy(pg)
+            pg.phones = {k: guide_phone(p, pg.today, max_age=MAX_AGE) for k, p in pg.phones.items()}
+        return by_brand(pg, cap, floor=floor), by_need(pg, cap, floor=floor)
+    return sections
 
 
 def by_budget(pg: Page, ident, title, note, test, order, extra, bands=((0, 15000), (15000, 20000), (20000, 25000), (25000, 30000)), most=3) -> tuple | None:
