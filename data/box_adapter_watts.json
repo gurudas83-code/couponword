@@ -1,0 +1,100 @@
+{
+  "how_to": "Watts of the wall adapter found in the India box, from the maker, an exact store listing or a named review that opened the box. Never copy the phone's maximum charging speed here. python/charger_box_page.py uses it only where the box list names a charger without watts.",
+  "phones": {
+    "OnePlus 15": {
+      "watts": 120,
+      "source": "https://www.fonearena.com/blog/468146/oneplus-15-unboxing.html",
+      "checked": "2026-12-31"
+    },
+    "OnePlus 15R": {
+      "watts": 80,
+      "source": "https://www.fonearena.com/blog/471020/oneplus-15r-unboxing.html",
+      "checked": "2026-12-31"
+    },
+    "OnePlus 13": {
+      "watts": 100,
+      "source": "https://www.fonearena.com/blog/443416/oneplus-13-review-a-flagship-experience-inside-and-out.html",
+      "checked": "2026-12-31"
+    },
+    "OnePlus 13s": {
+      "watts": 80,
+      "source": "https://www.fonearena.com/blog/455127/oneplus-13s-review.html",
+      "checked": "2026-12-31"
+    },
+    "realme P1 5G": {
+      "watts": 45,
+      "source": "https://www.fonearena.com/blog/421625/realme-p1-5g-unboxing-first-impressions.html",
+      "checked": "2026-12-31"
+    },
+    "realme 16T 5G": {
+      "watts": 45,
+      "source": "https://www.gsmarena.com/realme_16t_unboxing_-news-72939.php",
+      "checked": "2026-12-31"
+    },
+    "realme 16 5G": {
+      "watts": 60,
+      "source": "https://www.reliancedigital.in/product/realme-16-5g-256-gb-8-gb-ram-air-white-mobile-phone-mniujd-10005737",
+      "checked": "2026-12-31"
+    },
+    "vivo V80": {
+      "watts": 90,
+      "source": "https://www.fonearena.com/blog/494183/vivo-v80-unboxing-first-impressions.html",
+      "checked": "2026-12-31"
+    },
+    "vivo S2 FE": {
+      "watts": 44,
+      "source": "https://www.fonearena.com/blog/494966/vivo-s2-fe-unboxing-first-impressions.html",
+      "checked": "2026-12-31"
+    },
+    "vivo X500 Pro Max": {
+      "watts": 90,
+      "source": "https://www.fonearena.com/blog/497618/vivo-x500-pro-max-unboxing-first-impressions.html",
+      "checked": "2026-12-31"
+    },
+    "vivo X Fold6": {
+      "watts": 80,
+      "source": "https://gadgets.beebom.com/reviews/vivo-x-fold-6-review",
+      "checked": "2026-12-31"
+    },
+    "OPPO F35 Pro 5G": {
+      "watts": 80,
+      "source": "https://www.fonearena.com/blog/494072/oppo-f35-pro-unboxing-first-impressions.html",
+      "checked": "2026-12-31"
+    },
+    "OPPO Find X10": {
+      "watts": 80,
+      "source": "https://www.fonearena.com/blog/495522/oppo-find-x10-unboxing-first-impressions.html",
+      "checked": "2026-12-31"
+    },
+    "POCO X8 Pro Max": {
+      "watts": 100,
+      "source": "https://www.fonearena.com/blog/?p=477706",
+      "checked": "2026-12-31"
+    },
+    "Infinix Hot 70 Pro 5G": {
+      "watts": 45,
+      "source": "https://www.fonearena.com/blog/491644/infinix-hot-70-pro-5g-unboxing-and-first-impressions.html",
+      "checked": "2026-12-31"
+    },
+    "Infinix Hot 50 5G": {
+      "watts": 10,
+      "source": "https://www.mysmartprice.com/gear/mobiles/mobiles-reviews/infinix-hot-50-5g-review/",
+      "checked": "2026-12-31"
+    },
+    "Lava Virat V1 5G": {
+      "watts": 10,
+      "source": "https://www.fonearena.com/blog/?p=488252",
+      "checked": "2026-12-31"
+    },
+    "Lava Virat V1 Pro 5G": {
+      "watts": 18,
+      "source": "https://www.fonearena.com/blog/?p=492333",
+      "checked": "2026-12-31"
+    },
+    "Karbonn Rebel": {
+      "watts": 18,
+      "source": "https://karbonnr-bel.com/",
+      "checked": "2026-12-31"
+    }
+  }
+}

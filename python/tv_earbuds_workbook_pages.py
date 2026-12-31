@@ -140,6 +140,8 @@ def apply_latest_oem_audit(items):
         host = (urlsplit(url).hostname or "").lower()
         if host.endswith(("aliexpress-media.com", "tatacroma.com")):
             return "Manufacturer manual (retailer-hosted)"
+        if host.endswith("abt.com"):
+            return "Manufacturer spec sheet (US, dealer-hosted)"
         if host.endswith("youtube.com"):
             return "Official brand announcement (video)"
         if "/ru/" in url or "/id/" in url or "checkout-us.nothing.tech" in host:
@@ -164,6 +166,11 @@ def apply_latest_oem_audit(items):
             seen.add(key)
             specs.append({"label":label,"value":value,"source_url":source,"source_type":source_type(source),
                           "evidence":"OEM_AUDIT_"+checked})
+        # The later audit read maker pages only. Keep the earlier one-by-one facts
+        # (store or launch report, each with its own source) that it did not cover.
+        have = {_spec_key(spec) for spec in specs}
+        specs += [spec for spec in item["specifications"] if str(spec.get("evidence", "")).startswith("SPEC_REVIEW_")
+                  and spec["label"].casefold() in TILE_KEYS and _spec_key(spec) not in have]
         # Introduce stronger facts without changing the indexing tier of pre-existing stubs.
         item["prior_indexable"] = earbud_indexable(item)
         item.update(spec_checked=checked, latest_audit=row, specifications=specs, source_url=row["source"],
@@ -707,9 +714,12 @@ TILE_FIELDS = (
     ("Claimed ANC", ("claimed max anc db",)),
     ("Driver", ("drivers",)),
     ("Battery with case", ("buds+case anc off (h)",)),
-    ("Bluetooth", ("bluetooth version",)),
+    ("Bluetooth", ("bluetooth version", "bluetooth")),
     ("Water resistance", ("ip rating",)),
 )
+TILE_KEYS = {key for _, keys in TILE_FIELDS for key in keys} | {"buds+case anc on (h)"}
+# Maker pages read on 31 Dec 2026 that describe the ANC but publish no dB figure.
+NO_DB_FIGURE = {"EB14", "EB15", "EB16", "EB17", "EB18", "EB19", "EB20"}
 
 
 def maker_share(item):
@@ -808,6 +818,8 @@ def earbud_detail(item):
         value = next((values[k] for k in keys if k in values), "")
         if not value and title == "Claimed ANC" and values.get("anc type / status", "").casefold().startswith("no active anc"):
             value = "No ANC"
+        if not value and title == "Claimed ANC" and item["id"] in NO_DB_FIGURE:
+            value = "Maker gives no dB figure"
         if not value and title == "Battery with case" and values.get("buds+case anc on (h)"):
             value = values["buds+case anc on (h)"] + " (ANC on)"
         tiles += ('<div class="eb-tile' + ("" if value else " eb-missing") + '"><span>' + esc(title) + '</span><strong>' +

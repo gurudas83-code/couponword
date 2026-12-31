@@ -343,8 +343,8 @@ FOCUS = {
     "Samsung के अलावा फोन क्यों दिख रहे हैं?",
     "क्योंकि आपने कहा बैटरी ज़्यादा ज़रूरी है। ये Samsung के बाद दिखाए गए हैं ताकि आप देख सकें कि बैटरी का फ़ायदा ब्रांड बदलने लायक है या नहीं।")]),
  "5g mobile under 30000": _f(
-  "Nearly every phone at this price says 5G now, so the label alone won't help you choose. This page ranks them on eight checked specs, including how many years the maker promises security updates. A promise we could not confirm on the maker's own page scores zero.",
-  "इस budget में लगभग हर फोन 5G है, इसलिए सिर्फ़ 5G लिखा देखकर चुनना ठीक नहीं। यह पेज आठ जाँचे गए specs पर रैंक करता है, जिनमें कंपनी के security updates के साल भी हैं। जो वादा कंपनी के अपने पेज पर पुष्ट नहीं हुआ, उसे शून्य अंक मिलते हैं।",
+  "Nearly every phone at this price says 5G now, so the label alone won't help you choose. This page ranks them on eight checked specs, including how many years the maker promises security updates. We read the maker's page first, then sites such as 91mobiles where the maker is silent. A promise we could not find scores zero.",
+  "इस budget में लगभग हर फोन 5G है, इसलिए सिर्फ़ 5G लिखा देखकर चुनना ठीक नहीं। यह पेज आठ जाँचे गए specs पर रैंक करता है, जिनमें कंपनी के security updates के साल भी हैं। पहले कंपनी का पेज देखा, और जहाँ वह चुप है वहाँ 91mobiles जैसी साइट। जो वादा कहीं नहीं मिला, उसे शून्य अंक मिलते हैं।",
   ["charging", "security", "battery"], ["security", "chip", "battery", "charging", "panel"], ["security", "battery"],
   [("Will 5G work on Jio and Airtel?",
     "Most recent phones support the main Indian 5G bands, but check the exact India model's band list on the maker's page if you travel or use a smaller operator.",

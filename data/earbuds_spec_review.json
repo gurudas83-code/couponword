@@ -88,7 +88,7 @@
     {
      "label": "IP rating",
      "value": "IP55",
-     "source_url": "https://flipkart.com/realme-buds-t310-12-4mm-driver-46db-anc-spatial-audio-upto-40-hours-playback-bluetooth-headset/p/itmfac7ac8f4e369",
+     "source_url": "https://www.croma.com/realme-t310-tws-earbuds-with-hybrid-noise-cancellation-ip55-water-dust-resistance-40-hours-playback-vibrant-black-/p/308611",
      "source_type": "Retailer listing"
     },
     {
@@ -463,6 +463,12 @@
      "value": "Yes",
      "source_url": "https://www.reliancedigital.in/product/realme-buds-air-8-pro-tws-earbuds-master-white-mr1qcy-10210806",
      "source_type": "Retailer listing"
+    },
+    {
+     "label": "IP rating",
+     "value": "IP55 (earbuds only)",
+     "source_url": "https://www.fonearena.com/blog/483389/realme-buds-air-8-pro-price-india-features.html",
+     "source_type": "Press launch report"
     }
    ]
   },

@@ -1537,7 +1537,7 @@
     "code": "K-50S20",
     "technology": "LCD / Direct LED",
     "resolution": "4K UHD",
-    "refresh": "50Hz (native rate not yet confirmed)",
+    "refresh": "50Hz",
     "hdr": "HDR10 / HLG",
     "os": "Google TV",
     "audio": "20W",

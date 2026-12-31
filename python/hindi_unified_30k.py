@@ -37,7 +37,15 @@ OVERRIDES = {
     ("realme|p4x", "rear_main_mp"): 50,
     ("vivo|t5x 5g", "ois"): "no",
     ("nothing|phone 2a", "ois"): "yes",
+    # Read on 31 Dec 2026: samsung.com/in SM-E166P page, 91mobiles P4x page, Croma M17e launch note.
+    ("samsung|galaxy f16 5g", "display_resolution"): "1080 x 2340",
+    ("samsung|galaxy f16 5g", "display_refresh_max_hz"): 90,
+    ("realme|p4x", "display_resolution"): "1080 x 2400",
+    ("samsung|galaxy m17e 5g", "wired_charging_max_w"): 25,
 }
+# Feed field -> the short key used in data/phone_fact_fills.json.
+FILLED = {"security_support_years": "sec", "ois": "ois", "display_refresh_max_hz": "hz",
+          "wired_charging_max_w": "w", "rear_main_mp": "main"}
 NAMES = {"poco|x7 pro": "POCO X7 Pro 5G", "realme|p3": "realme P3 5G",
          "realme|p4x": "realme P4x 5G", "vivo|t4x 5g": "vivo T4x 5G"}
 
@@ -70,9 +78,13 @@ def price_observation(card):
 
 
 def confirmed(card, maker_url):
-    """Reader for facts that the maker's own page supports."""
+    """Reader for maker-page facts, then the hand-checked fills where the maker is silent."""
+    from python.phone_list_facts import _key, hand_checked
+    from python.phone_repository import SAME_PHONE, phone_name
     key = card["model_key"]
     specs = card.get("specifications") or {}
+    title = phone_name(card)
+    filled = hand_checked().get(_key(SAME_PHONE.get(title, title))) or {}
 
     def val(field):
         if (key, field) in OVERRIDES:
@@ -82,7 +94,8 @@ def confirmed(card, maker_url):
         if (key, metric) in VERIFIED_CELLS:
             return VERIFIED_CELLS[key, metric][0]
         fact = specs.get(field) or {}
-        return fact.get("value") if maker_url(fact.get("source_url")) else None
+        value = fact.get("value") if maker_url(fact.get("source_url")) else None
+        return filled.get(FILLED.get(field)) if value in (None, "") else value
 
     return val
 

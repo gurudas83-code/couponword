@@ -132,7 +132,7 @@ def screen(inch: int) -> tuple[int, int]:
 # use, model code, why, limit
 TV43 = (("Everyday 4K TV", "UA43UE81AFULXL", "4K, HDR10+ and three HDMI ports.", "The screen runs at 60 Hz, so it is not for 120 fps games."),
         ("Lowest price", "L43MB-AFIN", "Google TV with a 60 Hz screen.", "It is Full HD, not 4K, and has two HDMI ports. A set-top box and a soundbar fill both."),)
-TV55 = (("Lowest price for 4K", "55P6L", "4K with Dolby Vision and Google TV.", "We could not confirm its refresh rate or ports. Ask before buying it for games."),
+TV55 = (("Lowest price for 4K", "55P6L", "4K with Dolby Vision and Google TV.", "The screen is 60 Hz with three HDMI ports, by store listings, so it is not for 120 fps games."),
         ("Bright room on a budget", "L55MC-FSMIN", "QD Mini-LED backlight, HDR10+ and an eARC port for a soundbar.", "The screen is 60 Hz; “DLG 120 Hz” on the box is not a native 120 Hz screen."),
         ("PS5 or Xbox", "55C6K", "144 Hz screen that accepts 4K up to 144 Hz.", "TCL India does not number the fast HDMI port, so confirm it on the unit."),
         ("Films in a dark room", "OLED55C6PLA", "OLED, so black areas switch off fully. Four HDMI ports take 4K at 120 Hz.", "It costs far more than the others here."))

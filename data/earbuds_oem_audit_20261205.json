@@ -986,6 +986,11 @@
      "label": "Drivers",
      "value": "8.4 mm",
      "source": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm6/specifications"
+    },
+    {
+     "label": "Buds+case ANC on (h)",
+     "value": "24",
+     "source": "https://content.abt.com/documents/177756/sony-earbuds-WF-1000XM6-spec-sheet.pdf"
     }
    ]
   },

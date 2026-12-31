@@ -281,7 +281,7 @@ PAGES = {
 
 P4S = ("realme P4s 5G", ("Longest runtime we found, with AMOLED", "हमें मिला सबसे लंबा समय, AMOLED के साथ"),
        ("8000 mAh battery, 80 W charging, AMOLED screen and OIS. Rated IP68 and IP69.", "8000 mAh बैटरी, 80 W चार्जिंग, AMOLED स्क्रीन और OIS। रेटिंग IP68 और IP69।"),
-       ("you want a promised number of update years; we could not confirm it for this phone.", "आपको पक्के अपडेट के साल चाहिए; इस फ़ोन के लिए हमें यह पक्का नहीं मिला।"))
+       ("you want security updates beyond four years.", "आपको चार साल से ज़्यादा सिक्योरिटी अपडेट चाहिए।"))
 X8 = ("POCO X8 5G", ("Huge battery for simple use", "सीधे-सादे काम के लिए बहुत बड़ी बैटरी"),
       ("9000 mAh battery with 67 W charging, an AMOLED screen and OIS.", "67 W चार्जिंग वाली 9000 mAh बैटरी, AMOLED स्क्रीन और OIS।"),
       ("you play heavy games; its Snapdragon 6s Gen 4 chip is made for lighter use.", "आप भारी गेम खेलते हैं; इसकी Snapdragon 6s Gen 4 चिप हल्के काम के लिए है।"))
@@ -395,9 +395,9 @@ def hours35(hi: bool) -> str:
 
 BESIDES = tuple(
     [("realme P4s", "Dimensity 7400 Ultra", w[0], w[1]), ("vivo T5 Pro", "Snapdragon 7s Gen 4", w[2], w[3]),
-     ("POCO X8", "Snapdragon 6s Gen 4", w[4], w[1]), ("OnePlus Nord 5", "Snapdragon 8s Gen 3", w[5], w[6])]
-    for w in (("50 MP, 8 MP ultrawide, 16 MP front", "Not confirmed", "50 MP, 32 MP front", "5 years", "50 MP, 16 MP front", "50 MP, 8 MP ultrawide, 50 MP front", "6 years"),
-              ("50 MP, 8 MP अल्ट्रावाइड, 16 MP सेल्फ़ी", "पक्का नहीं मिला", "50 MP, 32 MP सेल्फ़ी", "5 साल", "50 MP, 16 MP सेल्फ़ी", "50 MP, 8 MP अल्ट्रावाइड, 50 MP सेल्फ़ी", "6 साल")))
+     ("POCO X8", "Snapdragon 6s Gen 4", w[4], w[6]), ("OnePlus Nord 5", "Snapdragon 8s Gen 3", w[5], w[6])]
+    for w in (("50 MP, 8 MP ultrawide, 16 MP front", "4 years", "50 MP, 32 MP front", "5 years", "50 MP, 16 MP front", "50 MP, 8 MP ultrawide, 50 MP front", "6 years"),
+              ("50 MP, 8 MP अल्ट्रावाइड, 16 MP सेल्फ़ी", "4 साल", "50 MP, 32 MP सेल्फ़ी", "5 साल", "50 MP, 16 MP सेल्फ़ी", "50 MP, 8 MP अल्ट्रावाइड, 50 MP सेल्फ़ी", "6 साल")))
 
 
 def hours50(hi: bool) -> str:
@@ -405,13 +405,13 @@ def hours50(hi: bool) -> str:
     if hi:
         return ('<h2>mAh ज़्यादा, फिर भी घंटे कम</h2>' + t +
                 '<p><strong>इससे क्या समझें:</strong> vivo और POCO की बैटरी बड़ी है, फिर भी realme P4s सबसे लंबा चला। OnePlus उससे आठ घंटे से भी ज़्यादा पहले रुक गया। सिर्फ़ बैटरी के लिए ₹35,000 से ऊपर जाने की वजह हमें नहीं मिली।</p>'
-                "<h2>बैटरी के अलावा क्या मिलता है?</h2>" + table(("फ़ोन और चिप", "कैमरे", "Security update"), [(f"{n}<br><small>{c}</small>", m, y) for n, c, m, y in BESIDES[1]], "कंपनियों के बताए आँकड़े। अपडेट लॉन्च से गिने हैं।")
+                "<h2>बैटरी के अलावा क्या मिलता है?</h2>" + table(("फ़ोन और चिप", "कैमरे", "Security update"), [(f"{n}<br><small>{c}</small>", m, y) for n, c, m, y in BESIDES[1]], "कंपनियों के बताए आँकड़े, या जहाँ कंपनी चुप है वहाँ लॉन्च की खबर के। अपडेट लॉन्च से गिने हैं।")
                 + '<p>यानी vivo में पक्के पाँच साल के अपडेट मिलते हैं, और OnePlus में तेज़ी और काग़ज़ पर बेहतर सेल्फ़ी कैमरा। बैटरी के घंटों में realme से आगे कोई नहीं है।</p>'
                 '<p><a href="/hi/answers/best-battery-phone-under-35000/">₹35,000 से कम की पसंद देखें</a>।</p>')
     return ('<h2>More mAh, fewer hours</h2>' + t +
             '<p><strong>What this tells you:</strong> the realme P4s ran longest although the vivo and POCO have bigger batteries. The OnePlus stopped more than eight hours earlier. We found no reason to go past ₹35,000 for battery alone.</p>'
-            "<h2>What do you get besides battery?</h2>" + table(("Phone and chip", "Cameras", "Security updates"), [(f"{n}<br><small>{c}</small>", m, y) for n, c, m, y in BESIDES[0]], "Maker figures. Updates count from launch.")
-            + '<p>So the vivo adds a promised five years of updates, and the OnePlus adds speed and a better selfie camera on paper. Neither adds battery hours over the realme.</p>'
+            "<h2>What do you get besides battery?</h2>" + table(("Phone and chip", "Cameras", "Security updates"), [(f"{n}<br><small>{c}</small>", m, y) for n, c, m, y in BESIDES[0]], "Maker figures, or launch reports where the maker is silent. Updates count from launch.")
+            + '<p>So the vivo adds a promised five years of updates, one more than the realme, and the OnePlus adds speed and a better selfie camera on paper. Neither adds battery hours over the realme.</p>'
             '<p><a href="/answers/best-battery-phone-under-35000/">See our picks under ₹35,000</a>.</p>')
 
 
