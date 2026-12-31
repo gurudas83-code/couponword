@@ -13,7 +13,7 @@ from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = "20261231"
+VERSION = "20261231b"
 RESOURCES = (f'<link rel="stylesheet" href="/assets/page-boxes.css?v={VERSION}">'
              "<script>document.documentElement.classList.add('bx-js')</script>"
              f'<script defer src="/assets/page-boxes.js?v={VERSION}"></script>')
@@ -30,15 +30,19 @@ NAMES = {
     "bgmi": ("BGMI and ₹40,000", "BGMI और ₹40,000"), "battery": ("5000 or 6000 mAh?", "5000 या 6000 mAh?"),
     "steps": ("The 5 steps", "5 स्टेप"), "find": ("Find my phone", "मेरे लिए फ़ोन ढूँढें"),
     "meaning": ("What each spec means", "हर स्पेक का मतलब"), "uses": ("Phones by use", "इस्तेमाल के हिसाब से"),
+    "four": ("Compare 4 TVs", "4 TV की तुलना"),
     "video": ("1-minute video", "1 मिनट का वीडियो"),
 }
 SOURCES = r"~^(Sources|Background sources|स्रोत|इस जवाब के लिए देखे गए स्रोत)"
 TV = (("picks", ("#answer-first", r"~^(Three 55-inch|इस्तेमाल के हिसाब से तीन)")),
       ("desk", ("#tv-desk", "#tv-42-desk")), ("cost", ("#cw-42-compare",)), ("prices", ("#tv42-prices",)),
       ("models", (r"~(\d-inch models|इंच के मॉडल)$",)),
-      ("fit", (r"~^(How big is a|\d+ इंच स्क्रीन कितनी)", "#mp-room", "=intro")),
+      ("fit", (r"~^(How big is a|\d+ इंच स्क्रीन कितनी)", "#mp-room", "#mp-43v55", "=intro")),
       ("check", (r"~(What to check before|खरीदने से पहले क्या देखें)", "#mp-power")),
-      ("questions", ("#hub-questions", "#cwq-42brand", "#mp-120", r"~^(Frequently|Quick questions|FAQ|अक्सर)", "#buyer-basics", "#cw-asked")))
+      ("questions", ("#hub-questions", "#cwq-42brand", "#mp-120", "#mp-ps5", r"~^(Frequently|Quick questions|FAQ|अक्सर)", "#buyer-basics", "#cw-asked")))
+TV75 = (("fit", ("#answer-first", r"~^(How big is a|\d+ इंच स्क्रीन कितनी)", r"~^(Check your room|कमरे का साइज़)")),
+        ("four", (r"~^(Check the full model|नीचे चार मॉडल)", "#tv-75-choices")), ("prices", ("#cwq-75brand", "#cw-front-prices")),
+        *(box for box in TV if box[0] in ("models", "check", "questions")))
 CHECK = (".answer-lead", ".answer-step", "#answer-requirements", "#answer-method", "#more-research", "#answer-checks", SOURCES)
 ASKED = ("#picks-bands", "#buy-or-wait", "#answer-faq", ".answer-faq", "#buyer-basics", "#cw-asked")
 FIVE_G = (("picks", ("#top-picks",)), ("rank", (".cw-once", "#answer-compare")), ("specs", ("#picks-specs",)),
@@ -59,6 +63,7 @@ GUIDE = (("steps", ("#steps",)), ("find", ("#chooser",)), ("meaning", ("#specs",
 # address: (boxes, the parts that make the short answer, a section whose opening lines are the answer)
 PAGES = {
     "/tvs/42-inch/": (TV, (".ten-answer",), ""), "/tvs/55-inch/": (TV, (), "answer-first"), "/tvs/65-inch/": (TV, (), ""),
+    "/tvs/32-inch/": (TV, (), ""), "/tvs/43-inch/": (TV, (), "answer-first"), "/tvs/75-inch/": (TV75, (), "answer-first"),
     "/answers/5g-mobile-under-25000/": (FIVE_G, (), "top-picks"),
     "/answers/5g-mobile-under-30000/": (FIVE_G, ("#answer-quick",), ""),
     "/answers/gaming-phone-under-30000/": (GAMING, ("#answer-quick",), ""),
@@ -71,7 +76,7 @@ PULL = ("#picks-specs", "#picks-bands", "#buy-or-wait", "#phone-total", "#phone-
 # The boxes replace these lists of jump links.
 OLD_JUMPS = (".cwq-nav", ".answer-rail", ".answer-toc", ".contents", ".bg-jump")
 KEEP_BELOW = (".cwq-next", ".answer-related", ".related", "#browse-more", ".cw-related", ".page-feedback", "<nav", "<footer")
-SEAT = {42: "4–6", 55: "7–9", 65: "9–10"}  # the distances these pages and the size calculator give
+SEAT = {32: "4–5", 42: "4–6", 43: "5–7", 55: "7–9", 65: "9–10", 75: "10–12"}  # the distances these pages and the size calculator give
 
 
 class _Top(HTMLParser):
@@ -200,12 +205,14 @@ def parts_of(body: str) -> list[Part]:
         elif part.tag == "h2":
             group = Part("div", {}, part.markup)
             out.append(group)
-        elif group and part.tag in ("p", "ul", "ol", "h3", "table") or group and "tv-grid" in part.classes:
+        elif group and part.tag in ("p", "ul", "ol", "h3", "table", "form") or group and "tv-grid" in part.classes:
             group.markup += part.markup
         else:
             if part.tag not in ("style", "script", "link"):
                 group = None
             part.loose = part.tag == "p" and not part.classes
+            if part.loose:
+                part.title = plain(part.markup)
             out.append(part)
     return out
 

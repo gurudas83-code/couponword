@@ -91,8 +91,8 @@ def check_controls(page, path):
 
 def check_room_tools(page, url, width):
     for path, section in PAGES.items():
-        # The 42-inch pages keep the tool in a box; its direct link opens that box.
-        page.goto(url + path + (section if "42-inch" in path else ""), wait_until="domcontentloaded", timeout=30000)
+        # The 42- and 75-inch pages keep the tool in a box; its direct link opens that box.
+        page.goto(url + path + (section if "-inch/" in path else ""), wait_until="domcontentloaded", timeout=30000)
         page.wait_for_selector(section, timeout=5000)
         assert page.locator("h1").count() == 1, path
         assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + path, path

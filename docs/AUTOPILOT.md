@@ -26,7 +26,7 @@ The page, the hub link and the sitemap entry are made from the entry.
 ## TV pages
 Every TV in the catalogue has the same page in English and Hindi: six boxes, a list of buyer needs, questions, and links to every other TV. The words are made by `python/tv_facts_page.py` from `data/tv_facts.json`; dated prices come from the price files. To correct a specification, change that TV's entry in `data/tv_facts.json`. A new catalogue TV needs an entry there, or the build stops. TV model pages are kept out of Google (`HIDDEN` in `python/retired_pages.py`).
 
-Nine guide pages, in English and Hindi, use the same tap-to-open boxes (`PAGES` in `python/box_pages.py`). It runs last, moves finished parts into boxes and stops the build if a word would be lost. A new section on such a page goes into the last box until it is named in one of the lists there.
+Twelve guide pages, in English and Hindi, use the same tap-to-open boxes (`PAGES` in `python/box_pages.py`). It runs last, moves finished parts into boxes and stops the build if a word would be lost. A new section on such a page goes into the last box until it is named in one of the lists there.
 
 ## How old pages stay fresh
 `python scripts/refresh_queue.py --limit 10` lists the product pages that have waited longest. Each is compared with the maker's India page, and the result goes into `data/page_rechecks.json`. At 10 a day, all 338 products are covered in about 34 days.
