@@ -27,8 +27,8 @@ STUDENT = "https://www.samsung.com/in/students-offers"
 TV = (
     (("I sit 10 ft away. Is 65 inches too big?", f"No. Owners on {out(BHP, 'Team-BHP')} disagree: some are happy with 65 at 10 ft, one says 55. The difference is what you watch. Take 65 for 4K films and cricket, 55 if it is mostly DTH and news."),
      ("10 फ़ुट दूर बैठते हैं, 65 इंच बहुत बड़ा तो नहीं?", f"नहीं। {out(BHP, 'Team-BHP')} पर लोगों की राय बँटी है: कुछ 10 फ़ुट पर 65 से ख़ुश हैं, एक ने 55 कहा। फ़र्क़ इससे पड़ता है कि आप देखते क्या हैं। 4K फ़िल्म और क्रिकेट के लिए 65, ज़्यादातर DTH और समाचार के लिए 55 लें।")),
-    (("I watch from bed, 7 to 8 ft away. 55 or 65?", "55 for most people. Take 65 only for films in the dark, and mount it so that you do not have to lift your chin."),
-     ("बिस्तर से 7–8 फ़ुट दूर देखते हैं, 55 लें या 65?", "ज़्यादातर लोगों के लिए 55। 65 तभी लें जब अँधेरे में फ़िल्में देखनी हों, और इतना ऊँचा न लगाएँ कि गर्दन उठानी पड़े।")),
+    (("I watch from bed, 7 to 8 ft away. 55 or 65?", "50 inches at 7 ft, 55 at 8 ft. Take 65 only for films in the dark, and mount it so that you do not have to lift your chin."),
+     ("बिस्तर से 7–8 फ़ुट दूर देखते हैं, 55 लें या 65?", "7 फ़ुट पर 50 इंच, 8 फ़ुट पर 55 इंच। 65 तभी लें जब अँधेरे में फ़िल्में देखनी हों, और इतना ऊँचा न लगाएँ कि गर्दन उठानी पड़े।")),
     (("How do I avoid regretting the size?", "Cut newspaper or cardboard to the screen size and tape it to the wall for a day: 122 × 68 cm for 55 inches, 144 × 81 cm for 65. Sit in your usual place and look. It costs nothing."),
      ("साइज़ लेकर बाद में पछताना न पड़े, इसके लिए क्या करें?", "अख़बार या गत्ता TV के नाप का काटकर एक दिन दीवार पर चिपकाएँ: 55 इंच के लिए 122 × 68 सेमी, 65 के लिए 144 × 81 सेमी। अपनी जगह बैठकर देखें। इसमें कोई ख़र्च नहीं है।")),
     (("Why do DTH channels look blurred on my new 4K TV?", f"The channel is the cause more often than the TV. A low-quality picture has to be stretched to fill a 4K screen, {out(SONY, 'Sony explains')}. If YouTube or Netflix looks sharp, the TV is fine. Take the HD version of the channel, set the box to 1080p or 1080i, and use an HDMI cable. Mostly SD channels? Buy one size smaller."),
