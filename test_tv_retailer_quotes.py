@@ -38,4 +38,4 @@ class TVRetailerQuotes(unittest.TestCase):
             self.assertIn('₹78,791', page)
             self.assertIn('₹78,990', page)  # Preserve the separately dated 19 December comparison.
             self.assertNotIn('₹86,900', page)
-            self.assertIn('noindex,follow', page)
+            self.assertIn('noindex,follow' if lang == 'en' else 'content="index,follow"', page)

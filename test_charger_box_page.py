@@ -9,6 +9,24 @@ PUBLIC = Path(__file__).resolve().parent / "public"
 
 
 class Rules(unittest.TestCase):
+    def test_stock_uses_only_matching_dated_packs(self):
+        from datetime import date
+        from python.charger_box_page import _sold_out_date, INDIA_PACKS
+        today = date(2026, 12, 30)
+        for name, color, amount in (("Infinix Hot 50 5G", "Sleek Black", 9999),
+                                    ("Lava Yuva 5G", "Mystic Green", 8699)):
+            old = "2026-12-28"
+            phone = {"n": name, "o": [amount, old, "4 GB + 128 GB"]}
+            row = dict(topic="5G", store="Flipkart", item=f"{name} · 4/128 GB · {color}",
+                       url=INDIA_PACKS[name][2], seen={"2026-12-30": amount, "2026-12-31": amount},
+                       availability={"2026-12-30": "sold_out", "2026-12-31": "sold_out"})
+            self.assertEqual(_sold_out_date(phone, [row], today), "2026-12-30")
+            for mismatch in (dict(store="Croma"), dict(url="another"), dict(item=name),
+                             dict(availability={"2026-12-30": "notify_only"})):
+                self.assertEqual(_sold_out_date(phone, [row | mismatch], today), old)
+            phone["o"][2] = "8 GB + 128 GB"
+            self.assertEqual(_sold_out_date(phone, [row], today), old)
+
     def test_answers(self):
         self.assertEqual(answer(["33 W adapter", "USB cable"], []), ("yes", "33"))
         self.assertEqual(answer(["USB-C charge cable"], ["Power adapter and EarPods"]), ("no", ""))
@@ -27,7 +45,10 @@ class Built(unittest.TestCase):
         for phone in ("Google Pixel 9a", "CMF Phone 1", "Apple iPhone 16e"):
             self.assertEqual(states[phone], "no")
         self.assertEqual(states["OnePlus 13"], "yes")
-        for name in ("Nothing Phone (3a)", "Nothing Phone (3a) Pro"):
+        for name in ("Lava Yuva 5G", "Lava Bold N2"):
+            self.assertEqual(states[name], "yes")
+            self.assertFalse(next(r["watts"] for r in rows if r["phone"]["n"] == name))
+        for name in ("Nothing Phone (3a)", "Nothing Phone (3a) Pro", "Samsung Galaxy F16 5G"):
             self.assertEqual(states[name], "unlisted")
         for prefix in ("", "/hi"):
             markup = (PUBLIC / (prefix + ROUTE).strip("/") / "index.html").read_text("utf-8")

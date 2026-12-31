@@ -176,12 +176,15 @@ def audit(root):
             route = category + "/" + item.get("slug", "") + "/"
             page_file = root / route / "index.html"
             require(page_file.is_file(), f"Missing category research route {route}")
-            require("https://coupon-world.in/" + route in sitemap_text, f"Not in sitemap: {route}")
+            # TV model pages are near copies of each other: open to visitors, kept out of Google (python/retired_pages.py).
+            hidden = category == "tvs"
+            require(("https://coupon-world.in/" + route in sitemap_text) != hidden, f"Sitemap entry is wrong: {route}")
             if not page_file.is_file():
                 continue
             page_text = page_file.read_text(encoding="utf-8")
             require(page_text.count("Maker source") >= len(fields), f"Missing per-field sources: {route}")
-            require('name="robots" content="index,follow"' in page_text, f"Category page noindex: {route}")
+            robots = "noindex,follow" if hidden else "index,follow"
+            require(f'name="robots" content="{robots}"' in page_text, f"Category page robots: {route}")
             require('rel="canonical"' in page_text, f"Missing canonical URL: {route}")
             require(not re.search(r'"@type"\s*:\s*"(Product|Offer|AggregateRating)"', page_text),
                     f"Fabricated merchant schema: {route}")
@@ -199,10 +202,6 @@ def audit(root):
     require('<loc>https://coupon-world.in/tvs/india-20/</loc>' not in sitemap_text,
             "Merged /tvs/india-20/ still in sitemap")
     for old_page in [merged / "index.html", *merged.glob("*/index.html")]:
-        # The two newly added Acerpure Luxone records are substantive,
-        # source-backed research pages; legacy workbook records remain redirects.
-        if old_page.parent.name in {"tv21", "tv22"}:
-            continue
         html = old_page.read_text(encoding="utf-8") if old_page.is_file() else ""
         require('http-equiv="refresh"' in html and 'content="noindex,follow"' in html and 'rel="canonical"' in html,
                 f"Merged TV page is not a redirect: {old_page.relative_to(root).as_posix() if old_page.is_file() else old_page}")

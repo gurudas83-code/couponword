@@ -120,7 +120,7 @@
     ]
   },
   "infinix|gt 30 pro": {
-    "source": "https://www.flipkart.com/infinix-gt-30-pro-5g-dark-flare-256-gb/p/itmd4bc1852572b9",
+    "source": "https://www.flipkart.com/infinix-gt-30-pro-5g-dark-flare-256-gb/p/itmd4bc1852572b9?pid=MOBHC645WDP8VHJX",
     "included": [
       [
         "Dark Flare 8 GB / 256 GB (X6873) reviewed Flipkart pack: handset",
@@ -235,7 +235,7 @@
     ]
   },
   "infinix|hot 50 5g": {
-    "source": "https://www.flipkart.com/infinix-hot-50-5g-dreamy-purple-128-gb/p/itm61d8bc127842c",
+    "source": "https://www.flipkart.com/infinix-hot-50-5g-vibrant-blue-128-gb/p/itm61d8bc127842c?pid=MOBH45FZ9QH2BVKQ",
     "included": [
       [
         "Vibrant Blue 8 GB / 128 GB (X6720) reviewed Flipkart pack: handset",
@@ -2599,7 +2599,82 @@
       "ये इसी भारतीय रिटेलर पैक में दर्ज चीज़ें हैं। फ़ोन की बताई गई 100 W चार्जिंग से बॉक्स के अडैप्टर के वॉट तय नहीं होते।"
     ]
   },
-  "motorola|signature 27": {"source": "https://www.flipkart.com/motorola-signature-27/p/itm64cdc336ec84b?pid=MOBHTFFHAK7DAATQ", "included": [["Phone", "फ़ोन"], ["90 W TurboPower charger", "90 W TurboPower चार्जर"], ["USB-C to USB-C cable", "USB-C से USB-C केबल"], ["protective case", "सुरक्षा कवर"], ["SIM tool", "SIM निकालने का पिन"], ["guides", "गाइड"], ["packaging fragrance", "पैकेजिंग की खुशबू"]], "excluded": [["50 W wireless charger", "50 W वायरलेस चार्जर"], ["moto pen ultra", "moto pen ultra"]], "fit_note": ["This is the 12 GB + 256 GB India listing, checked 16 December 2026. No screen protector is listed.", "यह 12 GB + 256 GB वाली भारतीय लिस्टिंग है, 16 दिसंबर 2026 को देखी गई। स्क्रीन प्रोटेक्टर लिस्ट में नहीं है।"]},
+  "motorola|signature 27": {"source": "https://www.flipkart.com/motorola-signature-27-pantone-capulet-olive-256-gb/p/itm64cdc336ec84b", "included": [["Phone", "फ़ोन"], ["90 W TurboPower charger", "90 W TurboPower चार्जर"], ["USB-C to USB-C cable", "USB-C से USB-C केबल"], ["protective case", "सुरक्षा कवर"], ["SIM tool", "SIM निकालने का पिन"], ["guides", "गाइड"], ["packaging fragrance", "पैकेजिंग की खुशबू"]], "excluded": [["50 W wireless charger", "50 W वायरलेस चार्जर"], ["moto pen ultra", "moto pen ultra"]], "fit_note": ["This is the 12 GB + 256 GB India listing, checked 16 December 2026. No screen protector is listed.", "यह 12 GB + 256 GB वाली भारतीय लिस्टिंग है, 16 दिसंबर 2026 को देखी गई। स्क्रीन प्रोटेक्टर लिस्ट में नहीं है।"]},
   "samsung|galaxy s25": {"source": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-navy-128gb-sm-s931bdbbins/", "included": [], "excluded": [["Travel adapter is not included", "चार्जर (travel adapter) साथ नहीं आता"]]},
-  "samsung|galaxy s26 ultra": {"source": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-white-256gb-sm-s948bzwbins/", "included": [["Data cable", "डेटा केबल"], ["Ejection pin", "SIM निकालने का पिन"]], "excluded": [["Travel adapter is not included", "चार्जर (travel adapter) साथ नहीं आता"]]}
+  "samsung|galaxy s26 ultra": {"source": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-white-256gb-sm-s948bzwbins/", "included": [["Data cable", "डेटा केबल"], ["Ejection pin", "SIM निकालने का पिन"]], "excluded": [["Travel adapter is not included", "चार्जर (travel adapter) साथ नहीं आता"]]},
+  "realme|p4 lite 5g": {
+    "source": "https://www.realme.com/in/realme-p4-lite-5g/specs",
+    "included": [
+      [
+        "Phone and charger",
+        "फ़ोन और चार्जर"
+      ],
+      [
+        "USB data cable",
+        "USB डेटा केबल"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने का पिन"
+      ],
+      [
+        "Protective case and quick guide",
+        "सुरक्षा कवर और क्विक गाइड"
+      ]
+    ],
+    "fit_note": [
+      "realme India lists a charger but does not state the included adapter wattage; the separate 15 W phone charging specification does not establish it.",
+      "realme India की सूची में चार्जर है, लेकिन अडैप्टर के वॉट नहीं बताए गए हैं; फ़ोन की 15 W चार्जिंग से अडैप्टर के वॉट तय नहीं होते।"
+    ]
+  },
+  "poco|x7 pro": {
+    "source": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb",
+    "included": [
+      [
+        "Phone and 90 W charger",
+        "फ़ोन और 90 W चार्जर"
+      ],
+      [
+        "USB-C cable",
+        "USB-C केबल"
+      ],
+      [
+        "SIM eject tool and protective case",
+        "SIM निकालने का पिन और सुरक्षा कवर"
+      ],
+      [
+        "Quick-start guide and warranty card",
+        "क्विक-स्टार्ट गाइड और वारंटी कार्ड"
+      ]
+    ],
+    "fit_note": [
+      "This is the checked Obsidian Black 8 GB / 256 GB India listing; confirm the selected seller and sealed pack before ordering.",
+      "यह देखी गई Obsidian Black 8 GB / 256 GB वाली भारतीय लिस्टिंग है; ऑर्डर करने से पहले चुने हुए विक्रेता और सीलबंद पैक की पुष्टि करें।"
+    ]
+  },
+  "poco|x7 pro 5g": {
+    "source": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb",
+    "included": [
+      [
+        "Phone and 90 W charger",
+        "फ़ोन और 90 W चार्जर"
+      ],
+      [
+        "USB-C cable",
+        "USB-C केबल"
+      ],
+      [
+        "SIM eject tool and protective case",
+        "SIM निकालने का पिन और सुरक्षा कवर"
+      ],
+      [
+        "Quick-start guide and warranty card",
+        "क्विक-स्टार्ट गाइड और वारंटी कार्ड"
+      ]
+    ],
+    "fit_note": [
+      "This is the checked Obsidian Black 8 GB / 256 GB India listing; confirm the selected seller and sealed pack before ordering.",
+      "यह देखी गई Obsidian Black 8 GB / 256 GB वाली भारतीय लिस्टिंग है; ऑर्डर करने से पहले चुने हुए विक्रेता और सीलबंद पैक की पुष्टि करें।"
+    ]
+  }
 }

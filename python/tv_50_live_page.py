@@ -303,7 +303,7 @@ def compatibility_block(records):
     return interaction + '<section class="compatibility"><h2>Source-reviewed TV shortlist</h2><p>These four manufacturer-reviewed models remain available for the comparison workflow.</p><label>Search reviewed models <input id="cr-query" type="search" placeholder="Brand or model"></label><div id="cr-grid" class="cr-grid">' + "".join(cards) + f'</div><section id="cr-comparison" class="cr-comparison" hidden><h3>Compare documented specifications</h3><div id="cr-comparison-table"><table><tbody>{rows}</tbody></table></div></section></section>'
 
 def build(output_root=None):
-    from python.tv_picker import LANGS, SIZE_GUIDES, page as picker_page, publish_details, publish_sizes
+    from python.tv_picker import LANGS, SIZE_GUIDES, model_route, page as picker_page, publish_details, publish_sizes, solid
 
     rows = load_50_rows()
     destination = Path(output_root) if output_root else ROOT / "public"
@@ -341,7 +341,9 @@ def build(output_root=None):
             if entry.findtext(f"{{{ns}}}loc") == "https://coupon-world.in/tvs/india-50/":
                 root.remove(entry)
         pages = ["/tvs/", *(f"/tvs/{size}-inch/" for size in SIZE_GUIDES if sum(int(r["size"]) == size for r in rows) >= 3)]
-        for url in [f"https://coupon-world.in{prefix}{path}" for prefix in ("", "/hi") for path in pages]:
+        # Hindi model pages with enough sourced detail are released; the thin ones forward (python/retired_pages.py).
+        details = [f"https://coupon-world.in{model_route(row, 'hi')}" for row in rows if solid(row)]
+        for url in [f"https://coupon-world.in{prefix}{path}" for prefix in ("", "/hi") for path in pages] + details:
             if not any(node.text == url for node in root.findall(f"{{{ns}}}url/{{{ns}}}loc")):
                 node=ET.SubElement(root,f"{{{ns}}}url"); ET.SubElement(node,f"{{{ns}}}loc").text=url
         tree.write(sitemap,encoding="utf-8",xml_declaration=True)

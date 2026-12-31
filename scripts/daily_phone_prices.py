@@ -762,10 +762,37 @@ def upcoming_title(upcoming, today):
     return f"Upcoming Phones in India{month}: Launch Dates and Specs"
 
 
+NEWS_DAYS = 45
+
+
+def upcoming_news(upcoming, today):
+    """Unconfirmed items still worth showing: recent, and not about a phone now confirmed for India."""
+    confirmed = {m["name"].casefold() for m in upcoming["models"]}
+    items = [n for n in upcoming.get("news", []) if n["phone"].casefold() not in confirmed
+             and 0 <= (today - datetime.fromisoformat(n["published"]).date()).days <= NEWS_DAYS]
+    return sorted(items, key=lambda n: n["published"], reverse=True)
+
+
+def render_upcoming_news(items):
+    if not items:
+        return ""
+    cards = "".join(
+        f'<li><p class="uc-news-top"><span class="uc-badge">{esc(n["kind"])} · not confirmed</span>'
+        f'<time datetime="{esc(n["published"])}">{esc(_day_label(datetime.fromisoformat(n["published"])))}</time></p>'
+        f'<h3>{esc(n["phone"])}</h3><p>{esc(n["text"])}</p>'
+        f'<p class="uc-fine">Reported by <a href="{esc(n["source"][1])}" rel="nofollow noopener" target="_blank">{esc(n["source"][0])}</a></p></li>'
+        for n in items)
+    return ('<section class="uc-section uc-news" id="news" aria-labelledby="news-title"><h2 id="news-title">Launch news and leaks</h2>'
+            '<p>These phones have no maker-confirmed India launch yet, so dates and details can change. '
+            'Once the maker confirms, the phone moves to the list above.</p>'
+            f'<ul>{cards}</ul></section>')
+
+
 def render_upcoming_page(upcoming, reviewed, now, output=None):
     """Upcoming models first; once the launch date passes a model moves to a 'Launched in <month>' section."""
     today = now.date()
     waiting, launched = _upcoming_groups(upcoming, today)
+    news = render_upcoming_news(upcoming_news(upcoming, today))
     reviewed_on = _day_label(datetime.fromisoformat(upcoming["reviewed_on"]))
     dated = [m for m in waiting if _launch_day(m)]
     next_up = (f'<strong>{esc(dated[0]["name"])}</strong><span>{esc(_day_label(_launch_day(dated[0])))}</span>'
@@ -773,8 +800,9 @@ def render_upcoming_page(upcoming, reviewed, now, output=None):
     page = (
         '<header class="uc-hero"><p class="uc-kicker">India · launch tracker</p>'
         f'<h1>{esc(upcoming_title(upcoming, today))}</h1>'
-        '<p>Only phones whose maker has confirmed an India launch. Tap a phone’s name to open its full details: '
-        'what is confirmed for India, the specs of the model sold abroad, what is still unknown, and every source.</p>'
+        '<p>Every phone in the launch list has an India launch confirmed by its maker. Tap a phone’s name to open its full details: '
+        'what is confirmed for India, the specs of the model sold abroad, what is still unknown, and every source.'
+        + (' <a href="#news">Launch news and leaks</a> are kept separate.' if news else '') + '</p>'
         '<dl class="uc-stats">'
         f'<div><dt>Upcoming</dt><dd><strong>{len(waiting)}</strong><span>India-confirmed phones</span></dd></div>'
         f'<div><dt>Next launch</dt><dd>{next_up}</dd></div>'
@@ -810,6 +838,7 @@ def render_upcoming_page(upcoming, reviewed, now, output=None):
                  + '</tr></thead><tbody>' + rows + '</tbody></table></div></section>')
     else:
         page += '<p>No confirmed upcoming models are listed right now.</p>'
+    page += news
     by_month = {}
     for model in sorted(launched, key=_launch_day, reverse=True):
         by_month.setdefault(_launch_day(model).strftime("%B %Y"), []).append(model)
@@ -970,6 +999,16 @@ def publish(output, snapshot_path=None):
     from scripts.brand_store_price_reviews import load_reviews, render_brand_review
     brand_reviews = load_reviews()
     research = json.loads((ROOT / "data/india_phone_watch_research.json").read_text(encoding="utf-8"))
+    # A later exact listing on file replaces an older hand-saved reference.
+    from python.phone_public_price_checks import CATALOGUE_CHECKS, checked_on
+    for key, entry in research["models"].items():
+        saved = entry.get("reference")
+        key = {"samsung|galaxy m36 5g": "samsung|galaxy m36 5g mobile velvet"}.get(key, key)
+        if saved and key in CATALOGUE_CHECKS and checked_on(key) > saved.get("reviewed_on", research["reviewed_on"]):
+            amount, ram, storage, colour, pid = CATALOGUE_CHECKS[key]
+            entry["reference"] = {"amount": amount, "variant": f"{ram} GB / {storage} GB, {colour}" if ram else f"{storage} GB, {colour}",
+                                  "store": "Flipkart", "reviewed_on": checked_on(key)}
+            entry["listing"] = f"https://www.flipkart.com/-/p/-?pid={pid}"
     spec_reviews = json.loads((ROOT / "data/india_phone_watch_specs.json").read_text(encoding="utf-8"))
     media = {}
     for filename in ("mobile_research_catalogue", "india_sales_eight_research", "india_recent_manufacturer_research"):
@@ -1158,7 +1197,7 @@ def publish(output, snapshot_path=None):
     if not has_upcoming:
         # With nothing tracked, the page is only a status note: keep it out of the index.
         html = html.replace('name="robots" content="index,follow"', 'name="robots" content="noindex,follow"', 1)
-    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/upcoming-india.css?v=pamphlet-v1"><script defer src="/assets/upcoming-india.js?v=pamphlet-v1"></script>\n</head>'), encoding="utf-8")
+    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/upcoming-india.css?v=news-v1"><script defer src="/assets/upcoming-india.js?v=pamphlet-v1"></script>\n</head>'), encoding="utf-8")
 
     # The price watch is indexable, linked from the homepage and a useful entry
     # point. Keep it in the generated sitemap so the indexability audit does not

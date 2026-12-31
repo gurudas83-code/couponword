@@ -45,7 +45,7 @@ class Page(HTMLParser):
 
 
 # Three hand-written Hindi pairs, added 23 Dec 2026; still no bulk comparison pages.
-HINDI_COMPARISONS=("/hi/compare/galaxy-f16-vs-galaxy-m17e/","/hi/compare/realme-p3-vs-vivo-t4x/","/hi/compare/nothing-phone-3a-vs-poco-x7-pro/")
+HINDI_COMPARISONS=("/hi/compare/galaxy-f16-vs-galaxy-m17e/","/hi/compare/realme-p3-vs-vivo-t4x/","/hi/compare/nothing-phone-3a-vs-poco-x7-pro/","/hi/compare/iqoo-15-vs-oneplus-15/")
 
 class ComparisonSEOContracts(unittest.TestCase):
     @classmethod
@@ -86,10 +86,10 @@ class ComparisonSEOContracts(unittest.TestCase):
     def test_only_consolidated_comparison_guides_are_published(self):
         self.assertEqual(
             {u for u in self.urls if u.startswith(SITE+EN) or u.startswith(SITE+HI)},
-            {SITE+EN, SITE+HI, SITE+"/compare/vivo-x500-pro-vs-iphone-18-pro/"} | {SITE+r for r in HINDI_COMPARISONS},
+            {SITE+EN, SITE+HI, SITE+"/compare/vivo-x500-pro-vs-iphone-18-pro/", SITE+"/compare/iqoo-15-vs-oneplus-15/"} | {SITE+r for r in HINDI_COMPARISONS},
         )
         for base in (EN,HI):
-            expected_pages = 2 if base == EN else 1 + len(HINDI_COMPARISONS)
+            expected_pages = 3 if base == EN else 1 + len(HINDI_COMPARISONS)
             self.assertEqual(len(list((PUBLIC/base.lstrip('/')).rglob('index.html'))), expected_pages)
             page=self._page(base)
             self.assertIn('Galaxy A36',page)

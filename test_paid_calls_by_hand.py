@@ -138,6 +138,34 @@ class SixGuides(unittest.TestCase):
         self.assertEqual(watch.apply_budget(raw, r, self.at+timedelta(days=2)), raw)
 
 
+    def test_public_fee_and_availability_stay_with_listing_and_date(self):
+        from python.buyer_tools import manual_listing
+        day = self.at.date() + timedelta(days=1)
+        name = "Redmi A3x"
+        record = manual_listing(name, today=day)
+        self.assertTrue(record["notify"])
+        self.assertEqual(record["fee"], 49)
+        self.assertIsNone(manual_listing(name, (8995, 3, 64, "Starry White", "2026-12-30",
+                                                "Flipkart", "https://example.invalid/"), day))
+        with patch.object(watch.Path, "read_text", return_value=json.dumps({"series": [
+            {"store": "Flipkart", "id": "MOBH22XZ9EXWYTKQ", "item": "Redmi A3x · 4/128 GB · Starry White",
+             "seen": {str(day): 8995}, "protect_fees": {str(day): 49}}]})):
+            self.assertIsNone(manual_listing(name, today=day + timedelta(days=8)))
+
+    def test_read_only_release_verification(self):
+        from scripts import verify_six_guide_release as live
+        route = "hi/tvs/42-inch/"
+        page = (f'<link rel="canonical" href="{live.ORIGIN}{route}">'
+                '<main><h1>TV</h1><p>Checked</p></main>').encode()
+        self.assertFalse(live.compare(route, page, page))
+        self.assertTrue(live.compare(route, page, page.replace(b"Checked", b"Old")))
+        self.assertTrue(live.compare(watch.DATA, b'{"attempts":30}', b'{"attempts":0}'))
+        with patch.object(watch, "read_json") as read:
+            url = live.ORIGIN + watch.DATA
+            watch.read_published_receipt(url)
+            read.assert_called_once_with(url, {"User-Agent": "CouponWorldReleaseMonitor/1.0",
+                                               "Cache-Control": "no-cache"})
+
     def test_cold_cdn_and_duplicate_receipts_keep_real_ist_days(self):
         with TemporaryDirectory() as d:
             path = Path(d) / "cached.json"

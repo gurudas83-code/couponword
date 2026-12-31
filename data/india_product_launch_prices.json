@@ -1326,5 +1326,39 @@
         "inr": 23999
       }
     ]
+  },
+  {
+    "model": "vivo Y32 5G",
+    "brand": "News report",
+    "announced": "2026-12-18",
+    "source": "https://www.91mobiles.com/hub/vivo-y32-5g-launched-india-price-specifications/",
+    "routes": [
+      "/phones/vivo-y32-5g/"
+    ],
+    "variants": [
+      {
+        "label": "4 GB + 128 GB",
+        "inr": 28999
+      },
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 33499
+      }
+    ]
+  },
+  {
+    "model": "itel A300+",
+    "brand": "itel India",
+    "announced": "2026-12-10",
+    "source": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html",
+    "routes": [
+      "/phones/itel-a300-plus/"
+    ],
+    "variants": [
+      {
+        "label": "4 GB + 64 GB",
+        "inr": 12999
+      }
+    ]
   }
 ]

@@ -184,7 +184,7 @@ def _own_pages(destination: Path) -> list[dict]:
         if not (destination / url.strip("/") / "index.html").is_file():
             raise RuntimeError("phone page missing for the repository: " + url)
         out.append({"model_key": "page|" + slug(name), "name": name, "brand": brand, "anchor": slug(name),
-                    "url": url, "specs": specs, "price": None, "price_checked": "", "retailer": ""})
+                    "url": url, "specs": specs, "price": None, "price_checked": "", "retailer": "", "version": ""})
     return out
 
 
@@ -219,7 +219,8 @@ def collect(destination: Path) -> list[dict]:
                     "url": url, "specs": key_specs(card),
                     "price": price if isinstance(price, (int, float)) and price > 0 else None,
                     "price_checked": checked.group(0) if checked else "",
-                    "retailer": ref.get("retailer") or ""})
+                    "retailer": ref.get("retailer") or "",
+                    "version": f'{ref["ram_gb"]} GB RAM / {ref["storage_gb"]} GB' if ref.get("ram_gb") and ref.get("storage_gb") else ""})
     out += _own_pages(destination)
     # One phone, one entry: variants and repeated identities join the same row,
     # and every old key and #link keeps pointing to it.
@@ -240,7 +241,7 @@ def collect(destination: Path) -> list[dict]:
         first = dict(first, name=best["name"], anchor=best["anchor"], keys=keys, anchors=anchors,
                      specs=first["specs"] + [x for x in other["specs"] if x[0] not in have])
         if not first["price"]:
-            first.update({k: other[k] for k in ("price", "price_checked", "retailer")})
+            first.update({k: other[k] for k in ("price", "price_checked", "retailer", "version")})
         merged[name_key] = first
     out = list(merged.values())
     out.sort(key=lambda p: (p["brand"].casefold(), p["name"].casefold()))
@@ -278,7 +279,7 @@ def _press_photo(model_key: str) -> str:
 OWNER_CARD_PHOTOS = owner_assets()
 OWNER_PHOTO_DETAIL_LINKS = {
     "oppo|reno16 5g": ("/phones/india-market-demand-q3-2026/oppo-reno16-5g/", "View this phone’s model page"),
-    "realme|c83 5g": ("/products/realme-c83-5g-smartphone-4-64gb-green-4gb-ram-64gb-storage-b0gpwrynm1/", "View the 4 GB / 64 GB product page"),
+    "realme|c83 5g": ("/phones/realme-c83-5g/", "View this phone’s model page"),
 }
 
 
@@ -318,7 +319,7 @@ def page(phones: list[dict]) -> str:
             facts = "".join(f"<li><span>{esc(l)}</span> {esc(v)}</li>" for l, v in p["specs"]) or \
                 "<li>Specifications are being checked against the maker's page</li>"
             price = (f'<p class="repo-price">₹{p["price"]:,.0f} seen at {esc(p["retailer"])} on {esc(p["price_checked"])} '
-                     f'<small>(dated, not today\'s price)</small></p>') if p["price"] else ""
+                     f'<small>({p["version"] + "; " if p["version"] else ""}dated, not today\'s price)</small></p>') if p["price"] else ""
             from python.phone_public_price_checks import CHECKED, SOLD_OUT, listing_price, sold_line, sold_out_on
             if p["price_checked"] <= CHECKED:
                 for key in p["keys"]:

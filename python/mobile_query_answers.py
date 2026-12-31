@@ -362,11 +362,12 @@ def _latest_observation(card):
         later = price, ram, storage, checked_on(key), f"https://www.flipkart.com/-/p/-?pid={pid}"
     elif (saved := (kept := _store_checks()).get(key) or kept.get(f"{key} 5g")) and saved[1] == "Flipkart":
         later = saved[0], ref.get("ram_gb"), ref.get("storage_gb"), saved[2], ref.get("source_url")
-    if later and later[3] > (re.search(r"\d{4}-\d{2}-\d{2}", str(ref.get("checked_at") or "")) or [""])[0]:
+    have = (re.search(r"\d{4}-\d{2}-\d{2}", str(ref.get("checked_at") or "")) or [""])[0]
+    if later and later[3] > have:
         return dict(card, research_budget_reference=dict(ref, reference_price_inr=later[0], ram_gb=later[1], storage_gb=later[2],
                     checked_at=f"IST {later[3]} 00:00:00", retailer="Flipkart", source_url=later[4]))
     seen = OBSERVED.get(card.get("model_key"))
-    if not seen or (seen[1], seen[2]) != (ref.get("ram_gb"), ref.get("storage_gb")):
+    if not seen or have >= "2026-12-13" or (seen[1], seen[2]) != (ref.get("ram_gb"), ref.get("storage_gb")):
         return card
     newer = dict(ref, reference_price_inr=seen[0], checked_at="IST 2026-12-13 00:00:00",
                  retailer="Flipkart", source_url=FLIPKART + seen[4])
@@ -2023,9 +2024,9 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<li><strong>उतने ही FPS पर बेहतर ग्राफ़िक्स चाहिए।</strong> अगर दोनों Smooth पर ठीक चलते हैं, '
                 'तो ज़्यादा पैसे देने का कारण तभी है जब महँगा फ़ोन आपकी पसंद के बेहतर ग्राफ़िक्स पर भी उतना स्मूद चले। '
                 'फ़ोन का अलग गेम में टेस्ट या सिर्फ़ बेंचमार्क स्कोर इस बात का जवाब नहीं देगा।</li></ol>'
-                '<p><strong>इसी सूची की मिसाल:</strong> <a href="https://www.vivo.com/in/products/param/t5-5g">vivo T5 5G</a> '
-                'में 144 Hz और Dimensity 7500 Turbo है। <a href="https://www.oneplus.in/12r/specs">OnePlus 12R</a> '
-                'में 120 Hz और Snapdragon 8 Gen 2 है। ये निर्माता के स्पेक्स हैं; इनसे किसी का आज का दाम '
+                '<p><strong>इसी सूची की मिसाल:</strong> <a href="https://www.vivo.com/in/products/param/t5-pro-5g">vivo T5 Pro 5G</a> '
+                'में 144 Hz और Snapdragon 7s Gen 4 है। <a href="https://www.realme.com/in/realme-p4s-5g/specs">realme P4s 5G</a> '
+                'में भी 144 Hz है, पर चिप Dimensity 7400 Ultra है। ये निर्माता के स्पेक्स हैं; इनसे किसी का आज का दाम '
                 'या एक जैसे गेम में कौन बेहतर चलेगा, तय नहीं होता। '
                 '<a href="/hi/answers/gaming-phone-under-30000/">₹30,000 से कम के गेमिंग विकल्प पहले देखें</a>।</p></section>'
             )
@@ -2444,7 +2445,10 @@ def publish_answers(destination):
         # manufacturer evidence can be indexed. Historical permutations alone
         # are NOT an editorial publication approval.
         reviewed=any(norm(q) in {norm(g['query']),*(norm(q) for q in g.get('aliases',[]))} for q in INDEX_REVIEW_QUERIES)
-        indexed=reviewed and len(curated)>=2 and not needs_clarification(g) and not g["qualifier"] and not g["action"].startswith("named_model")
+        # A hand-written answer carries its own dated picks, so it does not depend on the catalogue's count.
+        from python.curated_answer_guides import DATA as hand_written
+        hand_picked=len(hand_written[norm(g['query'])][3]) if norm(g['query']) in hand_written else 0
+        indexed=reviewed and max(len(curated),hand_picked)>=2 and not needs_clarification(g) and not g["qualifier"] and not g["action"].startswith("named_model")
         evidence_key=(topic(g),tuple(c['model_key'] for c in rows[:6]),tuple(g['must']),tuple(g['avoid']),g['persona'])
         if evidence_key in seen_evidence:indexed=False
         if indexed:seen_evidence.add(evidence_key)
@@ -2541,7 +2545,7 @@ def publish_answers(destination):
                     search_summary = ("₹30,000 से कम में 5 साफ़ पसंद: तेज़ चिप, छह साल के अपडेट, बड़ी बैटरी, पानी से बचाव और कम बजट। हर फ़ोन किसे नहीं लेना चाहिए, ये भी जानें।")
                 if not hi and buyer_query == TARGET_5G_30000:
                     search_summary = ("Five clear picks under ₹30,000: fast chip, six years of updates, big battery, water rating and small budget. "
-                                      "Plus who should skip each of 24 phones.")
+                                      "Plus who should skip each phone.")
                 latest=student.REVIEWED if student_focus else ("2026-12-23" if route(g) == "/answers/5g-mobile-under-30000/" else "2026-12-13" if route(g) in ("/answers/5g-mobile-under-30000/", "/answers/5g-mobile-under-25000/", "/answers/galaxy-a36-vs-galaxy-a56/") else REVIEWED)
                 chip_meta = GAMING_CHIP_META.get(buyer_query)
                 if chip_meta:

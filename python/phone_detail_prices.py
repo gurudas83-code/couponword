@@ -29,8 +29,8 @@ SECTION = 'id="cw-dated-phone-prices"'
 # Keep the separate date of any older OEM row when adding a retailer check.
 DIRECT_RECHECKS = {
     "samsung-galaxy-f16-5g": (
-        "4 GB / 128 GB · Bling Black", 12499,
-        "https://www.flipkart.com/samsung-galaxy-f16-5g-bling-black-128-gb/p/itm98473f83de0f1", "2026-12-28"),
+        "4 GB / 128 GB · Bling Black", 15999,
+        "https://www.flipkart.com/samsung-galaxy-f16-5g-bling-black-128-gb/p/itm98473f83de0f1", "2026-12-31"),
     "samsung-galaxy-f70e-5g": (
         "4 GB / 128 GB · Spotlight Blue", 17999,
         "https://1.www.flipkart.com/samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itmfe8b93b7695f6?ov_redirect=true", "2026-12-28"),

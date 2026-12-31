@@ -362,6 +362,16 @@ def _generate_assistant_category_research(destination: Path) -> None:
     }, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
+NAMED_CHIPS = {
+    "samsung|galaxy s26 ultra": {
+        "value": "Snapdragon 8 Elite Gen 5 for Galaxy", "checked_at": "2026-12-30",
+        "source_url": "https://news.samsung.com/in/samsung-india-launches-its-most-advanced-ai-phone-the-galaxy-s26-series-pre-order-now-for-exciting-offers"},
+    "samsung|galaxy a37 5g": {
+        "value": "Samsung Exynos 1480", "checked_at": "2026-12-09",
+        "source_url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf#page=174"},
+}
+
+
 def _generate_research_catalogue(destination: Path) -> None:
     """Write a sanitized discovery index derived from existing research files."""
     from python.mobile_research_catalogue import build_public_catalogue
@@ -645,9 +655,17 @@ def build(output: Path) -> Path:
     from python.phone_spec_completeness_reviews import enrich as enrich_phone_spec_completeness
     graphics_catalogue = output / "data/mobile_research_catalogue.json"
     gpu_feed = json.loads(graphics_catalogue.read_text(encoding="utf-8"))
+    # Search, budget lists and guides read this file, so it carries the newest check on file.
+    from python.newest_catalogue_price import refresh as refresh_catalogue_prices
+    print("Catalogue phones moved to a newer price check:", refresh_catalogue_prices(gpu_feed["model_cards"]))
     for card in gpu_feed["model_cards"]:
         enrich_phone_graphics(card)
         enrich_phone_spec_completeness(card)
+        # Samsung's sheet gives only clock speeds here; its own India launch note and filing name the chip.
+        if chip := NAMED_CHIPS.get(card["model_key"]):
+            clock = card["specifications"].get("chipset", {})
+            card["specifications"]["cpu_clock"] = {**clock, "label": "CPU clock"}
+            card["specifications"]["chipset"] = {**clock, "label": "Chipset", **chip}
         # Samsung India's product page lists 6000 mAh; an older launch note said 5000.
         # One phone must not show two capacities, so the product page wins.
         if card["model_key"].startswith("samsung|galaxy m17e"):
@@ -775,9 +793,13 @@ def build(output: Path) -> Path:
     publish_x500_iphone_comparison(output)
     from python.new_phone_intake import publish as publish_new_phones
     print("New phones from the intake file:", publish_new_phones(output))
+    from python.new_gadget_intake import publish as publish_new_gadgets
+    print("New TVs and accessories from the intake file:", publish_new_gadgets(output))
     from python.phone_fact_pages import publish_pages as publish_fact_pages, reserve_data_page
     print("Phone pages from complete specifications:", publish_fact_pages(output))
     reserve_data_page(output)
+    from python.iqoo_buyer_pages import publish as publish_iqoo_comparison
+    print("iQOO 15 vs OnePlus 15 comparison pages:", publish_iqoo_comparison(output))
     from python.charger_box_page import reserve as reserve_charger_page
     reserve_charger_page(output)
     from python.price_moves_page import reserve as reserve_price_page
@@ -949,6 +971,9 @@ def build(output: Path) -> Path:
     # Last: the same short, tap-to-open layout on every phone page.
     from python.compact_phone_pages import publish as publish_compact_phones
     print("Phone pages in the compact layout:", publish_compact_phones(output))
+    # Every TV page, English and Hindi, gets the same boxes and a link to every other TV.
+    from python.tv_buyer_boxes import publish as publish_tv_boxes
+    print("TV pages in the box layout:", publish_tv_boxes(output))
     # The homepage in the same tap-to-open boxes, once all its parts are final.
     from python.home_boxes import publish as publish_home_boxes
     print("Homepage boxes:", publish_home_boxes(output))
@@ -958,8 +983,18 @@ def build(output: Path) -> Path:
     print("Searched questions on the Hindi homepage:", publish_hindi_questions(output))
     from python.page_tidy import publish as tidy_pages
     print("Pages tidied:", tidy_pages(output))
+    from python.plain_words import publish as publish_plain_words
+    print("Pages with plainer words:", publish_plain_words(output))
     from scripts.guide_daily import publish as publish_guide_watch
     publish_guide_watch(output)
+    # Weak duplicates forward, thin repeats go, and every indexable page opens with an answer.
+    from python.retired_pages import publish as publish_retired_pages
+    print("Weak pages forwarded:", publish_retired_pages(output))
+    from python.page_slimming import publish as publish_page_slimming
+    print("Repeated lines and page size:", publish_page_slimming(output))
+    from python.answer_first import publish as publish_answers_first
+    print("Direct answers near the top:", publish_answers_first(output))
+    _write_discovery_release_manifest(output)
     _validate_public_content(output)
     return output
 

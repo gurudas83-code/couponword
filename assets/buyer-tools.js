@@ -29,7 +29,8 @@
   }
   if ($('phone-total')) {
     const select = $('bp-model'), price = $('bp-phone'), fee = $('bp-extra'), delivery = $('bp-delivery');
-    function update() { total([price, fee, delivery], $('bp-total'), false, true); }
+    const storeFee = $('bp-store-fee'), costs = [price, fee, delivery, storeFee];
+    function update() { total(costs, $('bp-total'), false, true); }
     function pick() {
       const opt = select.selectedOptions[0];
       const included = opt.dataset.box === 'yes';
@@ -37,22 +38,23 @@
       price.value = opt.dataset.amount;
       fee.value = included ? '0' : '';
       delivery.value = '';
+      storeFee.value = '';
       $('bp-link').href = '/hi/guides/charger-in-box/#' + opt.value;
       $('bp-proof').textContent = (price.value ? 'दर्ज दाम • '+opt.dataset.date+'। ' : (opt.dataset.date || '') + 'अपनी दुकान का दाम भरें। ') +
-        (included ? 'इस पैक में चार्जर दर्ज है।' : 'अडैप्टर अलग है। पुराना काम करे तो 0 भरें।') + ' अपने PIN की डिलीवरी जाँचें।';
+        (included ? 'इस पैक में चार्जर दर्ज है।' : 'अडैप्टर अलग है। पुराना काम करे तो 0 भरें।') + ' स्टोर फ़ीस और डिलीवरी जाँचें। मुफ़्त हों तो 0 भरें।';
       update();
     }
     select.addEventListener('change', pick);
-    [price,fee,delivery].forEach(el => {
+    costs.forEach(el => {
       el.addEventListener('input', update);
       el.addEventListener('change', () => {
-        if ([price,fee,delivery].every(i => Number.isFinite(read(i)))) mark('phone_total');
+        if (costs.every(i => Number.isFinite(read(i)))) mark('phone_total');
       });
     });
     pick();
   }
   if ($('tv-all-in')) {
-    const inputs = [0,1,2,3].map(i => $('tv-bill-'+i));
+    const inputs = [0,1,2,3,4].map(i => $('tv-bill-'+i));
     const update = () => total(inputs, $('tv-all-in'), true);
     inputs.forEach(i => {
       i.addEventListener('input', update);
@@ -105,7 +107,7 @@
     const details = document.createElement('p');
     details.textContent = data.boxProof || (data.boxState==='no' ? row.cells[2].childNodes[0].textContent : '');
     if (details.textContent) desc.append(details);
-    if (data.boxPin) {
+    if (data.boxPin || data.boxNotice) {
       const stock = document.createElement('p');
       stock.textContent = row.cells[3].firstChild.textContent + ' · ' + row.cells[3].querySelector('small').textContent;
       desc.append(stock);

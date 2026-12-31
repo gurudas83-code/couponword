@@ -34,6 +34,22 @@ class UpcomingIndiaPhonesTest(unittest.TestCase):
         self.assertEqual(page.count("Announced at launch"), sum("page" not in m for m in self.data["models"]))
         self.assertIn("Illustration · not a photo of this model", page)
 
+    def test_news_is_labelled_unconfirmed_and_kept_apart(self):
+        page = self.render("2026-12-30")
+        block = page.split('id="news"', 1)[1].split("</section>", 1)[0]
+        for item in self.data["news"]:
+            self.assertNotIn("₹", item["text"])
+            self.assertTrue(item["source"][1].startswith("https://"))
+            self.assertIn(item["kind"], ("Leak", "Teaser", "Report"))
+        shown = watch.upcoming_news(self.data, datetime(2026, 12, 30).date())
+        self.assertEqual(block.count("not confirmed</span>"), len(shown))
+        listed = {row["name"] for row in watch.render_upcoming_schema(self.data, datetime(2026, 12, 30).date())["itemListElement"]}
+        self.assertFalse(listed & {n["phone"] for n in shown})
+        one = {"models": [{"name": "Brand X"}], "news": [{"phone": "Brand X", "published": "2026-12-29"}, {"phone": "Brand Y", "published": "2026-12-29"},
+                                                         {"phone": "Brand Z", "published": "2026-11-01"}]}
+        self.assertEqual([n["phone"] for n in watch.upcoming_news(one, datetime(2026, 12, 30).date())], ["Brand Y"])
+        self.assertNotIn('id="news"', self.render("2028-01-01"))
+
     def test_every_phone_name_opens_a_complete_pamphlet(self):
         page = self.render("2026-12-26")
         ids = re.findall(r'<dialog class="uc-pamphlet" id="(details-[a-z0-9-]+)"', page)

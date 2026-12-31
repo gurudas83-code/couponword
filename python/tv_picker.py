@@ -636,6 +636,37 @@ NOTE_SENTENCES_HI = {
     "A current listing was seen; the exact model's spec page still needs checking.": "एक मौजूदा लिस्टिंग दिखी; इस सटीक मॉडल का स्पेसिफ़िकेशन पेज अभी जाँचना बाकी है।",
     "Listed for comparison; this is not a sales ranking.": "तुलना के लिए शामिल; यह बिक्री की रैंकिंग नहीं है।",
     "Confirm the wall-mount/stand option and the exact model code.": "वॉल-माउंट/स्टैंड का विकल्प और सटीक मॉडल कोड पक्का करें।",
+    "India model L55MC-IN matches the official Xiaomi India specification; DLG 120Hz is not native 120Hz; any retailer price is dated, not live.":
+        "भारत वाला मॉडल L55MC-IN, Xiaomi India के स्पेक्स से मिलता है। DLG 120 Hz, नेटिव 120 Hz नहीं है। दुकान का दाम पुरानी तारीख का है, आज का नहीं।",
+    "DLG 120Hz is not native 120Hz; 384 dimming zones on the 65-inch model.": "DLG 120 Hz, नेटिव 120 Hz नहीं है; 65 इंच वाले में 384 डिमिंग ज़ोन हैं।",
+    "512 dimming zones on the 75-inch model; DLG 120Hz is not native 120Hz.": "75 इंच वाले में 512 डिमिंग ज़ोन हैं; DLG 120 Hz, नेटिव 120 Hz नहीं है।",
+    "Samsung India lists 144 Hz with VRR and four 4K 144 Hz inputs; it does not separately state the native panel rate.":
+        "Samsung India इसमें VRR के साथ 144 Hz और 4K 144 Hz वाले चार इनपुट बताता है; पैनल का नेटिव रेट अलग से नहीं लिखा।",
+    "Store links are model searches, not confirmed listings.": "दुकान के लिंक मॉडल की खोज खोलते हैं, पक्की लिस्टिंग नहीं।",
+    "Sony India's K-55XR80M2 IN page verifies 55-inch OLED, 4K, native 120Hz, Google TV, Dolby Vision/HDR10 and 4 HDMI ports; VRR applies to HDMI 3/4.":
+        "Sony India के K-55XR80M2 IN पेज पर 55 इंच OLED, 4K, नेटिव 120 Hz, Google TV, Dolby Vision/HDR10 और 4 HDMI पोर्ट लिखे हैं; VRR सिर्फ़ HDMI 3 और 4 पर चलता है।",
+    "The Croma listing is for research only; live price and stock are not confirmed.": "Croma की लिस्टिंग सिर्फ़ जानकारी के लिए है; आज का दाम और स्टॉक पक्का नहीं है।",
+    "Samsung India official support confirms QA55QEF6AULXL as 55-inch QLED QEF6 4K TV.": "Samsung India सपोर्ट के मुताबिक QA55QEF6AULXL, 55 इंच का QLED QEF6 4K TV है।",
+    "Its refresh rate, OS, HDR format, HDMI count and speaker wattage have not been rechecked; no exact retailer product link or live price is confirmed.":
+        "इसका रिफ़्रेश रेट, OS, HDR, HDMI की गिनती और स्पीकर के वॉट दोबारा नहीं जाँचे गए; सटीक दुकान लिंक या आज का दाम पक्का नहीं है।",
+    "TCL India lists 144 Hz native for 55C6K.": "TCL India, 55C6K में नेटिव 144 Hz बताता है।",
+    "Croma reports 120 Hz.": "Croma पर 120 Hz लिखा है।",
+    "Check the port marked for high-refresh input before connecting a console.": "कंसोल लगाने से पहले देखें कि कौन सा पोर्ट ज़्यादा रिफ़्रेश रेट वाला है।",
+    "India 55-inch C6 only.": "यह जानकारी सिर्फ़ भारत वाले 55 इंच C6 की है।",
+    "Store links are model searches.": "दुकान के लिंक मॉडल की खोज खोलते हैं।",
+    "Confirm bracket, installation and the exact retail pack before purchase.": "खरीदने से पहले ब्रैकेट, इंस्टॉलेशन और डिब्बे का सामान पक्का करें।",
+    "Store links are searches for this model.": "दुकान के लिंक इस मॉडल की खोज खोलते हैं।",
+    "Confirm the stand, wall bracket and the installation terms for the exact order.": "अपने ऑर्डर में स्टैंड, वॉल ब्रैकेट और इंस्टॉलेशन की शर्तें पक्की करें।",
+    "Samsung India checks: the dimensions shown exclude the stand.": "Samsung India के मुताबिक लिखा गया माप बिना स्टैंड का है।",
+    "Confirm cabinet depth if using feet.": "स्टैंड पर रखना हो तो गहराई पक्की करें।",
+    "Samsung India lists 4K 165 Hz PC input on all four HDMI ports.": "Samsung India चारों HDMI पोर्ट पर PC से 4K 165 Hz इनपुट बताता है।",
+    "The maker page does not confirm the native panel rate.": "कंपनी के पेज पर पैनल का नेटिव रेट पक्का नहीं लिखा।",
+    "Store links open model searches, not verified offers.": "दुकान के लिंक मॉडल की खोज खोलते हैं, पक्के ऑफ़र नहीं।",
+    "The manufacturer's product and support pages for UA55M2EHAULXL are confirmed.": "UA55M2EHAULXL के प्रोडक्ट और सपोर्ट पेज कंपनी की साइट पर मिल गए हैं।",
+    "Sony India specifies a 50 Hz panel separately from 4K HDMI input up to 60 Hz.": "Sony India 50 Hz का पैनल और 60 Hz तक का 4K HDMI इनपुट अलग-अलग बताता है।",
+    "Store links are searches; they do not confirm price or stock.": "दुकान के लिंक खोज खोलते हैं; उनसे दाम या स्टॉक पक्का नहीं होता।",
+    "LG's detailed specification lists 1366×768 (HD), not Full HD.": "LG के पूरे स्पेक्स में 1366×768 (HD) लिखा है, Full HD नहीं।",
+    "Earlier model; check current store stock.": "यह पुराना मॉडल है; दुकान पर स्टॉक देख लें।",
     "Model and the newly added specs were confirmed on the official India product page on 10 Nov 2026; other specs keep their earlier source labels.":
         "मॉडल और नई जोड़ी गई जानकारी 10 नवंबर 2026 को भारत के आधिकारिक प्रोडक्ट पेज पर पक्की की गई; बाकी जानकारी पर पुराने स्रोत के लेबल ही हैं।",
 }
@@ -719,10 +750,59 @@ def model_answers(row, lang):
             f'{details}<p><a href="{esc(source)}">{T(lang, "Check the manufacturer’s India specifications", "कंपनी की India स्पेसिफ़िकेशन देखें")}</a>{extra_sources}</p></section>')
 
 
+# A page with its own buyer guide, checked against the exact store listing.
+OWN_GUIDE_CODES = {"55E75Q"}
+
+
+def solid(row):
+    """Enough sourced detail to stand as a page of its own in Hindi search results."""
+    known = sum(bool(value) for value in fields(row).values())
+    if row.get("route") or row.get("status") == "Review required":
+        return False
+    if row.get("code") in OWN_GUIDE_CODES:
+        return True
+    return source_kind(clean(row.get("official"))) == "Manufacturer page" and known >= (5 if row.get("status") == "Verified source" else 6)
+
+
+def weak_hindi_routes(rows):
+    """Hindi model page with too little sourced detail -> the Hindi page that already compares that TV.
+
+    A TV recorded in data/tv_facts.json has a full Hindi page, so it is not forwarded.
+    """
+    from python.tv_facts_page import facts
+    return {model_route(row, "hi"): f'/hi/tvs/{row["size"]}-inch/' if int(row["size"]) in SIZE_GUIDES else "/hi/tvs/"
+            for row in rows if not row.get("route") and row.get("code") not in facts() and not solid(row) and row.get("code")}
+
+
+def short_answer(row, lang):
+    """Two plain sentences from the recorded fields: what it is, whom it suits, how far to sit."""
+    data, size = fields(row), int(row["size"])
+    hz, tags = native_refresh(row), use_tags(row)
+    band = next((d for d, lo, hi in DISTANCES if lo <= size <= (hi or 999)), None)
+    hdmi = re.match(r"\d+", data["HDMI"])
+    name = f'{row["brand"]} {row["model"]}'
+    facts = list(filter(None, (data["Resolution"], f"{hz} Hz" if hz else "", data["OS"], (f"{hdmi[0]} HDMI पोर्ट" if lang == "hi" else f"{hdmi[0]} HDMI ports") if hdmi else "")))
+    joined = lambda items, word: items[0] if len(items) == 1 else f"{', '.join(items[:-1])} {word} {items[-1]}"
+    if lang == "hi":
+        words = {"gaming": "गेमिंग", "bright": "रोशनी वाले कमरे", "movies": "फ़िल्मों", "bedroom": "बेडरूम", "sound": "अच्छी आवाज़", "cricket": "क्रिकेट"}
+        text = f'{name} एक {size} इंच का {data["Panel"] or "स्मार्ट"} TV है' + (f", {joined(facts, 'और')} के साथ। " if facts else "। ")
+        text += f"इसे {joined([words[key] for key in tags[:2]], 'और')} के लिए देखें। " if tags else "यह रोज़ के चैनल और OTT के लिए है। "
+        text += f"सोफ़ा स्क्रीन से करीब {band} फ़ुट या ज़्यादा दूर हो तो यह साइज़ ठीक रहेगा। " if band else ""
+        return (text + ("" if "gaming" in tags else "PS5 पर तेज़ गेम खेलने हैं तो नेटिव 120 Hz वाला मॉडल देखें।")).strip()
+    words = {"gaming": "gaming", "bright": "a bright room", "movies": "films", "bedroom": "a bedroom", "sound": "stronger sound", "cricket": "cricket"}
+    kind = data["Panel"] or "smart"
+    text = f'The {name} is a {size}-inch {kind} TV' + (f" with {joined(facts, 'and')}. " if facts else ". ")
+    text += f"Look at it for {joined([words[key] for key in tags[:2]], 'and')}. " if tags else "It is meant for everyday channels and streaming. "
+    text += f"The size works if your sofa is about {band} ft or more from the screen. " if band else ""
+    return (text + ("" if "gaming" in tags else "For fast PS5 games, look for a native 120 Hz model.")).strip()
+
+
 def detail_page(row, rows, shopping, lang="hi"):
     from python.tv_50_live_page import SPEC_OVERRIDES
     name = f'{row["brand"]} {row["model"]}'
     path = model_route(row, lang)
+    # The English twins stay noindex, so an indexed Hindi page does not name them as its alternate.
+    indexed = lang == "hi" and solid(row)
     base = model_route(row)
     size = int(row["size"])
     shown = fields(row)
@@ -759,8 +839,8 @@ def detail_page(row, rows, shopping, lang="hi"):
                 f'It is comfortable to watch from {f"about {band[0]} ft or more" if band else "a measured distance"}.')
     document_head = head(f"{name} specs India" if lang == "en" else f"{name} स्पेसिफ़िकेशन",
                  T(lang, f"{name}: specs of this {size}-inch TV, source status and a pre-purchase checklist.",
-                   f"{name}: {size} इंच TV की जानकारी, स्रोत की स्थिति और खरीदने से पहले की जाँच-सूची।"),
-                 path, noindex=True, lang=lang, base_path=base)
+                   f"{name}: {size} इंच {panel(row)} TV के स्पेक्स, किसके लिए सही है, कितनी दूर से देखें और खरीदने से पहले क्या जाँचें।".replace("  ", " ")),
+                 path, noindex=not indexed, lang=lang, base_path=None if indexed else base)
     from python.tv_delivery import route_check
     delivery = route_check(row, lang) if not row.get("route") else ""
     if row.get("code") == "K-55XR35M2":
@@ -798,7 +878,7 @@ def detail_page(row, rows, shopping, lang="hi"):
         buyer_content = f'<p class="byline">{byline}</p><p>{status_note}</p>' + buyer_content
     else:
         buyer_hero = (
-            f'<section class="hero{" has-art" if not delivery else ""}"><div><h1>{esc(name)}</h1><p class="byline">{byline}</p>'
+            f'<section class="hero{" has-art" if not delivery else ""}"><div><h1>{esc(name)}</h1><p class="byline">{byline}</p><p class="tv-answer">{esc(short_answer(row, lang))}</p>'
             f'<p><span class="status {status_class}">{status_label}</span></p>{standout_html}<p>{status_note}</p></div>{("" if delivery else TV_ART_HI if lang == "hi" else TV_ART)}</section>'
         )
         buyer_content = ""
@@ -890,10 +970,10 @@ def compare_42_prices(matches, lang):
     croma42c5 = "https://www.croma.com/lg-evo-ai-c5-106-cm-42-inch-oled-4k-ultra-hd-smart-webos-tv-with-dolby-vision-dolby-atmos-2025-model-/p/316884"
     rows = (
         ("LG OLED evo C6 42 · OLED42C6PLA", "LG India", lg42, "₹1,25,990", 19, "MRP ₹1,39,990; Buy Now shown", "MRP ₹1,39,990; Buy Now दिख रहा था"),
-        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", 29, "Unavailable online. Standard installation and demo were listed as free. Check mount and extras separately.", "ऑनलाइन उपलब्ध नहीं था। सामान्य इंस्टॉलेशन और डेमो मुफ़्त दिखे। माउंट और अतिरिक्त काम का खर्च अलग जाँचें।"),
+        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", 31, "Unavailable online. Standard installation and demo were listed as free. Check mount and extras separately.", "ऑनलाइन उपलब्ध नहीं था। सामान्य इंस्टॉलेशन और डेमो मुफ़्त दिखे। माउंट और अतिरिक्त काम का खर्च अलग जाँचें।"),
         ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", 22, "Not available for PIN 110001 then", "PIN 110001 पर तब उपलब्ध नहीं था"),
         ("LG OLED evo C5 42 · OLED42C54LA", "Croma", croma42c5, "—", 19, "Marked discontinued", "बिक्री बंद दिखाई"),
-        ("LG OLED evo C6 48 · OLED48C6PLA", "Croma", croma48, "₹1,07,990", 29, "Not available for PIN 110001. Display price before bank or cart offers.", "PIN 110001 पर उपलब्ध नहीं था। यह बैंक और कार्ट ऑफ़र से पहले का दाम है।"),
+        ("LG OLED evo C6 48 · OLED48C6PLA", "Croma", croma48, "₹1,07,990", 31, "Not available for PIN 110001. Display price before bank or cart offers.", "PIN 110001 पर उपलब्ध नहीं था। यह बैंक और कार्ट ऑफ़र से पहले का दाम है।"),
     )
     when = lambda d: f'<time datetime="2026-12-{d}">' + T(lang, f"{d} Dec 2026", f"{d} दिसंबर 2026") + '</time>'
     heads = T(lang, ("Model", "Store", "Price", "Note"), ("मॉडल", "दुकान", "दाम", "नोट"))

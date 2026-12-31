@@ -7,10 +7,21 @@
   var query = document.getElementById("repo-query"), budget = document.getElementById("cwl-budget"), need = document.getElementById("cwl-need"), sort = document.getElementById("cwl-sort"), count = document.getElementById("repo-count");
   var brands = document.querySelector(".repo-brands"), more = document.querySelector(".cwl-more"), flat = document.querySelector(".cwl-flat"), STEP = 24, shown = STEP;
   var home = cards.map(function (c) { return c.parentNode; });
-  function n(card, key) { var v = card.getAttribute("data-" + key); return v ? Number(v) : 0; }
+  // The figures sit in one attribute, in this order (python/page_slimming.py writes it).
+  var FIGURES = ["mah", "hz", "w", "inch", "main", "uw", "front", "ip", "ois", "sec", "price"];
+  var facts = new Map(cards.map(function (c) {
+    var f = {}, parts = (c.getAttribute("data-f") || "").split("|"), line = c.querySelector(".repo-facts"), price = c.querySelector(".repo-price");
+    FIGURES.forEach(function (key, i) { f[key] = parts[i] || ""; });
+    f.line = line ? line.textContent : "";
+    // The line of facts opens with the processor, unless the maker does not name one.
+    var first = f.line.split(" · ")[0].trim(); f.chip = /^[\d.,]+[\s-]*(inch|इंच|mAh|MP)|^[45]G$|^(Camera|कैमरा) /i.test(first) ? "" : first;
+    f.note = price ? price.textContent.split(" · ").slice(1).join(" · ") : "";
+    return [c, f];
+  }));
+  function n(card, key) { return Number(facts.get(card)[key]) || 0; }
   var needs = {
     battery: function (c) { return n(c, "mah") >= 6000; }, fast: function (c) { return n(c, "w") >= 45; }, smooth: function (c) { return n(c, "hz") >= 120; },
-    ois: function (c) { return c.getAttribute("data-ois") === "1"; }, water: function (c) { return /IP6[789]/.test(c.getAttribute("data-ip") || ""); }, updates: function (c) { return n(c, "sec") >= 5; }
+    ois: function (c) { return facts.get(c).ois === "1"; }, water: function (c) { return /IP6[789]/.test(facts.get(c).ip); }, updates: function (c) { return n(c, "sec") >= 5; }
   };
   function range() { var p = (budget.value || "").split("-"); return p.length === 2 ? [Number(p[0]), Number(p[1])] : null; }
   function active() { return query.value.trim() || budget.value || need.value || sort.value; }
@@ -22,7 +33,7 @@
     if (!keep) shown = STEP;
     var words = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean), r = range(), on = !!active();
     var hits = cards.filter(function (c) {
-      var text = (c.getAttribute("data-name") + " " + (c.getAttribute("data-words") || "")).toLowerCase(), tight = text.replace(/\s+/g, "");
+      var text = (c.getAttribute("data-name") + " " + (c.getAttribute("data-words") || "") + " " + facts.get(c).line + " " + facts.get(c).ip).toLowerCase(), tight = text.replace(/\s+/g, "");
       return words.every(function (w) { return text.indexOf(w) >= 0 || tight.indexOf(w) >= 0; }) && (!r || (n(c, "price") >= r[0] && n(c, "price") <= r[1])) && (!need.value || needs[need.value](c));
     });
     if (sort.value || r) {
@@ -79,11 +90,11 @@
     head.appendChild(document.createElement("th"));
     picked.forEach(function (c) { var th = document.createElement("th"), a = c.querySelector("h3 a"); if (a) { var b = document.createElement("a"); b.href = a.href; b.textContent = name(c); th.appendChild(b); } else th.textContent = name(c); head.appendChild(th); });
     ROWS.forEach(function (r) {
-      var values = picked.map(function (c) { return c.getAttribute("data-" + r[0]); }); if (!values.some(Boolean)) return;
+      var values = picked.map(function (c) { return facts.get(c)[r[0]]; }); if (!values.some(Boolean)) return;
       var tr = body.insertRow(), th = document.createElement("th"), known = values.filter(Boolean).map(Number), best = r[4] && known.length === values.length && Math.min.apply(null, known) !== Math.max.apply(null, known) ? (r[4] > 0 ? Math.max : Math.min).apply(null, known) : null; th.textContent = r[1]; tr.appendChild(th);
       values.forEach(function (v, i) {
         var td = tr.insertCell(), text = !v ? T("Not recorded", "दर्ज नहीं") : r[0] === "ois" ? (v === "1" ? T("Yes", "हाँ") : T("No", "नहीं")) : r[2] + (/^\d{4,}$/.test(v) ? Number(v).toLocaleString("en-IN") : v) + r[3];
-        td.textContent = text; if (r[0] === "price" && v) { var s = document.createElement("small"); s.style.display = "block"; s.textContent = picked[i].getAttribute("data-price-note") || ""; td.appendChild(s); }
+        td.textContent = text; if (r[0] === "price" && v) { var s = document.createElement("small"); s.style.display = "block"; s.textContent = facts.get(picked[i]).note; td.appendChild(s); }
         if (best !== null && Number(v) === best) td.className = "cwl-best";
       });
     });

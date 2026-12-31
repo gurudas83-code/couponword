@@ -69,7 +69,7 @@ class SiteFlowTests(unittest.TestCase):
             self.assertGreaterEqual(len(ids[route]), 250)
             for control in ("repo-query", "cwl-budget", "cwl-need", "cwl-sort", "cwl-reset"):
                 self.assertEqual(page.count(f'id="{control}"'), 1, control)
-            self.assertGreater(len(re.findall(r'<article [^>]*data-price="\d+"', page)), 100)
+            self.assertGreater(len(re.findall(r'<article [^>]*data-f="(?:[^|"]*\|){10}\d+"', page)), 100)
         self.assertEqual(*ids.values())
 
     def test_a_phone_has_one_page_per_language(self):

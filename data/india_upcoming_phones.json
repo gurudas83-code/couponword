@@ -1,6 +1,79 @@
 {
-  "reviewed_on": "2026-12-27",
+  "reviewed_on": "2026-12-30",
   "rules": "List a phone only when its manufacturer has confirmed an India launch. 'confirmed' holds only details the manufacturer has confirmed for India. 'global_specs' holds the manufacturer's own published specs for the already-launched global or China model, always labelled as such, because the India model can differ. Price and stock stay 'To be provided soon' until the India launch and a matching in-stock listing are verified. Never add prices, rumours or tipped dates.",
+  "news_rules": "Launch news and leaks, shown in their own section and always labelled 'not confirmed'. One short item per phone: phone, kind (Leak, Teaser or Report), text, source (outlet, page), published (the report's date). Only what a named outlet's page says, opened on the day it is added. No price, no buy link, no specification as a fact. Say so when reports disagree. An item leaves by itself after 45 days, or once the phone joins 'models' with a maker-confirmed India launch.",
+  "news": [
+    {
+      "phone": "realme C200x 5G",
+      "kind": "Leak",
+      "text": "Reported to be coming to India soon, with leaked memory and colour options. realme has not announced it.",
+      "source": [
+        "91mobiles",
+        "https://www.91mobiles.com/hub/realme-17-ultra-india-sale-date-realme-17-c200x-5g-leak/"
+      ],
+      "published": "2026-12-30"
+    },
+    {
+      "phone": "realme 17 and 17 Pro",
+      "kind": "Report",
+      "text": "Reports disagree: one expects January 2027, another says February or later. realme has not announced a date for these two.",
+      "source": [
+        "Smartprix",
+        "https://www.smartprix.com/bytes/upcoming-smartphone-launches-in-india-january-2027"
+      ],
+      "published": "2026-12-29"
+    },
+    {
+      "phone": "OnePlus 16R",
+      "kind": "Leak",
+      "text": "Expected in India in early 2027. OnePlus has given no date, and leaked specifications differ from one report to another.",
+      "source": [
+        "My Mobile India",
+        "https://www.mymobileindia.com/upcoming-smartphones-in-january-2027-redmi-note-17-aura-edition-5g-xiaomi-18-pro-iqoo-16-oppo-reno-17-oneplus-16r-and-more/"
+      ],
+      "published": "2026-12-28"
+    },
+    {
+      "phone": "Samsung Galaxy A18 5G",
+      "kind": "Leak",
+      "text": "Tipped to arrive in early January 2027. Samsung has not confirmed it for India.",
+      "source": [
+        "My Mobile India",
+        "https://www.mymobileindia.com/upcoming-smartphones-in-january-2027-redmi-note-17-aura-edition-5g-xiaomi-18-pro-iqoo-16-oppo-reno-17-oneplus-16r-and-more/"
+      ],
+      "published": "2026-12-28"
+    },
+    {
+      "phone": "vivo T6x 5G",
+      "kind": "Report",
+      "text": "Reported to have been seen on India’s BIS certification list, a step many phones pass before a launch here. No date yet.",
+      "source": [
+        "My Mobile India",
+        "https://www.mymobileindia.com/upcoming-smartphones-in-january-2027-redmi-note-17-aura-edition-5g-xiaomi-18-pro-iqoo-16-oppo-reno-17-oneplus-16r-and-more/"
+      ],
+      "published": "2026-12-28"
+    },
+    {
+      "phone": "Samsung Galaxy S27 series",
+      "kind": "Leak",
+      "text": "A leak points to a global launch in the last week of February 2027. Samsung has not announced it, or an India date.",
+      "source": [
+        "TelecomTalk",
+        "https://telecomtalk.info/samsung-galaxy-s27-series-launch-date-leaked/1015622/"
+      ],
+      "published": "2026-12-27"
+    },
+    {
+      "phone": "Motorola Razr Flex 27",
+      "kind": "Report",
+      "text": "This foldable is due to be shown globally on 6 January 2027. Whether and when it comes to India is not confirmed.",
+      "source": [
+        "The Mobile Indian",
+        "https://themobileindian.com/picture-story/smartphones-launching-in-january-2027-motorola-razr-flex-27-iqoo-16-series-and-more"
+      ],
+      "published": "2026-12-25"
+    }
+  ],
   "models": [
     {
       "model_key": "motorola|signature 27",
@@ -196,16 +269,17 @@
       "launch_date": "2027-01-05",
       "launch_label": "India launch 5 Jan 2027",
       "launch_window": "5 Jan 2027",
-      "summary": "A new Redmi Note 17 model with a vegan leather back and a 108 MP main camera. Xiaomi India's launch page shows 5 January and two colours, green and red.",
+      "summary": "A new Redmi Note 17 model with a vegan leather back, a curved 120 Hz AMOLED screen and a 108 MP main camera. Xiaomi India's launch page shows 5 January and two colours, green and red.",
       "confirmed": [
         ["Launch date", "5 Jan 2027"],
+        ["Display", "Curved AMOLED, 120 Hz"],
         ["Main camera", "108 MP (printed on the camera module)"],
         ["Colours", "Green, Red"],
         ["Back finish", "Vegan leather"],
         ["Where to buy", "Amazon India"]
       ],
-      "pending": "Processor, display, battery and memory options are not confirmed yet.",
-      "unknown": ["Processor", "Display", "Ultrawide and front camera", "Battery and charging", "India RAM / storage options", "India price"],
+      "pending": "Processor, screen size, battery and memory options are not confirmed yet.",
+      "unknown": ["Processor", "Screen size and resolution", "Ultrawide and front camera", "Battery and charging", "India RAM / storage options", "India price"],
       "sources": [
         ["Xiaomi India Redmi Note 17 Aura Edition 5G launch page (official)", "https://www.mi.com/in/event/redmi-note-17-aura-edition-5g/"],
         ["Redmi Note 17 Aura Edition 5G India launch date (report)", "https://themobileindian.com/news/redmi-note-17-aura-edition-5g-india-launch-date-confirmed"],
@@ -219,17 +293,20 @@
       "launch_date": "2027-01-11",
       "launch_label": "India launch 11 Jan 2027",
       "launch_window": "11 Jan 2027",
-      "summary": "A new 5G phone in the Redmi A series. Xiaomi India's launch page gives 11 January and shows the phone in purple, green and black.",
+      "summary": "A new 5G phone in the Redmi A series. Xiaomi India's launch page gives 11 January and shows the phone in purple, green and black. Redmi India has also announced a Snapdragon chip and a 50 MP rear camera.",
       "confirmed": [
         ["Launch date", "11 Jan 2027"],
+        ["Processor", "Snapdragon (exact chip not named yet)"],
+        ["Main camera", "50 MP"],
         ["Network", "5G"],
         ["Colours shown", "Purple, Green, Black"]
       ],
-      "pending": "Xiaomi India's launch page does not state the processor, display, cameras, battery size or memory options yet.",
-      "unknown": ["Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "pending": "Xiaomi India's launch page does not state the exact chip, display, battery size or memory options yet.",
+      "unknown": ["Exact processor", "Display and front camera", "Battery and charging", "India RAM / storage options", "India price"],
       "sources": [
         ["Xiaomi India Redmi A8 Pro 5G launch page (official)", "https://www.mi.com/in/event/redmi-a8-pro-5g/"],
-        ["Xiaomi India phones page, launch date (official)", "https://www.mi.com/in/phone/"]
+        ["Xiaomi India phones page, launch date (official)", "https://www.mi.com/in/phone/"],
+        ["Redmi India post with the Snapdragon chip and 50 MP camera (report)", "https://www.mymobileindia.com/redmi-a8-pro-5g-india-launch-date-confirmed-for-january-11-design-and-camera-details-revealed/"]
       ]
     },
     {
@@ -245,6 +322,7 @@
         ["Colours", "Wonder Blue, Moonlight White, Cozy Brown"],
         ["Water and dust rating", "IP66, IP68, IP69 and IP69K, stated for the Reno17 Series"],
         ["Frame", "Aluminium"],
+        ["Shown for the Reno17 Series", "50 MP 3.5x telephoto camera, 4K 60 fps HDR video and ColorOS 17; OPPO has not said which of the two phones has which"],
         ["Pre-booking", "Open on the OPPO India store and Amazon"]
       ],
       "pending": "OPPO India's pages we read do not state the processor, cameras, battery or memory options yet.",
@@ -254,7 +332,8 @@
         ["OPPO India Reno17 Series launch page (official)", "https://www.oppo.com/in/store/events/reno17_series_launch"],
         ["OPPO India Reno17 Series pre-launch pack terms (official)", "https://www.oppo.com/in/store/events/terms-and-conditions-of-reno17-series-5g-privilege-pack"],
         ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"],
-        ["Reno17 Series pre-reservation on Amazon (report)", "https://gadgets.beebom.com/news/oppo-reno-17-reno-17c-launch-date-in-india-revealed"]
+        ["Reno17 Series pre-reservation on Amazon (report)", "https://gadgets.beebom.com/news/oppo-reno-17-reno-17c-launch-date-in-india-revealed"],
+        ["OPPO India's Reno17 Series camera and software teasers (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/oppo-reno17-series-india-launch-officially-confirmed-for-january-7th-2027-50mp-3-5x-telephoto-camera-4k-60fps-hdr-video-recording-and-more-teased/"]
       ]
     },
     {
@@ -268,6 +347,7 @@
       "confirmed": [
         ["Launch date", "7 Jan 2027, as part of the Reno17 Series"],
         ["Colour shown", "Wonder Blue, with a 3D floating cat design"],
+        ["Shown for the Reno17 Series", "50 MP 3.5x telephoto camera, 4K 60 fps HDR video and ColorOS 17; OPPO has not said which of the two phones has which"],
         ["Pre-booking", "Open for the Reno17 Series on the OPPO India store and Amazon"]
       ],
       "pending": "OPPO India's pages we read do not state the processor, cameras, battery or memory options yet.",
@@ -277,7 +357,56 @@
         ["OPPO India Reno17 Series launch page (official)", "https://www.oppo.com/in/store/events/reno17_series_launch"],
         ["OPPO India Reno17 Series pre-launch pack terms (official)", "https://www.oppo.com/in/store/events/terms-and-conditions-of-reno17-series-5g-privilege-pack"],
         ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"],
-        ["Reno17 Series pre-reservation on Amazon (report)", "https://gadgets.beebom.com/news/oppo-reno-17-reno-17c-launch-date-in-india-revealed"]
+        ["Reno17 Series pre-reservation on Amazon (report)", "https://gadgets.beebom.com/news/oppo-reno-17-reno-17c-launch-date-in-india-revealed"],
+        ["OPPO India's Reno17 Series camera and software teasers (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/oppo-reno17-series-india-launch-officially-confirmed-for-january-7th-2027-50mp-3-5x-telephoto-camera-4k-60fps-hdr-video-recording-and-more-teased/"]
+      ]
+    },
+    {
+      "model_key": "wobble|speed 5g",
+      "name": "Wobble Speed 5G",
+      "brand": "Wobble",
+      "launch_date": "2027-01-05",
+      "launch_label": "India launch 5 Jan 2027",
+      "launch_window": "5 Jan 2027",
+      "summary": "A 5G phone from the Indian brand Wobble, with a 64 MP Sony main camera and a 6000 mAh battery. It launches on 5 January 2027 at 12 noon and will be sold on Flipkart.",
+      "confirmed": [
+        ["Launch date", "5 Jan 2027, 12 noon"],
+        ["Processor", "MediaTek Dimensity 6300"],
+        ["Display", "Full HD+ (size not stated yet)"],
+        ["Main camera", "64 MP Sony, f/1.89"],
+        ["Macro camera", "2 MP, f/2.4"],
+        ["Battery", "6000 mAh"],
+        ["Network", "5G"],
+        ["Colours", "Cherry Red, Velocity Blue, Frost Silver"],
+        ["Where to buy", "Flipkart and retail stores"]
+      ],
+      "pending": "Wobble has said there will be three memory options, but has not named them. Screen size, charging speed and price are not announced yet.",
+      "unknown": ["Screen size and refresh rate", "Front camera", "Charging speed", "India RAM / storage options", "India price"],
+      "sources": [
+        ["Wobble's announcement of the chip, camera, battery and colours (report)", "https://www.91mobiles.com/hub/wobble-speed-5g-announced-india-under-rs-20000/"],
+        ["Flipkart page with the launch date and cameras (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/wobble-speed-5g-india-launch-confirmed-for-january-5-flipkart-microsite-reveals-64mp-sony-lytia-camera-and-three-colour-options/"],
+        ["Launch date, chip and battery (report)", "https://www.thedailyjagran.com/technology/news/wobble-speed-5g-price-in-india-to-be-under-rs-20000-launch-date-and-specs-revealed-10341722"]
+      ]
+    },
+    {
+      "model_key": "vivo|t6 lite 5g",
+      "name": "vivo T6 Lite 5G",
+      "brand": "vivo",
+      "launch_label": "India launch date not announced yet",
+      "launch_window": "Date not announced",
+      "summary": "A new 5G phone in vivo's T series with a 6500 mAh battery. A Flipkart page says it is coming to India soon. vivo has not announced the launch date yet.",
+      "confirmed": [
+        ["India launch", "Confirmed; date not announced"],
+        ["Battery", "6500 mAh"],
+        ["Network", "5G"],
+        ["Software", "OriginOS"],
+        ["Where to buy", "Flipkart"]
+      ],
+      "pending": "vivo has not published the launch date, processor, screen, camera details or memory options yet.",
+      "unknown": ["India launch date", "Processor", "Display and cameras", "Charging speed", "India RAM / storage options", "India price"],
+      "sources": [
+        ["vivo T6 Lite 5G India launch teaser (report)", "https://www.91mobiles.com/hub/vivo-t6-lite-india-launch-6500mah-battery/"],
+        ["Flipkart page with the battery and software (report)", "https://www.mymobileindia.com/vivo-t6-lite-5g-india-launch-teased-via-flipkart-microsite-6500mah-battery-and-design-revealed/"]
       ]
     },
     {

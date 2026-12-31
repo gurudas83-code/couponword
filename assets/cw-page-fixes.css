@@ -1,0 +1,7 @@
+/* The direct answer near the top of a page, and one shared note instead of the same line on every card. */
+.cw-answer{margin:.9rem 0;padding:.8rem 1rem;border-left:4px solid #00897b;border-radius:0 10px 10px 0;background:#eefaf6;color:#12323f;font-size:1rem;line-height:1.6;max-width:60rem;overflow-wrap:anywhere}
+.cw-answer strong{color:#0b4f46}
+.cw-once{margin:.8rem 0;padding:.65rem .9rem;border-radius:10px;background:#f3f6fa;color:#3d4b5c;font-size:.9rem;line-height:1.55;overflow-wrap:anywhere}
+.repo-owner-photo{margin:.25rem 0}
+.repo-owner-photo img{display:block;width:min(100%,10rem);height:auto}
+.cw-merged{border-top:1px solid #c9d8e4;margin-top:2rem;padding-top:1rem;scroll-margin-top:7rem}

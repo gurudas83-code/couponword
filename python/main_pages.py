@@ -116,7 +116,9 @@ def twenty(pg: Page) -> str:
         (15000, "Samsung Galaxy F16 5G", "Six years of security updates and an AMOLED screen, with 4 GB of RAM"), (20000, "realme P3", "8 GB of RAM, a 6,000 mAh battery and 45 W charging, still with AMOLED"),
         (25000, "Nothing Phone (3a)", "Adds OIS, a zoom lens and six years of security updates; no charger in the box"))]
     best = chain[1][1]
-    words = (f'for most people, the {pg.link(best)}: AMOLED screen, 8 GB of RAM and a 6,000 mAh battery for {rupees(best["p"][0])} on {day(best["p"][2], False)}. ' if best else "start with the one feature you need most. ")
+    water = ('It is also rated IP66, IP68 and IP69 against water. That helps in rain or an accidental dip, but realme’s warranty does not cover water damage. <a href="/answers/paani-se-bachne-wala-phone-under-30000/">Water-protected phones by budget</a>.'
+             if best and all(r in text(best, "ip") for r in ("IP66", "IP68", "IP69")) else "")
+    words = (f'for most people, the {pg.link(best)}: AMOLED screen, 8 GB of RAM and a 6,000 mAh battery for {rupees(best["p"][0])} on {day(best["p"][2], False)}. {water} ' if best else "start with the one feature you need most. ")
     stretch = ("mp-stretch", "Is it worth going up or down one budget?", table(("Budget", "Phone and what changes"), [(f"Under {rupees(cap)}", f"{pg.row(p)}<br>{why}") for cap, p, why in chain if p])
                + "<p>Go down if you mainly call, message and watch videos. Go up only for a better camera or if you will keep the phone for five years or more.</p>") if all(p for _, p, _ in chain) else None
     need = by_need(pg, 20000)

@@ -34,7 +34,7 @@ CSS = """<style>.cw-ua{margin:24px 0}.cw-ua table{width:100%;min-width:0;table-l
 
 KEYS = {**bp.PHONES, "OnePlus N6 Lite": "oneplus|n6 lite",
         "Motorola Edge 60 Fusion": "motorola|edge 60 fusion", "OPPO K13 Turbo 5G": "oppo|k13 turbo 5g", "Samsung Galaxy A36 5G": "samsung|galaxy a36 5g",
-        "realme 16 5G": "realme|16 5g", "Redmi Note 13 5G": "redmi|note 13 5g", "vivo T5x 5G": "vivo|t5x 5g",
+        "realme 16 5G": "realme|16 5g", "Redmi Note 13 5G": "redmi|note 13 5g", "vivo T5x 5G": "vivo|t5x 5g", "realme 14x 5G": "page|realme-14x-5g",
         "realme P4s 5G": "realme|p4s 5g", "POCO X8 5G": "poco|x8 5g", "vivo T5 Pro 5G": "vivo|t5 pro 5g", "OnePlus Nord 5": "oneplus|nord 5",
         "Samsung Galaxy A56 5G": "samsung|galaxy a56 5g", "OnePlus Nord CE4": "oneplus|nord ce4",
         "Redmi Note 13 Pro 5G": "redmi|note 13 pro 5g", "CMF Phone 1": "cmf|phone 1", "Moto G45 5G": "motorola|moto g45 5g", "POCO F6 5G": "poco|f6 5g",
@@ -626,6 +626,51 @@ PAGES.update({
         ("The POCO X7 Pro. The POCO F6 was two minutes quicker in 91mobiles’ test, but the X7 Pro has the bigger battery and cost less. If you want a lighter phone that is rated against water, take the Motorola Edge 60 Fusion.", "POCO X7 Pro। 91mobiles के टेस्ट में POCO F6 दो मिनट तेज़ था, पर X7 Pro की बैटरी बड़ी है और दाम कम था। हल्का और पानी से बचाव की रेटिंग वाला चाहिए तो Motorola Edge 60 Fusion लें। रात में चार्ज करते हैं तो सबसे तेज़ वाला लेना ज़रूरी नहीं।")),
 })
 SECOND = tuple(PAGES)[6:]
+
+REALME_P3, REALME_14X = "https://www.realme.com/in/realme-p3-5g", "https://www.realme.com/in/realme-14x-5g"
+P3W = (P3[0], ("Under ₹20,000", "₹20,000 से कम"),
+       ("Rated IP66, IP68 and IP69, with an AMOLED screen and a 6000 mAh battery.", "IP66, IP68 और IP69 रेटिंग, साथ में AMOLED स्क्रीन और 6000 mAh बैटरी।"),
+       ("you want an ultrawide camera; it has none.", "आपको अल्ट्रावाइड कैमरा चाहिए; इसमें नहीं है।"))
+R14W = ("realme 14x 5G", ("Under ₹15,000", "₹15,000 से कम"),
+        ("Rated IP68 and IP69, so it was tested under water too, at the lowest price of these four.", "IP68 और IP69 रेटिंग, यानी पानी में डुबोकर भी जाँचा गया। इन चारों में सबसे कम दाम।"),
+        ("you read small text a lot; the screen is HD+ LCD.", "आप छोटे अक्षर बहुत पढ़ते हैं; स्क्रीन HD+ LCD है।"))
+X7W = (X7[0], ("Under ₹25,000, and for games", "₹25,000 से कम, गेम के लिए भी"),
+       ("Rated IP66, IP68 and IP69, with a fast chip and 256 GB in the version we checked.", "IP66, IP68 और IP69 रेटिंग, तेज़ चिप और हमारे देखे वेरिएंट में 256 GB जगह।"),
+       ("you want a light phone; it is 195 g.", "हल्का फ़ोन चाहिए; यह 195 ग्राम का है।"))
+T5W = (T5X[0], ("Under ₹30,000, with a big battery", "₹30,000 से कम, बड़ी बैटरी के साथ"),
+       ("Rated IP68 and IP69, with a 7200 mAh battery.", "IP68 और IP69 रेटिंग, साथ में 7200 mAh बैटरी।"),
+       ("water protection is all you need; the realme P3 costs much less.", "सिर्फ़ पानी से बचाव चाहिए; realme P3 काफ़ी सस्ता है।"))
+
+
+def water(hi: bool) -> str:
+    """What each rating covers, realme India's own test limits, and what to do with a wet phone. Pages read 29 December 2026."""
+    iec = LINK("https://www.iec.ch/taxonomy/term/914", "IEC")
+    p3, r14 = LINK(REALME_P3, "realme P3"), LINK(REALME_14X, "realme 14x")
+    if hi:
+        return ('<h2>छींटे या डूबना? कौन सी रेटिंग देखें</h2>' + table(("क्या हो सकता है", "कम से कम यह रेटिंग"), (
+                    ("बारिश और छींटे", "IP64"), ("नल की धार", "IP65 या IP66"), ("बाल्टी या सिंक में गिरना", "IP68"), ("गरम पानी की तेज़ धार", "IP69")),
+                    "हर नंबर अलग जाँच है। सिर्फ़ IP69 लिखा हो तो उससे IP68 साबित नहीं होता।")
+                + f'<p>इन नंबरों का मतलब: {iec}।</p>'
+                '<h2>कितना पानी, कितनी देर?</h2>' + table(("फ़ोन", "कंपनी की IP68 जाँच"), ((p3, "2.5 मीटर, 30 मिनट"), (r14, "2 मीटर, 30 मिनट")), "realme India के आँकड़े, 29 दिसंबर 2026 को पढ़े। जाँच ठहरे हुए साफ़ पानी में हुई थी।")
+                + '<h2>क्या ये फ़ोन पूरे वाटरप्रूफ हैं?</h2><p>नहीं। अचानक भीगने पर बचने की उम्मीद ज़्यादा है, पर तैरते समय या समुद्र में इस्तेमाल न करें। realme इन दोनों फ़ोन के लिए लिखता है कि पानी में डूबने से हुई ख़राबी वारंटी में नहीं आती और यह बचाव समय के साथ घट सकता है।</p>'
+                '<p><strong>फ़ोन भीग जाए तो:</strong> कपड़े से पोंछें और सूखने दें। गीले पोर्ट में चार्जर न लगाएँ।</p>')
+    return ('<h2>Splashes or immersion? Which rating to look for</h2>' + table(("What may happen", "Lowest rating to accept"), (
+                ("Rain and splashes", "IP64"), ("A running tap", "IP65 or IP66"), ("A fall into a bucket or sink", "IP68"), ("Hot, high-pressure jets", "IP69")),
+                "Each number is a separate test, so an IP69 label alone does not establish IP68.")
+            + f'<p>What the numbers mean: {iec}.</p>'
+            '<h2>How deep, and for how long?</h2>' + table(("Phone", "The maker’s IP68 test"), ((p3, "2.5 metres, 30 minutes"), (r14, "2 metres, 30 minutes")), "realme India’s figures, read on 29 December 2026. The tests used still, clear water.")
+            + '<h2>Are these phones fully waterproof?</h2><p>No. They have a better chance of surviving an accident, but do not swim with them or take them into the sea. For both realme phones, realme says damage from immersion is not covered by the warranty and the protection can weaken with wear.</p>'
+            '<p><strong>If the phone gets wet:</strong> wipe it and let it dry. Do not plug a cable into a wet port.</p>')
+
+
+PAGES["/answers/paani-se-bachne-wala-phone-under-30000/"] = (30000, (P3W, R14W, X7W, T5W), water,
+    ("Waterproof phones under ₹15,000, ₹20,000 and ₹30,000: 4 picks", "₹15,000, ₹20,000 और ₹30,000 तक के वाटरप्रूफ फ़ोन: 4 पसंद"),
+    ("Four IP68 phones under ₹30,000 by budget, how deep realme tested two of them, and why water damage is still outside the warranty.",
+     "₹30,000 से कम के चार IP68 फ़ोन बजट के हिसाब से, realme ने दो फ़ोन कितने गहरे पानी में जाँचे, और पानी की ख़राबी वारंटी में क्यों नहीं आती।"),
+    ("Which waterproof phone should you buy under ₹30,000?", "₹30,000 से कम में पानी से बचाव वाला कौन सा फ़ोन लें?"),
+    ("Take the realme P3 if you can spend up to ₹20,000: realme rates it IP66, IP68 and IP69. Under ₹15,000, take the realme 14x. Both passed realme’s test under still, clear water, but no phone here is fully waterproof.",
+     "₹20,000 तक का बजट है तो realme P3 लें: realme ने इसे IP66, IP68 और IP69 रेटिंग दी है। ₹15,000 से कम में realme 14x लें। realme की ठहरे साफ़ पानी वाली जाँच में दोनों पास हुए, पर यहाँ कोई फ़ोन पूरी तरह वाटरप्रूफ नहीं है।"))
+REVISED["/answers/paani-se-bachne-wala-phone-under-30000/"] = "2026-12-29"
 
 
 def gaming(root: Path) -> int:

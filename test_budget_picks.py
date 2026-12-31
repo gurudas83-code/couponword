@@ -18,11 +18,46 @@ def page(route, hi):
 
 
 class Data(unittest.TestCase):
+    def test_f16_is_a_dated_comparison_outside_the_three_picks(self):
+        from unittest.mock import patch
+        from python.buyer_tools import guide_phone
+        from python.hindi_under_ten import f16_comparison
+        name, checked = "Samsung Galaxy F16 5G", date(2026, 12, 31)
+        self.assertEqual([n for n, *_ in picks.UNDER_10],
+                         ["Samsung Galaxy F05", "Redmi A3x", "Lava Bold N2 Lite"])
+        earlier = [12499, "Flipkart", "2026-12-28", "4 GB RAM / 128 GB"]
+        phone = dict(n=name, p=earlier)
+        updated = guide_phone(phone, checked)
+        self.assertEqual(updated["p"][:3], [15999, "Flipkart", str(checked)])
+        self.assertEqual(phone["p"][0], 12499)
+        for wrong in ([*earlier[:3], "6 GB RAM / 128 GB"], [12499, "Croma", *earlier[2:]],
+                      [12499, "Flipkart", "2027-01-01", earlier[3]]):
+            self.assertNotIn("guide_listing", guide_phone(dict(n=name, p=wrong), checked))
+        for hi in (True, False):
+            with patch("scripts.guide_daily.local_phones", return_value={name: ("", "PIN 110001", "MOBH9ASGZWYBDPUD")}):
+                text = f16_comparison(hi, checked)
+                for token in ("PIN 110001", "₹15,999", "₹16,128", "4/128 GB", "Bling Black", "#box-samsung-galaxy-f16-5g"):
+                    self.assertIn(token, text)
+                self.assertNotIn("data-pick", text)
+            with patch("scripts.guide_daily.local_phones", return_value={name: ("", "PIN 110001", "other")}):
+                self.assertNotIn("PIN 110001", f16_comparison(hi, checked))
+
+    def test_no_stale_5g_offer(self):
+        from unittest.mock import patch
+        from python.hindi_under_ten import f16_comparison
+        row = dict(item="Samsung Galaxy F16 5G · 4/128 GB · Bling Black", store="Flipkart",
+                   id="MOBH9ASGZWYBDPUD", url="https://www.flipkart.com/x?pid=MOBH9ASGZWYBDPUD",
+                   seen={"2026-12-31": 15999})
+        with patch.object(Path, "read_text", return_value=json.dumps({"series": [row]})), \
+                patch("scripts.guide_daily.local_phones", return_value={}):
+            self.assertIn("₹15,999", f16_comparison(True, date(2027, 1, 7)))
+            self.assertEqual(f16_comparison(True, date(2027, 1, 8)), "")
+
     def test_every_pick_is_under_its_budget(self):
         for route, (cap, rows, *_rest) in picks.PAGES.items():
             for name, *_ in rows:
                 price, _ram, _storage, _colour, seen, _store, url = picks.seen(picks.PHONES[name])
-                self.assertLess(price, cap * picks.STRETCH.get((cap, name), 1), f"{name} on {route}")
+                self.assertLess(price, cap, f"{name} on {route}")
                 self.assertTrue(url.startswith("https://www."), name)
                 self.assertLessEqual(date.fromisoformat(seen), date.today() + timedelta(1))
 

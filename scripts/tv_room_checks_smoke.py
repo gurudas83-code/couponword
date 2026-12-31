@@ -118,14 +118,30 @@ def check_six_guides(page, url, width):
         page.locator("#tv-bill-0").fill("33000")
         page.locator("#tv-bill-2").fill("500")
         assert "33,500" in page.locator("#tv-all-in").inner_text()
+        page.locator("#tv-bill-4").fill("186")
+        assert "33,686" in page.locator("#tv-all-in").inner_text()
     for path in ("hi/guides/charger-in-box/", "guides/charger-in-box/"):
         page.goto(url + path, wait_until="domcontentloaded")
         q = page.locator("#cb-find")
-        for name, hit in (("A56","A56"), ("A-56","A56"), ("A 56","A56"), ("F05", "F05"),
+        for name, hit in (("A56","A56"), ("A-56","A56"), ("A 56","A56"), ("F05", "F05"), ("F16 5G", "F16 5G"),
+                          ("Lava Bold N2", "Bold N2"), ("Lava Yuva 5G", "Yuva 5G"), ("Infinix Hot 50 5G", "Hot 50 5G"),
                           ("Lava Bold N2 Lite", "N2 Lite"), ("रेडमी A3x","A3x"),
                           ("POCO M7 5G","POCO M7 5G"), ("Pixel 9a", "Pixel 9a"), ("Nothing Phone (3a)", "Phone (3a)")):
             q.fill(name)
             assert hit in page.locator("#box-match h3").inner_text(timeout=4000), (path,name)
+            if hit == "A3x" and page.locator("#box-redmi-a3x").get_attribute("data-box-notice"):
+                assert "Notify Me" in page.locator("#box-match").inner_text()
+                assert not page.locator("#cb-phone").input_value()
+            if name == "Lava Bold N2":
+                assert "Indus Black" in page.locator("#box-match").inner_text()
+                assert "Lite" not in page.locator("#box-match h3").inner_text()
+            if name == "Infinix Hot 50 5G":
+                assert "Sleek Black" in page.locator("#box-match").inner_text()
+                assert "MOBH45GFYZV4QKF7" in page.locator("#box-match .cb-src").get_attribute("href")
+                assert page.locator("#cb-extra").input_value() == "0"
+            if name == "F16 5G":
+                assert "Bling Black" in page.locator("#box-match").inner_text()
+                assert not page.locator("#cb-extra").input_value()
             if name.startswith("Nothing"):
                 assert "USB-C" in page.locator("#box-match").inner_text()
                 assert not page.locator("#cb-extra").input_value()
@@ -150,11 +166,25 @@ def check_six_guides(page, url, width):
         anchor = "box-" + model
         page.locator("#bp-model").select_option(anchor)
         assert page.locator("#bp-link").get_attribute("href") == "/hi/guides/charger-in-box/#" + anchor
+    store_fee = page.locator("#bp-store-fee")
+    total = page.locator("#bp-total")
+    page.locator("#bp-phone").fill("9299")
+    page.locator("#bp-delivery").fill("651")
+    assert "बजट में" not in total.inner_text()
+    store_fee.fill("49")
+    assert "9,999" in total.inner_text() and "बजट में" in total.inner_text()
+    page.locator("#bp-delivery").fill("652")
+    assert "ठीक ₹10,000" in total.inner_text()
+    page.locator("#bp-model").select_option("box-redmi-a3x")
+    if "Notify Me" in page.locator("#bp-proof").inner_text():
+        assert not page.locator("#bp-phone").input_value()
+    assert not store_fee.input_value()
+    assert not page.locator("#phone-total").evaluate("el => el.scrollWidth > el.clientWidth + 2")
     page.locator("#bp-model").select_option("box-samsung-galaxy-f05")
+    store_fee.fill("0")
     page.locator("#bp-phone").fill("9499")
     page.locator("#bp-extra").fill("501")
     page.locator("#bp-delivery").fill("0")
-    total = page.locator("#bp-total")
     assert "ठीक ₹10,000" in total.inner_text()
     page.locator("#bp-extra").fill("500")
     assert "बजट में" in total.inner_text()

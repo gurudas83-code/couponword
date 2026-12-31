@@ -9,25 +9,65 @@ from html import escape
 
 from python.tv_retailer_quotes import retailer_quotes
 
-ASSETS = '<link rel="stylesheet" href="/assets/buyer-tools.css?v=2"><script defer src="/assets/buyer-tools.js?v=2"></script>'
+ASSETS = '<link rel="stylesheet" href="/assets/buyer-tools.css?v=2"><script defer src="/assets/buyer-tools.js?v=3"></script>'
 
 # Reviewed 29 December 2026. A phone's input rating is NOT an adapter rating.
 # Lava is the Nilgiri Blue 3/64 pack, not the Kolar Gold listing.
 PACKS = {
-    "Samsung Galaxy F05": ("no", "https://www.samsung.com/in/multistore/in_1001/feature.SM-E055FDBDINS-R/",
-        "29 Dec 2026 · Twilight Blue 4/64 GB. Flipkart lists a USB-C to USB-C cable. Samsung India lists the 25 W adapter separately.",
-        "29 दिसंबर 2026 · Twilight Blue 4/64 GB। Flipkart पर USB-C से USB-C केबल दर्ज है। Samsung India के मुताबिक 25 W अडैप्टर अलग है।"),
+    "Samsung Galaxy F05": ("no", "https://www.flipkart.com/x/p/itm84a914081ab93?pid=MOBH4GTXZ9ZRQ3SU",
+        "30 Dec 2026 · SM-E055FDBDINS · Twilight Blue 4/64 GB. Flipkart lists a USB-C to USB-C cable. Budget separately for a wall adapter. The phone accepts up to 25 W.",
+        "30 दिसंबर 2026 · SM-E055FDBDINS · Twilight Blue 4/64 GB। Flipkart पर USB-C से USB-C केबल दर्ज है। अडैप्टर का खर्च अलग रखें। फ़ोन की सीमा 25 W है।"),
     "Redmi A3x": ("yes", "https://www.mi.com/in/product/redmi-a3x/specs/",
         "29 Dec 2026 · Xiaomi India lists an adapter and USB Type-C cable. The phone supports up to 10 W.",
         "29 दिसंबर 2026 · Xiaomi India की सूची में अडैप्टर और USB Type-C केबल हैं। फ़ोन 10 W तक लेता है।"),
-    "Lava Bold N2 Lite": ("yes", "https://www.flipkart.com/lava-bold-n2-lite-nilgiri-blue-64-gb/p/itm7556929e81999",
-        "29 Dec 2026 · Flipkart lists a charger and Type-C cable for Nilgiri Blue 3/64 GB. Check the pack if the seller or colour differs.",
-        "29 दिसंबर 2026 · Flipkart पर Nilgiri Blue 3/64 GB के साथ चार्जर और Type-C केबल दर्ज हैं। दूसरे रंग या विक्रेता का पैक जाँचें।"),
+    "Lava Bold N2 Lite": ("yes", "https://www.flipkart.com/lava-bold-n2-lite-nilgiri-blue-64-gb/p/itm7556929e81999?pid=MOBHNSAGMSGG9AN2",
+        "30 Dec 2026 · LZG411 · Flipkart lists a charger and Type-C cable for Nilgiri Blue 3/64 GB. Check the pack if the seller or colour differs.",
+        "30 दिसंबर 2026 · LZG411 · Flipkart पर Nilgiri Blue 3/64 GB के साथ चार्जर और Type-C केबल दर्ज हैं। दूसरे रंग या विक्रेता का पैक जाँचें।"),
 }
 
 
 def anchor(name):
     return "box-" + re.sub("[^a-z0-9]+", "-", name.lower().replace("+", " plus ")).strip("-")
+
+
+def manual_listing(name, observed=None, today=None, *, max_age=7):
+    """Only a like-for-like general listing can supply a dated fee or stock notice."""
+    from python.phone_public_price_checks import CATALOGUE_CHECKS
+    key = {"Samsung Galaxy F05": "samsung|galaxy f05", "Redmi A3x": "redmi|a3x",
+           "Samsung Galaxy F16 5G": "samsung|galaxy f16 5g", "Lava Bold N2 Lite": "lava|bold n2 lite"}.get(name)
+    if not key or key not in CATALOGUE_CHECKS:
+        return None
+    _, ram, size, colour, pid = CATALOGUE_CHECKS[key]
+    label = f"{name} · {ram}/{size} GB · {colour}"
+    for row in json.loads((Path(__file__).resolve().parents[1] / "data/guide_price_history.json").read_text("utf-8"))["series"]:
+        if (row["store"], row["id"], row["item"]) != ("Flipkart", pid, label):
+            continue
+        as_of = today or date.today()
+        stamp = max((d for d in row["seen"] if d <= as_of.isoformat()), default=None)
+        if not stamp or (as_of - date.fromisoformat(stamp)).days > max_age:
+            return None
+        if observed and (observed[1:4] != (ram, size, colour) or observed[5:] != ("Flipkart", row["url"])
+                         or observed[4] > stamp):
+            return None
+        if not row["url"].endswith("?pid=" + pid):
+            continue
+        return dict(date=stamp, amount=row["seen"][stamp], variant=label.split(" · ", 1)[1],
+                    url=row["url"], pid=pid,
+                    capacity=f"{ram} GB RAM / {size} GB",
+                    notify=row.get("availability", {}).get(stamp) == "notify_only",
+                    fee=row.get("protect_fees", {}).get(stamp), seller=row.get("sellers", {}).get(stamp, ""))
+
+
+def guide_phone(phone, today=None, *, max_age=7):
+    """Use the exact dated Flipkart pack in guide tables only. Leave the catalogue alone."""
+    price = phone.get("p")
+    if not price or phone.get("o") or len(price) < 4 or price[1] != "Flipkart":
+        return phone
+    listing = manual_listing(phone["n"], today=today, max_age=max_age)
+    if not listing or price[2] > listing["date"] or price[3] != listing["capacity"]:
+        return phone
+    return dict(phone, p=[listing["amount"], price[1], listing["date"], *price[3:]],
+                guide_listing=listing)
 
 
 def history(topic, hi):
@@ -47,6 +87,13 @@ def history(topic, hi):
         name = escape(series["item"] + " · " + series["store"])
         if series.get("availability", {}).get(str(checks[-1][0])) == "unavailable":
             name += " · डिलीवरी उपलब्ध नहीं थी" if hi else " · delivery unavailable at check"
+        if series.get("availability", {}).get(str(checks[-1][0])) == "sold_out":
+            name += " · आख़िरी जाँच में स्टॉक नहीं था" if hi else " · sold out at last check"
+        status = series.get("availability", {}).get(str(checks[-1][0]))
+        if status == "notify_only":
+            name += " · सिर्फ़ Notify Me दिखा" if hi else " · Notify Me only"
+        if status == "offline_only":
+            name += " · ऑनलाइन उपलब्ध नहीं था" if hi else " · unavailable online"
         url = escape(series["url"])
         lines = []
         for window in (30, 90):
@@ -69,12 +116,12 @@ def history(topic, hi):
 
 
 def adapter_example(hi):
-    if not 0 <= (date.today() - date(2026, 12, 29)).days <= 7:
+    if not 0 <= (date.today() - date(2026, 12, 31)).days <= 7:
         return ""
     url = "https://www.croma.com/samsung-25w-type-c-fast-charger-adapter-only-support-pd-3-pps-black-/p/306615"
     link = f'<a href="{url}" rel="nofollow noopener noreferrer">Croma · Samsung 25 W · 306615</a>'
-    return (f'<p class="cw-small">{link} • 29 दिसंबर 2026 को PIN 110001 पर USB-C PD PPS अडैप्टर ₹999 का दिखा। Croma का मॉडल नंबर EP-T251NBNGIN है। केबल साथ नहीं है। बॉक्स पर मॉडल मिलाएँ और डिलीवरी शुल्क अलग जाँचें।</p>' if hi else
-            f'<p class="cw-small">{link} • Croma listed the USB-C PD PPS adapter as EP-T251NBNGIN at ₹999 for PIN 110001 on 29 Dec 2026. No cable included. Verify the code on the box and check delivery charges.</p>')
+    return (f'<p class="cw-small">{link} • 31 दिसंबर 2026 को PIN 110001 पर USB-C PD PPS अडैप्टर ₹999 का दिखा। Croma का मॉडल नंबर EP-T251NBNGIN है। केबल साथ नहीं है। 2 जनवरी 2027 की डिलीवरी दिखी। शुल्क जाँचें। ₹10,000 से ऊपर के कार्ट की EMI छूट इसमें नहीं घटाई है।</p>' if hi else
+            f'<p class="cw-small">{link} • Croma listed the USB-C PD PPS adapter as EP-T251NBNGIN at ₹999 for PIN 110001 on 31 Dec 2026. No cable included. Delivery was shown for 2 January 2027. Check the fee. The EMI offer above ₹10,000 is excluded.</p>')
 
 
 def box_panel(hi, phones, confirmed):
@@ -86,7 +133,9 @@ def box_panel(hi, phones, confirmed):
             '<div class="cw-inputs">'
             f'<label>{t("Phone price (₹)", "फ़ोन का दाम (₹)")}<input id="cb-phone" type="number" inputmode="numeric" min="1"></label>'
             f'<label>{t("Extra adapter / cable (₹)", "अलग अडैप्टर या केबल (₹)")}<input id="cb-extra" min="0" inputmode="numeric" type="number" placeholder="{t("Enter 0 if reusing", "पुराना चले तो 0 भरें")}"></label></div>'
-            '<output id="cb-total" aria-live="polite"></output></div>'
+            '<output id="cb-total" aria-live="polite"></output>'
+            + t("<small>Phone and charger subtotal. Add delivery and any separate store fee at checkout.</small>",
+                "<small>यह फ़ोन और चार्जर का जोड़ है। डिलीवरी और अलग स्टोर फ़ीस चेकआउट पर जोड़ें।</small>") + '</div>'
             f'<datalist id="cb-pending">{pending}</datalist>'
             + (f'<p class="cw-small">{t(f"All {len(phones)} model names are searchable. For {len(rest)} the pack is still unverified.", f"सभी {len(phones)} मॉडल के नाम खोज सकते हैं। इनमें {len(rest)} के बॉक्स की पुष्टि बाकी है।")}</p>' if rest else ""))
 
@@ -100,28 +149,36 @@ def budget_tools(observations):
         # An expired observation is never prefilled as a current quote.
         age = (date.today() - date.fromisoformat(checked)).days
         preset = str(int(amount)) if 0 <= age <= 7 else ""
+        listing = manual_listing(name, row)
+        if listing and listing["notify"]:
+            preset = ""
+            checked += " · Flipkart पर सिर्फ़ Notify Me दिखा। "
         options.append(f'<option data-amount="{preset}" data-date="{escape(checked)}" data-box="{PACKS[name][0]}" value="{anchor(name)}">{escape(name)} · {ram}/{storage} GB</option>')
     if not options:
         return ""
     return ASSETS + f"""<section class="cw-buyer" id="phone-total">
-<h3>चार्जर और डिलीवरी समेत क्या फ़ोन ₹10,000 से कम है?</h3>
-<p>बिना कार्ड ऑफ़र और एक्सचेंज का दाम भरें। बैंक की छूट अलग रखें।</p>
+<h3>चार्जर, फ़ीस और डिलीवरी समेत क्या फ़ोन ₹10,000 से कम है?</h3>
+<p>कार्ड, कैशबैक और एक्सचेंज की छूट न घटाएँ। चेकआउट पर अलग से लगी फ़ीस जोड़ें। दाम में शामिल हो तो उसे दोबारा न जोड़ें।</p>
 <label>फ़ोन चुनें<select id="bp-model">{''.join(options)}</select></label>
 <p id="bp-proof"></p><div id="bp-example">{adapter_example(True)}</div>
 <div class="cw-inputs">
 <label>फ़ोन (₹)<input id="bp-phone" type="number" inputmode="numeric" min="1"></label>
 <label>अलग चार्जर (₹)<input id="bp-extra" type="number" inputmode="numeric" min="0" placeholder="पुराना चले तो 0"></label>
+<label>स्टोर फ़ीस (₹)<input id="bp-store-fee" type="number" inputmode="numeric" min="0" placeholder="न लगे तो 0"></label>
 <label>डिलीवरी (₹)<input id="bp-delivery" type="number" inputmode="numeric" min="0" placeholder="मुफ़्त हो तो 0"></label>
 </div><output id="bp-total" aria-live="polite"></output>
 <p><a id="bp-link" href="/hi/guides/charger-in-box/">इस फ़ोन के डिब्बे की जानकारी देखें</a></p>
 <details id="4g-or-5g"><summary>माता-पिता, पढ़ाई या वीडियो के लिए कौन सा फ़ोन?</summary>
-<p>कॉल, WhatsApp और UPI के लिए घर पर अपने SIM का 4G नेटवर्क जाँचें। कम खर्च के लिए Galaxy F05 को चार्जर समेत मिलाएँ। पढ़ाई के वीडियो या बहुत फ़ोटो रखनी हों तो Redmi A3x के 128 GB काम आ सकते हैं। ज़्यादा स्टोरेज का मतलब बेहतर कैमरा नहीं है।</p>
+<p>कॉल, WhatsApp और UPI के लिए घर पर अपने SIM का 4G नेटवर्क जाँचें। कम खर्च के लिए Galaxy F05 को चार्जर समेत मिलाएँ। पढ़ाई के वीडियो या बहुत फ़ोटो रखनी हों तो Redmi A3x के 128 GB काम आ सकते हैं, बशर्ते आपके PIN पर स्टॉक मिले। ज़्यादा स्टोरेज का मतलब बेहतर कैमरा नहीं है।</p>
 <p>5G ज़रूरी हो तो स्टॉक में मौजूद सही वेरिएंट का कुल दाम देखें। ऊपर दिया 5G विकल्प इस बजट से ऊपर है।</p></details>
 {history("budget", True)}
 </section>"""
 
 
 def price_note(name, hi):
+    if name == "Samsung Galaxy F16 5G" and hi:
+        return ('<p class="cw-pack">Bling Black 4/128 GB में केबल दर्ज है। अडैप्टर की पुष्टि करें। '
+                '<a href="/hi/guides/charger-in-box/#box-samsung-galaxy-f16-5g">बॉक्स सूची देखें</a></p>')
     if name not in PACKS:
         return ""
     prefix = "/hi" if hi else ""
@@ -130,19 +187,51 @@ def price_note(name, hi):
             f'<a href="{prefix}/guides/charger-in-box/#{anchor(name)}">{label}</a></p>')
 
 
+def guide_tv_quote(item, series, today=None):
+    """Use only matching public observations, never a PIN quote or another screen size."""
+    q = retailer_quotes(item)
+    url = q.get("flipkart", "")
+    if not url or q.get("pin") or q.get("available_at_check") is False:
+        return q
+    cutoff = (today or date.today()).isoformat()
+    for row in series:
+        if (row.get("topic") not in ("TV", "calculator") or row.get("store") != "Flipkart"
+                or row.get("size") != item["size"] or row.get("item") != f'{item["brand"]} {item["code"]}'
+                or row.get("url") != url or not url.endswith("?pid=" + row["id"])):
+            continue
+        stamp = max((d for d in row["seen"] if q.get("date", "") <= d <= cutoff), default=None)
+        if stamp:
+            if row.get("availability", {}).get(stamp) in ("sold_out", "notify_only", "unavailable", "offline_only"):
+                return dict(q, available_at_check=False)
+            return dict(q, date=stamp, flipkart_price=row["seen"][stamp],
+                        protect_fee=row.get("protect_fees", {}).get(stamp))
+    return q
+
+
 def tv_cost(hi):
     def t(en, hin):
         return hin if hi else en
     source = "https://www.samsung.com/in/tvs/uhd-4k-tv/ue81a-43-inch-crystal-4k-uhd-smart-tv-ua43ue81afulxl/"
-    q = retailer_quotes({"code": "UA43UE81AFULXL", "size": 43})
+    series = json.loads((Path(__file__).resolve().parents[1] / "data/guide_price_history.json").read_text("utf-8"))["series"]
+    q = guide_tv_quote({"brand": "Samsung", "code": "UA43UE81AFULXL", "size": 43}, series)
     price = ""
+    notes = ""
+    if q.get("flipkart", "").endswith("pid=TVSHBCDQGHZKDQHN"):
+        fee = q.get("protect_fee")
+        if fee is not None:
+            subtotal = q["flipkart_price"] + fee
+            notes = t(f"Flipkart showed a separate ₹{fee} Protect Promise Fee, bringing the subtotal to ₹{subtotal:,} before delivery. ",
+                      f"Flipkart की ₹{fee} Protect Promise फ़ीस जोड़कर ₹{subtotal:,} बनते हैं। डिलीवरी अलग जाँचें। ")
+        if fee is not None and q["date"] in ("2026-12-30", "2026-12-31"):
+            notes += t("The installer offers one wall mount or one table stand at no extra charge. Confirm with the seller. ",
+                       "इंस्टॉलेशन में वॉल माउंट या टेबल स्टैंड में से एक मुफ़्त लिखा है। विक्रेता से पुष्टि करें। ")
     if q.get("flipkart_price") and q.get("available_at_check") is not False and timedelta(0) <= date.today() - date.fromisoformat(q["date"]) <= timedelta(days=7):
         price = ('<table class="cw-observed"><tbody><tr data-dated-price-row><th scope="row">'
                  f'<a href="{escape(q["flipkart"])}" rel="sponsored nofollow noopener noreferrer">Samsung UA43UE81AFULXL · Flipkart</a>'
                  f'<br><time datetime="{q["date"]}">{q["date"]}</time></th><td>₹{q["flipkart_price"]:,}<br>'
-                 + t("Recheck stock for your PIN.", "अपने PIN पर स्टॉक जाँचें।") + "</td></tr></tbody></table>")
+                 + notes + t("Recheck stock for your PIN.", "अपने PIN पर स्टॉक जाँचें।") + "</td></tr></tbody></table>")
     d = "/hi" if hi else ""
-    labels = [t("TV (₹)", "TV (₹)"), t("Stand or mount (₹)", "स्टैंड या माउंट (₹)"), t("Installation & delivery (₹)", "फ़िटिंग व डिलीवरी (₹)"), t("Soundbar (₹)", "साउंडबार (₹)")]
+    labels = [t("TV (₹)", "TV (₹)"), t("Stand or mount (₹)", "स्टैंड या माउंट (₹)"), t("Installation & delivery (₹)", "फ़िटिंग व डिलीवरी (₹)"), t("Soundbar (₹)", "साउंडबार (₹)"), t("Store fees (₹)", "स्टोर फ़ीस (₹)")]
     fields = "".join(f'<label>{label}<input type="number" inputmode="numeric" id="tv-bill-{i}" min="{int(i == 0)}" placeholder="{t("Price", "दाम") if not i else "0"}"></label>' for i, label in enumerate(labels))
     return ASSETS + f"""<section class="cw-buyer" id="cw-42-compare">
 <h2>{t("42-inch OLED or 43-inch LED for the same space?", "उसी जगह पर 42 इंच OLED लें या 43 इंच LED?")}</h2>
