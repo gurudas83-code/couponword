@@ -126,7 +126,8 @@ def check_six_guides(page, url, width):
         for name, hit in (("A56","A56"), ("A-56","A56"), ("A 56","A56"), ("F05", "F05"), ("F16 5G", "F16 5G"),
                           ("Lava Bold N2", "Bold N2"), ("Lava Yuva 5G", "Yuva 5G"), ("Infinix Hot 50 5G", "Hot 50 5G"),
                           ("Lava Bold N2 Lite", "N2 Lite"), ("रेडमी A3x","A3x"),
-                          ("POCO M7 5G","POCO M7 5G"), ("Pixel 9a", "Pixel 9a"), ("Nothing Phone (3a)", "Phone (3a)")):
+                          ("POCO M7 5G","POCO M7 5G"), ("OPPO K13 5G", "OPPO K13 5G"),
+                          ("vivo T4x 5G", "vivo T4x 5G"), ("Pixel 9a", "Pixel 9a"), ("Nothing Phone (3a)", "Phone (3a)")):
             q.fill(name)
             assert hit in page.locator("#box-match h3").inner_text(timeout=4000), (path,name)
             if hit == "A3x" and page.locator("#box-redmi-a3x").get_attribute("data-box-notice"):
@@ -137,8 +138,20 @@ def check_six_guides(page, url, width):
                 assert "Lite" not in page.locator("#box-match h3").inner_text()
             if name == "Infinix Hot 50 5G":
                 assert "Sleek Black" in page.locator("#box-match").inner_text()
-                assert "MOBH45GFYZV4QKF7" in page.locator("#box-match .cb-src").get_attribute("href")
+                sources = page.locator("#box-match .cb-src")
+                assert sources.count() == 2
+                assert "MOBH45GFYZV4QKF7" in sources.first.get_attribute("href")
+                assert "infinix-hot-50-5g-review" in sources.last.get_attribute("href")
+                assert "10 W" in page.locator("#box-match p").first.inner_text().split("•")[0]
                 assert page.locator("#cb-extra").input_value() == "0"
+            if name in ("POCO M7 5G", "OPPO K13 5G", "vivo T4x 5G"):
+                adapter, limit = page.locator("#box-match p").first.inner_text().split("•", 1)
+                if name == "POCO M7 5G":
+                    assert "33 W" in adapter and "18 W" in limit
+                elif name == "OPPO K13 5G":
+                    assert "80 W" in adapter and page.locator("#box-match .cb-src").count() == 2
+                else:
+                    assert "44 W" in limit and "44 W" not in adapter
             if name == "F16 5G":
                 assert "Bling Black" in page.locator("#box-match").inner_text()
                 assert not page.locator("#cb-extra").input_value()

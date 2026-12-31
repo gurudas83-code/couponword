@@ -9,7 +9,7 @@ from html import escape
 
 from python.tv_retailer_quotes import retailer_quotes
 
-ASSETS = '<link rel="stylesheet" href="/assets/buyer-tools.css?v=2"><script defer src="/assets/buyer-tools.js?v=3"></script>'
+ASSETS = '<link rel="stylesheet" href="/assets/buyer-tools.css?v=2"><script defer src="/assets/buyer-tools.js?v=4"></script>'
 
 # Reviewed 29 December 2026. A phone's input rating is NOT an adapter rating.
 # Lava is the Nilgiri Blue 3/64 pack, not the Kolar Gold listing.

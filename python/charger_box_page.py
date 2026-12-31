@@ -316,7 +316,7 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
             proof = t("Nothing India lists a USB-C to USB-C cable. Confirm the adapter for your exact pack.",
                       "Nothing India ने USB-C से USB-C केबल लिखी है। अपने पैक में अडैप्टर की पुष्टि करें।")
         return (f'<span id="{anchor(phone["n"])}" data-box-state="{r["state"]}" data-box-price="{amount}"{context} '
-                f'data-box-proof="{esc(proof)}" data-box-limit="{esc(phone["s"].get("w") or "")}">'
+                f'data-box-watts="{esc(r["watts"])}" data-box-proof="{esc(proof)}" data-box-limit="{esc(phone["s"].get("w") or "")}">'
                 f'{_link(root, phone, hi)}</span>')
     source = lambda r: f'<a class="cb-src" href="{esc(r["source"])}" rel="nofollow noopener noreferrer" title="{esc(host(r["source"]))}" aria-label="{t("Source", "स्रोत")}: {esc(host(r["source"]))}">{t("Source", "स्रोत")}</a>'
     def pack_label(r):
