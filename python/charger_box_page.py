@@ -40,6 +40,7 @@ BUY = {"Apple": ("20 W USB-C", "/accessories/apple-20w-usb-c-adapter/", "Apple+2
        "Google": ("45 W USB-C (PD)", "", "Google+45W+USB-C+charger")}
 
 NOTHING_FIRST = "https://www.croma.com/unboxed/cmf-phone-2-pro-will-be-the-first-phone-from-nothing-to-arrive-with-a-charger-in-the-box"
+NOTHING_BOX = {"Nothing Phone (3a)": "https://support.nothing.tech/hc/en-us/articles/33045835567377-What-s-included-in-the-box-for-Phone-3a"}
 APPLE_FAST = "https://support.apple.com/en-in/102574"
 
 
@@ -117,7 +118,7 @@ def collect(root: Path) -> list[dict]:
     # alone is not a "no". Croma reports Nothing India's CEO saying the CMF Phone 2 Pro
     # was the first phone from Nothing with a charger in the box, and these two are older.
     for name in ("Nothing Phone (3a)", "Nothing Phone (3a) Pro"):
-        add(by_key.get(_key(name)), ["Nothing Cable (c-c)"], ["Charger"], NOTHING_FIRST)
+        add(by_key.get(_key(name)), ["Nothing Cable (c-c)"], ["Charger"], NOTHING_BOX.get(name, NOTHING_FIRST))
 
     for route, note in PRIORITY_BOXES.items():
         add(by_url.get(route), [i[0] for i in note["included"]], [], note["source"])
@@ -271,7 +272,7 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
     summary = t(f'{len(rows)} phones checked. Charger listed for {len(yes)}, sold separately for {len(no)}.',
                 f'{len(rows)} फ़ोन की जाँच की। {len(yes)} के साथ चार्जर दर्ज है, {len(no)} के साथ अलग लेना होगा।')
     if unclear:
-        summary += t(f' No mention in {len(unclear)} box lists.', f' {len(unclear)} की बॉक्स सूची में इसका ज़िक्र नहीं है।')
+        summary += t(f' No mention in {len(unclear)} box list{"s" if len(unclear) > 1 else ""}.', f' {len(unclear)} की बॉक्स सूची में इसका ज़िक्र नहीं है।')
     out = STYLE + f'<p class="pf-sum">{summary}</p>'
     out += t("<p>Read from the maker’s India page, or a store or news page where the maker does not say; the source link is under each answer. We have not opened the boxes ourselves. Packs can change by seller, so read “In the box” on the listing before you pay.</p>",
              "<p>जानकारी कंपनी के भारत वाले पेज से है; जहाँ कंपनी ने नहीं लिखा, वहाँ दुकान या खबर के पेज से। हर जवाब के नीचे स्रोत का लिंक है। हमने डिब्बे खुद खोलकर नहीं देखे। पैसे देने से पहले लिस्टिंग में “In the box” ज़रूर पढ़ें।</p>")
@@ -294,6 +295,8 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         advice = (t("20 W USB-C adapter; the cable in the box is USB-C to Lightning", "20 W USB-C अडैप्टर; डिब्बे की केबल USB-C से Lightning है") if kind and lightning else kind[0] if kind else (t(f"USB-C charger, up to {num(w)} W", f"USB-C चार्जर, {num(w)} W तक") if (w := r["phone"]["s"].get("w")) else t("USB-C charger for this phone", "इस फ़ोन का USB-C चार्जर")))
         limit = t(f"Phone up to {num(takes)} W", f"फ़ोन {num(takes)} W तक") if takes else t("Phone limit unconfirmed", "फ़ोन की सीमा अपुष्ट")
         advice = iphone_need(r["phone"]["n"], hi) or advice
+        if r["phone"]["n"] in ("Nothing Phone (3a)", "Nothing Phone (3a) Pro"):
+            advice += f'<br><a href="{NOTHING_FIRST}">' + t("Croma: Nothing’s first phone with a charger came later", "Croma: चार्जर वाला Nothing का पहला फ़ोन इसके बाद आया") + "</a>"
         if r["phone"]["b"] == "Apple" and not takes:
             limit = t("Apple does not state a limit in watts", "Apple ने वॉट की सीमा नहीं बताई")
         if r["phone"]["n"] == "Samsung Galaxy F05":
@@ -303,6 +306,8 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
     links = []
     for brand in brands:
         label, page, query = BUY[brand]
+        if brand == "Apple":
+            label = t("20 W USB-C up to the iPhone 16, 17e and Air; 40 W for the iPhone 17 and 17 Pro; 60 W (PD 3.2, AVS) for the 18 Pro", "iPhone 16 तक, 17e और Air के लिए 20 W USB-C; iPhone 17 और 17 Pro के लिए 40 W; 18 Pro के लिए 60 W (PD 3.2, AVS)")
         links.append(f'<li>{brand}: {label}. ' + (f'<a href="{page}">{t("What we checked", "हमारी जाँच")}</a> · ' if page else "")
                      + f'<a href="https://www.amazon.in/s?k={query}&amp;tag={TAG}" rel="sponsored nofollow noopener noreferrer">{t("Search Amazon", "Amazon पर देखें")}</a></li>')
     samsung_45w = "https://www.samsung.com/in/business/mobile-accessories/45w-power-adapter-black-ep-t4511xbegin/"
