@@ -97,6 +97,27 @@ class QuerySections(unittest.TestCase):
                 self.assertNotIn(gone, markup)
             self.assertEqual(markup.count("As an Amazon Associate"), 1)
 
+    def test_buyer_questions_added_on_31_december(self):
+        apple = page("/accessories/apple-20w-usb-c-adapter/")
+        self.assertIn("Not online", block(apple, "cwq-real"))
+        self.assertIn("USB-C to Lightning", block(apple, "cwq-cable"))
+        bank = page("/accessories/xiaomi-power-bank-4i-20000-33w/")
+        self.assertIn("January 2026", bank)
+        self.assertIn("6.9 hours", block(bank, "cwq-4i-qa"))
+        typec = block(page("/accessories/"), "cwq-typec")
+        self.assertIn("40 W or more", typec)
+        self.assertNotIn("iPhone 15 or newer", typec)
+        for prefix in ("", "/hi"):
+            rooms = re.findall(r"<tr>.*?</tr>", block(page(prefix + "/tvs/tv-size-calculator/"), "cwq-rooms"))
+            sizes = [[int(x) for x in re.findall(r"(\d+)″", r)] for r in rooms[1:]]
+            self.assertEqual(sizes, sorted(sizes))
+            for route, cap in (("/answers/camera-mast-hona-chahiye-20k-tak/", 20000), ("/answers/camera-sabse-acha-under-30k/", 30000)):
+                markup = page(prefix + route)
+                if 'id="cwq-sony"' in markup:  # goes away when the prices are old
+                    self.assertTrue(all(int(x.replace(",", "")) < cap for x in re.findall(r"</a> · ₹([\d,]+)", block(markup, "cwq-sony"))))
+            study = block(page(prefix + qs.COLLEGE_PAGE), "from-phone-for-student-under-25000")
+            self.assertNotIn("Galaxy F16", study)  # a 4 GB phone among 8 GB picks
+
 
 if __name__ == "__main__":
     unittest.main()

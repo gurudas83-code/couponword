@@ -147,7 +147,7 @@ def seen(key: str) -> tuple:
 
 def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
     phones = {p["n"]: p for p in json.loads((root / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]}
-    n, cards, newest = int(hi), [], {}
+    n, cards, newest, sold_on = int(hi), [], {}, []
     for name, role, why, skip in picks:
         key, url = PHONES[name], phones[name]["u"]
         observed = seen(key)
@@ -162,6 +162,7 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
                     listing_note = ('<p><strong>सिर्फ़ Notify Me दिखा। नीचे वाला दाम पिछली लिस्टिंग का है।</strong></p>' if hi else
                                     '<p><strong>Notify Me only. The listed price does not confirm stock.</strong></p>')
         newest[name] = observed
+        sold_on.append(observed[4])
         if observed[0] >= cap:
             raise RuntimeError(f"{name} now costs {observed[0]}; it no longer fits under {cap}")
         if hi and "#" not in url and _file(root, "/hi" + url).is_file():
@@ -172,7 +173,7 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
             f'<h3><a href="{escape(url, quote=True)}">{escape(name)}</a></h3>'
             f'{listing_note}<div class="cw-pick-price">{store_cell(observed, hi=hi, key=key, today=today)}<small>{observed[1]}/{observed[2]} GB</small></div>'
             f'<p>{escape(why[n])}</p>{pack_note}<p><strong>{"न लें अगर" if hi else "Skip it if"}</strong> {escape(skip[n])}</p></article>')
-    limit, sale = f"₹{cap:,}", day(ON_SALE, hi)
+    limit, sale = f"₹{cap:,}", day(max(ON_SALE, min(sold_on)), hi)  # the oldest of these listing checks
     if cap == 10000:
         head = "सीधी बात" if hi else "The short version"
         seen_day = day(TEN_DAY, hi)

@@ -176,7 +176,7 @@ def guides(root: Path) -> None:
     markup = retitle(markup, "Phone, TV and earbuds buying guides for India", text, "Buying guides for phones, TVs and earbuds")
     if not had:
         markup = markup.replace("</title>", f'</title><meta name="description" content="{esc(text)}">', 1)
-    rows = (("/tvs/how-to-choose/", "What size TV for my room?", "6 ft: 43 inch. 8 ft: 50 to 55. 10 ft: 65. 12 ft: 75."),
+    rows = (("/tvs/how-to-choose/", "What size TV for my room?", "6 ft: 43 inch. 8 ft: 50 to 55. 10 ft: 65. 12 ft: 75 or 85."),
             ("/guides/charger-in-box/", "Which phones come with a charger?", "A sourced list, phone by phone."),
             ("/answers/galaxy-a36-vs-galaxy-a56/", "Galaxy A36 or A56?", "A56 for heavy games or ultrawide photos; A36 for calls and video."),
             ("/seo/phones-under-10000.html", "Is any good phone left under ₹10,000?", "Little is; see what is in stock and when to stretch."),

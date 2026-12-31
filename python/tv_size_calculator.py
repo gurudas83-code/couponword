@@ -207,6 +207,7 @@ def with_room_tools(body: str, hi: bool) -> str:
     import json
     from html import escape
     from python.buyer_tools import guide_tv_quote
+    from python.phone_fact_pages import day
 
     def t(en, hin):
         return hin if hi else en
@@ -214,6 +215,7 @@ def with_room_tools(body: str, hi: bool) -> str:
     options = "".join(f'<option value="{k}">{t(en, hin)}</option>' for k, en, hin in (
         ("everyday", "Everyday", "रोज़ का इस्तेमाल"), ("dth", "DTH", "DTH"),
         ("cricket", "Cricket", "क्रिकेट"), ("films", "Films", "फ़िल्में"), ("gaming", "Gaming", "गेमिंग")))
+    when = lambda value: day(value, hi)
     listings = []
     series = json.loads((Path(__file__).resolve().parents[1] / "data/guide_price_history.json").read_text("utf-8"))["series"]
     for item in json.loads((Path(__file__).resolve().parents[1] / "data/tv_50_catalogue.json").read_text("utf-8")):
@@ -226,7 +228,7 @@ def with_room_tools(body: str, hi: bool) -> str:
         detail = f' + ₹{fee:,} {t("fee", "फ़ीस")} = ₹{subtotal:,}' if fee else ""
         listings.append(f'<a data-diagonal="{int(item["size"])}" data-amount="{subtotal}" '
                         f'href="{escape(q["flipkart"])}" rel="sponsored nofollow noopener noreferrer">'
-                        f'{escape(item["brand"])} {escape(item["code"])} · ₹{q["flipkart_price"]:,}{detail} · Flipkart · {q["date"]}</a>')
+                        f'{escape(item["brand"])} {escape(item["code"])} · ₹{q["flipkart_price"]:,}{detail} · Flipkart · {when(q["date"])}</a>')
     extra = f'''<label>{t("Extra inches (0–11)", "अतिरिक्त इंच (0–11)")}<input id="cw-inches" type="number" min="0" max="11" value="0" step="1"></label>
 <label>{t("Usage", "किसके लिए?")}<select id="cw-use">{options}</select></label>
 <label>{t("Budget in ₹ (optional)", "बजट ₹ (वैकल्पिक)")}<input id="cw-budget" type="number" min="1" max="10000000" step="1"></label>'''
