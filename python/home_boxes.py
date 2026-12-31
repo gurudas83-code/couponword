@@ -214,8 +214,21 @@ def rebuild_hindi(markup: str, phones: list[dict], root: Path, video: str, today
     form = parts.take(r'<form class="cwh-find"[^>]*>')
     if list(lists) != ["बजट से फ़ोन", "ज़रूरत से फ़ोन", "टीवी", "गाइड और सवाल-जवाब"]:
         raise RuntimeError(f"Hindi homepage lists moved: {list(lists)}")
+    # Four direct, crawlable buyer decisions, before the existing category boxes.
+    decisions = (
+        ("/hi/answers/camera-mast-hona-chahiye-20k-tak/", "बच्चों की फ़ोटो धुंधली? 1× पर कैमरा जाँचें"),
+        ("/hi/seo/battery-mah-vs-real-runtime.html", "दिन भर बैटरी? mAh के बजाय इस्तेमाल के घंटे देखें"),
+        ("/hi/guides/charger-in-box/", "पुराना चार्जर है? केबल और अडैप्टर अलग जाँचें"),
+        ("/hi/tvs/tv-size-calculator/", "टीवी कमरे में आएगा? सीट से स्क्रीन व दीवार का नाप लें"),
+    )
+    missing = [u for u, _ in decisions if not there(u)]
+    if missing:
+        raise RuntimeError(f"Hindi buyer decision target not found: {missing}")
+    decision_links = '<ul class="cwh-grid" id="hi-home-decisions">' + "".join(
+        f'<li><a href="{escape(u, quote=True)}">{escape(label)}</a></li>' for u, label in decisions) + "</ul>"
     search = (f'<div class="hb-search"><h1>क्या खरीदना है?</h1>{form}<h2>बजट से फ़ोन</h2>{lists["बजट से फ़ोन"]}'
-              f'<h2>ज़रूरत से फ़ोन</h2>{lists["ज़रूरत से फ़ोन"]}</div>')
+              f'<h2>ज़रूरत से फ़ोन</h2>{lists["ज़रूरत से फ़ोन"]}'
+              f'<h2>ख़रीदने से पहले इन उलझनों को सुलझाएँ</h2>{decision_links}</div>')
 
     listing = (root / "hi/phones/all/index.html").read_text("utf-8")
     brands = re.findall(r'id="(brand-[a-z0-9-]+)".*?<h2>([^<]+?)\s*<small>(\d+)', listing, re.S)

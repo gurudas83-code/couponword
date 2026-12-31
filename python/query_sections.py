@@ -497,17 +497,17 @@ def apple_20w(pg):
     shop = out("https://www.apple.com/in/shop/product/mhjd3hn/a/20w-usb-c-power-adapter", "Apple India")
     return (section("cwq-real", "Apple 20W charger: original or fake? Can you check the serial number?",
                     f"<p><strong>Not online.</strong> Apple’s coverage page does not verify power adapters, according to {forum}, and a fake can carry a copied number. So a serial number that “fails” there does not prove a fake, and one that looks right proves nothing.</p>"
-                    "<ol><li><strong>Buy where it cannot be swapped:</strong> Apple’s India store, an Apple Authorised Reseller, or a listing sold by a named authorised seller. This matters more than any mark on the plug.</li>"
-                    "<li><strong>Look for the BIS mark</strong> and its R- number on the adapter, and look the number up in the BIS Care app. The maker shown should match.</li>"
+                    "<ol><li><strong>Reduce counterfeit risk:</strong> Buy from Apple India or confirm the named seller with <a href=\"https://locate.apple.com/in/en/sales\" rel=\"noopener noreferrer\">Apple’s authorised reseller locator</a>.</li>"
+                    "<li><strong>Look for the BIS mark</strong> and its R- number on the adapter, and check it in the official <a href=\"https://www.bis.gov.in/bis-apps/?lang=en\" rel=\"noopener noreferrer\">BIS Care app</a>. Check the maker, model and registration status; a copied mark is not proof of authenticity.</li>"
                     "<li><strong>Read the label.</strong> Spelling mistakes, blurred print or a missing 20 W rating are reasons to return it.</li>"
                     "<li><strong>Still unsure?</strong> Take it to an Apple Authorised Service Provider, and stop using it if it gets very hot, buzzes or smells.</li></ol>"),
             section("cwq-cable", "Does the Apple 20W charger come with a cable?",
                     "<p>No, you get only the adapter. Which cable you need depends on the phone:</p>"
                     + table(("Your iPhone", "Cable"), (("iPhone 15 and newer", "USB-C to USB-C. One comes in the phone’s box"), ("iPhone 8 to iPhone 14", "USB-C to Lightning. An old USB-A Lightning cable will not fit this adapter")))),
             section("cwq-20-40", "Apple 20W charger: common questions",
-                    f"<ul><li><strong>20 W or 40 W: which one?</strong> For an iPhone 17, 17 Pro or 17 Pro Max, {fast} lists about 20 minutes to 50% with 40 W or more. Up to the iPhone 16, and on the 17e and Air, 20 W already gives the 30-minute figure, so 40 W is not needed.</li>"
-                    "<li><strong>What about the iPhone 18 Pro?</strong> Apple asks for its 40W Dynamic adapter, or another brand’s 60 W adapter with USB PD 3.2 and AVS. An older 60 W laptop charger may not reach that speed.</li>"
-                    "<li><strong>Does it work with an Android phone?</strong> Yes, on any USB-C phone, but usually slower than the brand’s own charger.</li>"
+                    f"<ul><li><strong>20 W or 40 W: which one?</strong> For an iPhone 17, 17 Pro or 17 Pro Max, {fast} lists about 20 minutes to 50% with 40 W or more. For the 17e and Air, Apple quotes about 30 minutes to 50% with 20 W or higher. On older models, the required power and time vary; 20 W is reasonable for everyday wired charging.</li>"
+                    "<li><strong>What about the iPhone 18 Pro and Duo?</strong> For the fastest quoted wired time, Apple specifies its 40 W Dynamic (60 W max) adapter or comparable 60 W or higher with USB PD 3.2 and AVS. An older 60 W laptop charger may not reach that speed.</li>"
+                    "<li><strong>Does it work with an Android phone?</strong> It can charge compatible Android phones over USB-C, but charging speed depends on the phone’s protocol. Do not assume the brand’s fastest mode.</li>"
                     "<li><strong>iPad and AirPods?</strong> Yes to both. A large iPad simply takes longer.</li>"
                     f"<li><strong>What does it cost?</strong> {shop} showed an MRP of ₹2,190 on 31 December 2026. A “new, original” one at a small part of that is a warning sign.</li></ul>"))
 
@@ -515,12 +515,12 @@ def apple_20w(pg):
 def power_bank(pg):
     xiaomi = out("https://www.mi.com/in/product/xiaomi-power-bank-4i-20000mah-33w-sonic-charge/specs/", "Xiaomi India’s specification page")
     return (section("cwq-ports", "Xiaomi Power Bank 4i 20,000 mAh: which port for which device?",
-                    table(("Port", "Most it gives", "Use it for"), (("USB-C", "33 W (11 V, 3 A)", "Your main phone"), ("USB-A, each", "About 22 W (10 V, 2.25 A)", "A second phone, or an older cable"), ("Two ports together", "15 W shared (5 V, 3 A)", "Overnight, or earbuds and a watch")))
+                    table(("Port", "Most it gives", "Use it for"), (("USB-C", "33 W (11 V, 3 A)", "Your main phone"), ("USB-A, each", "22.5 W (10 V, 2.25 A)", "A second phone, or an older cable"), ("Two ports together", "15 W shared (5 V, 3 A)", "Overnight, or earbuds and a watch")))
                     + f"<p><small>From {xiaomi}, read 30 December 2026. Your phone may take less than the port offers.</small></p>"),
             section("cwq-4i-qa", "Xiaomi Power Bank 4i: common questions",
-                    "<ul><li><strong>How long does it take to charge fully?</strong> About 6.9 hours on an 18 W (9 V, 2 A) charger and 10.5 hours on a 10 W one, Xiaomi says. It accepts up to 30 W, but Xiaomi gives no time for that. Our arithmetic says 3 hours at the very best, so expect longer.</li>"
+                    "<ul><li><strong>How long does it take to charge fully?</strong> About 6.9 hours on an 18 W (9 V, 2 A) charger and 10.5 hours on a 10 W one, Xiaomi says. It accepts up to 30 W at 12 V / 2.5 A, but Xiaomi has not published a refill time for that mode.</li>"
                     "<li><strong>Is a charger or cable in the box?</strong> Xiaomi says a USB cable is included and the charger is not.</li>"
-                    "<li><strong>Can it charge a laptop?</strong> Only a small one that accepts 30 W over USB-C (20 V, 1.5 A). Many laptops ask for 45 W or more and will charge very slowly or refuse.</li>"
+                    "<li><strong>Can it charge a laptop?</strong> Only if the laptop accepts this bank’s USB-C power mode, up to 30 W at 20 V / 1.5 A. Many laptops need more power or refuse. Confirm the laptop’s own requirements.</li>"
                     "<li><strong>Is there a 67 W version?</strong> This one, model PB2030IN, is 33 W. If a listing says 67 W, it is a different product or a mistake, so match the model code.</li>"
                     "<li><strong>Can it charge a phone while it is being charged?</strong> Xiaomi’s page does not say. Do not count on it.</li>"
                     "<li><strong>Can you leave it in a hot car?</strong> No. Xiaomi’s working range stops at 35 °C.</li></ul>"

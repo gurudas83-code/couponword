@@ -775,16 +775,34 @@ def phone_links(root: Path, watts: int) -> str:
 
 
 def apple(root: Path) -> tuple:
-    rows = (("iPhone 17e, iPhone Air", "Yes. About 30 minutes to 50%"), ("iPhone 15 and iPhone 16 models", "Yes. Use the USB-C cable from the phone’s box"),
-            ("iPhone 8 to iPhone 14", "Yes, with a USB-C to Lightning cable"), ("iPhone 17, 17 Pro, 17 Pro Max", "It charges, but Apple’s 20-minute figure needs 40 W or more"),
-            ("iPhone 18 Pro, 18 Pro Max", "It charges, but Apple’s 15-minute figure needs a 60 W adapter of a newer type"))
+    manual = "https://support.apple.com/en-in/guide/iphone/iph301fc905/27/ios/27"
+    store = "https://www.apple.com/in/shop/product/muvr3hn/a/20w-usb-c-power-adapter"
+    speed = "https://support.apple.com/en-in/120619"
+    warranty = "https://www.apple.com/in/legal/warranty/products/accessory-warranty-english.html"
+    rows = (("iPhone 17e, iPhone Air", "Yes. Apple quotes around 30 minutes to 50% with 20 W or higher"),
+            ("iPhone 15 and iPhone 16 models", "Yes. Use the USB-C cable supplied with the phone"),
+            ("iPhone 8 to iPhone 14, SE (2nd/3rd gen)", "Yes, with a USB-C to Lightning cable"),
+            ("iPhone 17, 17 Pro, 17 Pro Max", "It charges, but Apple’s 20-minute figure needs 40 W or more"),
+            ("iPhone 18 Pro, 18 Pro Max, iPhone Duo", "It charges. Apple’s fastest target needs its 40 W Dynamic (60 W max) or comparable ≥60 W USB PD 3.2 with AVS"))
     return ("Apple 20W charger: which iPhones does it suit?", "Which iPhones charge fast on Apple’s 20W USB-C adapter, which need 40W or more, which cable to use, and who should buy a bigger one.",
             "Apple 20W USB-C adapter: is it right for your iPhone?",
-            "enough for iPhones from the 8 to the 16, the 17e and the Air. For an iPhone 17, 17 Pro or 18 Pro, buy a 40 W or stronger adapter if you want the fastest charge.",
-            '<h2>Find your iPhone</h2>' + table(("iPhone", "Is 20 W enough?"), rows, f'From {LINK(APPLE_FAST, "Apple’s fast-charging page")}. Times are to 50%, in Apple’s own test.')
-            + '<h2>Before you order</h2><ul><li>The box has the adapter only. The cable is sold separately, so check your phone’s port first.</li>'
-              '<li>The last stretch is always slow. A stronger adapter saves time mostly in the first half of the charge.</li>'
-              '<li>Any USB-C adapter with USB Power Delivery and at least 18 W also fast-charges an iPhone, Apple says. You do not have to buy Apple’s.</li></ul>'
+            "enough for everyday charging on compatible iPhones from the 8 onwards. The 17e and Air have Apple’s 30-minute target with 20 W. For the 17, 17 Pro, 17 Pro Max and newer 18 Pro/Duo models, see the higher-power requirements below if speed matters.",
+            '<h2>Find your iPhone</h2>' + table(("iPhone", "Is 20 W enough?"), rows, f'From {LINK(APPLE_FAST, "Apple’s fast-charging page")}. Times refer to 50% in the maker’s conditions, not a guarantee.')
+            + '<h2>Electrical ratings to match on the adapter</h2>'
+            + table(("Feature", "Maker lists"), (("Power input", "100–240 V AC, 50/60 Hz"), ("USB-C output", "5 V × 3 A (15 W) or 9 V × 2.2 A (about 20 W)"),
+                                                  ("India store part", "MUVR3HN/A · white, Type D (India) plug"), ("Cable", "Separate; not supplied with the adapter")),
+                    f'{LINK(manual, "Apple safety guide")} for the electrical ratings; {LINK(store, "India store product")} for the plug and contents. Match the seller’s actual label: earlier stock may have a different part number.')
+            + '<h2>Keep your current charger or upgrade?</h2><ol>'
+              '<li>Use an intact, compatible cable and a dedicated wall adapter rather than a USB hub or car socket. Put the phone at a similar starting percentage and room temperature for each comparison, with the screen off.</li>'
+              '<li>On iOS 26 or later, open Settings → Battery and compare the estimated time to the same charging target for your current charger and the alternative. A similar estimate is a reason to keep the existing adapter.</li>'
+              '<li>On iOS 18 or later, Slow Charger means faster charging may be possible, not that your charger is defective. An Incompatible Charger notification on iOS 26 means the phone has detected power connected but not charging.</li>'
+              f'</ol><p>Games, video, accessories and heat can slow charging. This is your own check, not a lab result. {LINK(speed, "Apple’s charging-speed guidance")}.</p>'
+              '<h2>Wired 20 W is not 20 W MagSafe</h2><p>For compatible older MagSafe iPhones (12–15), a 20 W adapter may support up to 15 W wirelessly; mini models have lower limits. For the 16, 17 and Air, Apple recommends a 30 W or higher adapter for faster MagSafe charging. For the 18 Pro models and Duo, Apple specifies 35 W or above with MagSafe for its roughly 30-minute-to-50% wireless target. Check the exact MagSafe model and phone limit.</p>'
+              f'<p>{LINK(APPLE_FAST, "Apple’s wired and wireless charging requirements")} · {LINK("https://support.apple.com/en-in/105047", "MagSafe charger compatibility")}.</p>'
+              '<h2>Before you order</h2><ul><li>The box has the adapter only. The cable is sold separately, so check your phone’s port first.</li>'
+              '<li>Charging often slows as the battery fills. A stronger adapter may save time earlier in the charge.</li>'
+              '<li>A compatible USB-C PD charger from another brand can also work. For Apple’s quoted times, match the phone, protocol and power requirements above; an 18 W charger is not a universal fast-charge guarantee.</li>'
+              f'<li>Apple’s accessory warranty covers manufacturing defects for one year under its terms. Keep the purchase receipt and contact Apple if needed. {LINK(warranty, "Apple accessory warranty (India)")}.</li></ul>'
               '<p>Buying a phone too? Check <a href="/guides/charger-in-box/">which phones come with a charger in the box</a>.</p>')
 
 
@@ -812,16 +830,29 @@ def refills(mah: int) -> str:
 def powerbank(root: Path) -> tuple:
     rows = [(name, f"{mah:,} mAh", f"About {refills(mah)}") for name, mah in (("iPhone 16", 3561), ("Phone with", 5000), ("Phone with", 6500), ("Phone with", 7000))]
     rows = [(rows[0][0], rows[0][1], rows[0][2])] + [("Any phone", r[1], r[2]) for r in rows[1:]]
+    product = "https://www.mi.com/in/product/xiaomi-power-bank-4i-20000mah-33w-sonic-charge/"
+    warranty = "https://www.mi.com/in/support/policy/warranty/"
+    airindia = "https://www.airindia.com/in/en/travel-information/baggage-guidelines/restricted-baggage.html"
+    indigo = "https://www.goindigo.in/information/baggage-policy.html"
     return ("Xiaomi Power Bank 4i 20000mAh: how many charges, and flight rules", "About how many times the Xiaomi 4i 20,000 mAh power bank fills your phone, how long it takes to refill, and whether you can fly with it in India.",
             "Xiaomi Power Bank 4i 20,000 mAh: how many charges will you get?",
-            "expect close to three full charges of a 5,000 mAh phone, not four. It is good for trips and power cuts, but at 440 g it is heavy for a pocket and takes most of a night to refill.",
+            "expect close to three full charges of a 5,000 mAh phone as an estimate, not four. It is good for trips and power cuts, but at 440 g it is heavy for a pocket and takes several hours to refill.",
             '<h2>How many times will it fill your phone?</h2>' + table(("Phone", "Battery", "Full charges"), rows, "Our estimate, not a test. Heat, cable and phone use will change it.")
-            + f'<p>Why not 20,000 ÷ 5,000 = 4? The 20,000 mAh is counted at the low voltage inside the cells, and some energy is lost on the way. {LINK("https://www.mi.com/ng/product/xiaomi-33w-power-bank-20000mah-integrated-cable/specs/", "Xiaomi rates a similar 74 Wh bank")} at 12,000 mAh of real output at 5 V. We used that figure because the 4i’s own page does not give one.</p>'
-              f'<h2>Refilling it takes a night</h2><p>{LINK("https://www.mi.com/np/product/xiaomi-power-bank-4i-20000mah-33w-sonic-charge/specs/", "Xiaomi says")} about 6.9 hours on a 9 V/2 A (18 W) charger and about 10.5 hours on an old 5 V/2 A one. Do not leave it for the morning of a trip.</p>'
-              '<h2>Can you take it on a flight in India?</h2><p>It is 74 Wh, which is under the usual 100 Wh limit. Carry it in your cabin bag, never in check-in luggage, and do not charge anything with it on board. '
-              f'You also cannot refill it from the seat socket. India’s regulator, the DGCA, brought in the ban on using power banks in the air in January 2026; {LINK("https://www.ixigo.com/travel-stories/power-bank-allowed-in-flight-story-1200025", "ixigo’s December 2026 guide")} lists the current limits airline by airline. Check your airline’s page before you fly.</p>'
-              f'<h2>Will it fast-charge your phone?</h2><ul><li>33 W is the most it gives, from the USB-C port. Using two ports together drops it to 5 V/3 A.</li><li>{LINK(XIAOMI, "Xiaomi’s list")} shows no PPS mode, which Samsung’s 25 W and 45 W charging use, so expect a slower charge on a Galaxy.</li>'
-              '<li>It has one USB-C and two USB-A ports, enough for a family on a train.</li></ul>')
+            + f'<p>Why not 20,000 ÷ 5,000 = 4? The cells and USB output use different voltages, and energy is lost in conversion. {LINK("https://www.mi.com/ng/product/xiaomi-33w-power-bank-20000mah-integrated-cable/specs/", "Xiaomi rates a similar 74 Wh bank")} at 12,000 mAh at 5 V. That different model is a proxy, not measured 4i output; the estimate assumes 60 Wh at USB output, phone cell voltage of 3.85 V and 90% transfer efficiency. The 4i’s India page gives no delivered-energy rating. The iPhone 16 battery example is from {LINK("https://www.apple.com/ie/iphone-16/specs/", "Apple’s declared 3,561 mAh for A3287")}, also listed by {LINK("https://www.apple.com/in/iphone-16/specs/", "Apple India")}.</p>'
+              '<h2>What will fit in your bag?</h2>'
+            + table(("Feature", "India PB2030IN"), (("Size", "150.6 × 72.2 × 26.3 mm"), ("Battery", "Lithium-ion, 74 Wh · two 10,000 mAh cells at 3.7 V"),
+                                                ("Weight", "440 g"), ("Working temperature", "5–35 °C"), ("Colour options", "Nitro Green, Turbo Blue, Jet Black"),
+                                                ("USB-C input", "5 V/3 A; 9 V/2.5 A; 12 V/2.5 A"),
+                                                ("USB-C output", "5 V/3 A; 9 V/3 A; 11 V/3 A; 12 V/2.5 A; 15 V/2 A; 20 V/1.5 A"),
+                                                ("USB-A output (one port)", "5 V/3 A; 9 V/2.23 A; 10 V/2.25 A; 12 V/1.67 A")),
+                    f'{LINK(XIAOMI, "Xiaomi India specifications")}. Put a similarly sized object in your pocket or bag before buying.')
+            + f'<p>Xiaomi also describes a PC+ABS case and support for USB Power Delivery and Quick Charge 3.0. {LINK(product, "Maker product details")}.</p><h2>Refilling it takes hours: check your existing adapter</h2><p>{LINK(XIAOMI, "Xiaomi India")} specifies about 6.9 hours with 9 V / 2 A (18 W) and about 10.5 hours with 5 V / 2 A (10 W), using the supplied cable. The bank accepts up to 30 W at 12 V / 2.5 A; a 33 W or 65 W charger label alone does not establish that output mode. No official 30 W refill time is given.</p>'
+              '<p>Read the Output line printed on the wall charger. Match its voltage/current with the bank’s supported input, connect by USB-C and allow enough time before departure. Do not assume a proprietary phone charging mode works on this bank.</p>'
+              '<h2>Can you take it on a flight in India?</h2><p>At 74 Wh it is below the usual 100 Wh limit. As an example, Air India says up to two eligible power banks per passenger in cabin baggage, contacts protected, not in the overhead bin or checked bag. Do not use or recharge the bank on board. Follow the operating airline’s instructions and security checks.</p>'
+              f'<p>{LINK(airindia, "Air India restricted baggage")} · {LINK(indigo, "IndiGo baggage policy")}. A readable Wh label helps; this is not clearance for any particular flight.</p>'
+              f'<h2>Will it fast-charge your phone?</h2><ul><li>33 W is the maximum from USB-C at 11 V / 3 A. Using two ports together shares 15 W (5 V / 3 A).</li><li>{LINK(XIAOMI, "Xiaomi’s list")} does not document PPS, so do not assume Samsung Galaxy Super Fast Charging at 25 or 45 W. {LINK("https://www.samsung.com/in/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/", "Samsung’s charging guidance")}.</li>'
+              f'<li>One USB-C and two USB-A ports are available. To charge a low-power accessory such as a watch or earbuds, Xiaomi describes a double press of the button for low-current mode. {LINK(product, "Xiaomi product guide")}.</li></ul>'
+              f'<p><strong>Warranty:</strong> Xiaomi India lists one year on the power bank and six months for its supplied cable, subject to warranty conditions. For the original purchaser, this is carry-in service at an authorised centre. Keep the matching original invoice and model/serial information; damage from misuse is excluded. {LINK(warranty, "India warranty policy")}.</p>')
 
 
 def buds3(root: Path) -> tuple:
@@ -862,7 +893,7 @@ def accessories(root: Path) -> int:
         facts = re.search(r'<h2>Specifications and evidence</h2>.*?</dl>\s*<p>.*?</p>', markup, re.S)
         meta = re.search(r'<div class="cr-meta">.*?</div>', markup, re.S)
         end = markup.index("<section><h2>Continue researching</h2>")
-        seen = "2026-12-28" if route in design.SEEN else REVIEWED
+        seen = "2026-12-31" if route in {"/accessories/apple-20w-usb-c-adapter/", "/accessories/xiaomi-power-bank-4i-20000-33w/"} else ("2026-12-28" if route in design.SEEN else REVIEWED)
         by = f'<p>Reviewed <time datetime="{seen}">{day(seen, False)}</time>.</p>'
         block = f'<section class="cw-ua" id="fit">{body}</section>' + facts.group(0).replace("Specifications and evidence", f"{name}: maker specifications") + by
         markup = markup[:meta.start()] + block + markup[end:]

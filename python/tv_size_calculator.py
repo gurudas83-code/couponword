@@ -43,6 +43,7 @@ SCRIPT = r"""<script>
     const invalid = inputs.find(el => !Number.isFinite(el.valueAsNumber) ||
       el.valueAsNumber < Number(el.min) || el.valueAsNumber > Number(el.max));
     const angles = document.querySelectorAll('[data-angle]');
+    const referenceAngles = document.querySelectorAll('[data-reference-angle]');
     const stop = message => {
       $('recommended').textContent = '—';
       $('details').textContent = message;
@@ -51,6 +52,7 @@ SCRIPT = r"""<script>
       $('compare-result').hidden = $('room').hidden = true;
       $('cw-listings').replaceChildren();
       $('camera').disabled = $('viewMode').disabled = true;
+      referenceAngles.forEach(el => { el.textContent = '—'; });
       angles.forEach(el => {
         el.textContent = '—';
         el.nextElementSibling.nextElementSibling.textContent = '';
@@ -84,10 +86,15 @@ SCRIPT = r"""<script>
     $('camera').disabled = $('viewMode').disabled = false;
     const width = size * 0.8716, height = size * 0.4903;
     const angle = diagonal => Math.round(360 / Math.PI * Math.atan(diagonal * 0.8716 / (2 * distanceIn)));
+    referenceAngles.forEach(el => {
+      const degrees = Number(el.dataset.referenceAngle);
+      const diagonal = 2 * distanceIn * Math.tan(degrees * Math.PI / 360) / 0.8716;
+      el.textContent = diagonal.toFixed(1) + ' in';
+    });
     angles.forEach(el => {
       const diagonal = Number(el.dataset.angle);
       el.textContent = angle(diagonal) + '°';
-      el.nextElementSibling.nextElementSibling.textContent = diagonal > wallCap ? 'दीवार की सीमा से बड़ा' : '';
+      el.nextElementSibling.nextElementSibling.textContent = diagonal > wallCap ? (HI ? 'दीवार की सीमा से बड़ा' : 'Exceeds wall allowance') : '';
     });
     $('recommended').textContent = HI ? `${size} इंच` : `${size}-inch`;
     $('tvSizeBadge').textContent = `${size}″ TV`;
@@ -280,10 +287,17 @@ def publish(destination: Path):
 <label>Room height (ft)<input id="roomHeight" type="number" min="7" max="20" step="any" value="10"></label>
 </div><button id="calcButton" type="button">Calculate TV size</button><div class="tvcalc-result"><span>Recommended size</span><br><strong id="recommended">55-inch</strong><p id="details" role="status">At 8 ft the 55-inch example measures about 122 × 68 cm.</p></div>
 <div class="tvcalc-result"><strong>Calculation</strong><p>Viewing distance: <b id="calcDistance">8 ft / 96 in</b></p><p>Distance target: <b id="calcTarget">59.5 in</b></p><p>Wall limit: <b id="calcWallCap">123.9 in wall limit</b></p><p>Final choice: <b id="calcChosen">55 in snapped recommendation</b></p></div>
+<p class="tvcalc-note">These two reference diagonals are before the wall limit and before choosing a size from our list: <b>30° mixed use: <span data-reference-angle="30">59.0 in</span></b> · <b>40° cinema: <span data-reference-angle="40">80.2 in</span></b>. They are preferences, not safety limits.</p>
 <p class="tvcalc-note">The mixed-use target is 0.62 × viewing distance in inches. We reserve 6 inches per side and 8 above and below as a planning allowance. The list starts at 32 inches. Check the model manual for installation clearances.</p></section>
 <section class="tvcalc-card"><h2>3D room preview</h2><div class="scene-shell"><div id="room" class="room3d" role="img" aria-label="Interactive 3D-style room with TV on the front wall, speakers, sofa and four family members"><div class="room3d-inner"><div class="back-wall"></div><div class="side-wall left"></div><div class="side-wall right"></div><div class="floor3d"></div><div class="wall-window"></div><div class="tv-frame"><div class="tv-screen"></div><span id="tvSizeBadge" class="tv-size-badge">55″ TV</span></div><div class="tv-stand"></div><div class="speaker left" aria-label="Left speaker"></div><div class="speaker right" aria-label="Right speaker"></div><div class="sofa"></div><div class="person girl" aria-label="Mother"></div><div class="person boy" aria-label="Father"></div><div class="person child1" aria-label="Child one"></div><div class="person child2" aria-label="Child two"></div><div class="distance-line"></div><div id="distanceLabel" class="distance-label">8 ft</div><div id="roomLabel" class="room-label">55″ TV • 8 ft viewing distance</div></div></div></div><label class="tvcalc-note" for="viewMode">View: <select id="viewMode"><option value="front">Front 3D</option><option value="top">Top view</option></select></label><label class="tvcalc-note" for="camera">Rotate 0–360°: <input id="camera" type="range" min="0" max="360" value="0" step="1"></label><p class="tvcalc-note">Press Enter in any measurement field or click Calculate. Top view rotates through the complete room.</p></section></div>
-<section><h2>1-minute video: choosing the size (Hindi)</h2><video controls preload="none" playsinline width="960" height="540" poster="/assets/tv-videos/tv-guide-size.webp" style="display:block;width:100%;max-width:860px;height:auto;border-radius:16px;background:#071319"><source src="/assets/tv-videos/tv-guide-size.mp4" type="video/mp4"></video><p class="tvcalc-note">Animation made by Coupon World; the TV drawings are illustrations, not real products. It uses the same distance rule as this calculator.</p></section><section><h2>Viewing distance to TV size: quick table</h2><p>The same rule the calculator uses (comfortable mixed-use target of about 0.62 × viewing distance, snapped down to a common 16:9 size), worked out for common Indian rooms. Wall space can lower the result; check it with the calculator above.</p><table class="tvcalc-table"><thead><tr><th>Viewing distance</th><th>Suggested size</th><th>Approx. screen width × height</th></tr></thead><tbody>{size_table()}</tbody></table></section>
-<section><h2>How to use this result</h2><ul><li>Measure from your normal eye position to the screen plane, not to the wall behind the TV.</li><li>Check the exact model’s width, height, stand footprint and VESA mount before purchase.</li><li>For gaming or cinema, you may prefer the larger end of the suggested range; for mixed family viewing, the snapped recommendation is a safer starting point.</li></ul></section></article>'''
+<section><h2>1-minute video: choosing the size (Hindi)</h2><video controls preload="none" playsinline width="960" height="540" poster="/assets/tv-videos/tv-guide-size.webp" style="display:block;width:100%;max-width:860px;height:auto;border-radius:16px;background:#071319"><source src="/assets/tv-videos/tv-guide-size.mp4" type="video/mp4"></video><p class="tvcalc-note">Animation made by Coupon World; the TV drawings are illustrations, not real products. It uses the same distance rule as this calculator.</p></section><section><h2>Viewing distance to TV size: quick table</h2><p>The same rule the calculator uses (mixed-use planning target of about 0.62 × viewing distance, snapped down to a common 16:9 size), worked out for common Indian rooms. Wall space can lower the result; check it with the calculator above.</p><table class="tvcalc-table"><thead><tr><th>Viewing distance</th><th>Suggested size</th><th>Approx. screen width × height</th></tr></thead><tbody>{size_table()}</tbody></table></section>
+<section class="tvcalc-card"><h2>55, 65 or 75 inches: which works for both seats?</h2>
+<p>At 8 feet, 55 inches fills about 28° of your central view, 65 inches about 33° and 75 inches about 38°. A cinema-like view is not always the right choice for family television. The <a href="https://www.sony.co.in/electronics/support/televisions-projectors-lcd-tvs-android-/k-65s25/articles/00008601">Sony India guide</a> describes 30° for mixed viewing and 40° for cinema; <a href="https://www.samsung.com/in/tvs/tv-buying-guide/what-size-tv-should-i-get/">Samsung India</a> also uses 40° as an immersive reference. These are preferences, not medical limits.</p>
+<p><strong>Two-sofa example:</strong> Assume both seats are directly in front of a 16:9 TV, one 7 ft and another 10 ft from the screen.</p>
+<table class="tvcalc-table"><thead><tr><th>TV diagonal</th><th>Front seat, 7 ft</th><th>Back seat, 10 ft</th></tr></thead><tbody><tr><th scope="row">55″</th><td>32°</td><td>23°</td></tr><tr><th scope="row">65″</th><td>37°</td><td>27°</td></tr><tr><th scope="row">75″</th><td>43°</td><td>30°</td></tr></tbody></table>
+<p>75 inches gives the back sofa a larger view, but the closer sofa may prefer 65 inches. Compare them with a real cricket scoreboard, usual DTH channel and subtitles. The field of view above is horizontal: two times the arctangent of half the screen width divided by the seat-to-screen distance. Actual picture quality and off-centre contrast depend on the source and model.</p>
+<p><strong>Will it fit before delivery?</strong> The preview is illustrative, not a scale-certified installation drawing. Measure the full model width and height (not the diagonal), the feet or stand depth, socket and cable space, and the delivery route. For a cabinet, use the manufacturer’s body dimensions and installation clearance, not only the calculator’s planning allowance. <a href="/tvs/42-inch/">42 vs 48-inch fit guide</a> · <a href="/tvs/75-inch/">75-inch buying and delivery guide</a> · <a href="/tvs/how-to-choose/">TV buying guide</a>.</p>
+</section><section><h2>How to use this result</h2><ul><li>Measure from your normal eye position to the screen plane, not to the wall behind the TV.</li><li>Check the exact model’s width, height, stand footprint and VESA mount before purchase.</li><li>For gaming or cinema, you may prefer the larger end of the suggested range; for mixed family viewing, the snapped recommendation is a starting point.</li></ul></section></article>'''
     body = with_room_tools(body, False)
     html = doc("TV Size Calculator for Your Room", "Calculate a comfortable TV size from viewing distance and room dimensions, with an interactive room preview.", ROUTE, body, schema("TV Size Calculator", ROUTE, "tvs"))
     html = html.replace("</head>", f'<link rel="alternate" hreflang="en-IN" href="{SITE}{ROUTE}"><link rel="alternate" hreflang="hi-IN" href="{SITE}/hi{ROUTE}"><link rel="alternate" hreflang="x-default" href="{SITE}{ROUTE}"></head>', 1)

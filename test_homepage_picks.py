@@ -104,6 +104,12 @@ class HomepageLayoutTests(HomepagePicksTests):
         ids = re.findall(r'\sid="([^"]+)"', page)
         self.assertEqual(len(ids), len(set(ids)), "repeated id")
         self.assertLess(page.index('class="cwh-find"'), page.index('id="home-boxes"'))
+        decisions = re.search(r'<ul[^>]*id="hi-home-decisions"[^>]*>(.*?)</ul>', page, re.S).group(1)
+        self.assertEqual(len(re.findall(r'href="([^"]+)"', decisions)), 4)
+        self.assertLess(page.index('id="hi-home-decisions"'), page.index('id="home-boxes"'))
+        self.assertIn('/hi/answers/camera-mast-hona-chahiye-20k-tak/', decisions)
+        self.assertNotIn("IP68 सबसे अच्छा बचाव", page)
+
         for target in set(re.findall(r'href="(/[^"#?]*)', page)) - {"/"}:
             path = self.root / target.strip("/")
             self.assertTrue(path.is_file() or (path / "index.html").is_file(), target)

@@ -17,7 +17,7 @@ def page(route):
 
 
 def block(markup, ident):
-    start = markup.index(f'<section id="{ident}"')
+    start = re.search(r'<section\b[^>]*\bid="' + re.escape(ident) + r'"[^>]*>', markup).start()
     return markup[start:markup.index("</section>", start)]
 
 
@@ -102,7 +102,15 @@ class QuerySections(unittest.TestCase):
         self.assertIn("Not online", block(apple, "cwq-real"))
         self.assertIn("USB-C to Lightning", block(apple, "cwq-cable"))
         bank = page("/accessories/xiaomi-power-bank-4i-20000-33w/")
-        self.assertIn("January 2026", bank)
+        self.assertIn("airindia.com/in/en/travel-information/baggage-guidelines/restricted-baggage.html", bank)
+        self.assertIn("not in the overhead bin", bank)
+        self.assertIn("5–35 °C", bank)
+        self.assertIn("12 V/2.5 A", bank)
+        self.assertIn("not measured 4i output", bank)
+        self.assertIn("Slow Charger", apple)
+        self.assertIn("100–240 V AC", apple)
+        self.assertIn("MUVR3HN/A", apple)
+        self.assertNotIn("at least 18 W also fast-charges an iPhone", apple)
         self.assertIn("6.9 hours", block(bank, "cwq-4i-qa"))
         typec = block(page("/accessories/"), "cwq-typec")
         self.assertIn("40 W or more", typec)
