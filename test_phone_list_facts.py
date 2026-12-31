@@ -22,6 +22,19 @@ class ReaderTests(unittest.TestCase):
     def test_typical_capacity_wins_over_rated(self):
         self.assertEqual(read([("Battery capacity", "7,605 mAh minimum rated (7,800 mAh typical)")])["mah"], 7800)
 
+    def test_batteries_in_the_specification_audit_are_read(self):
+        from python.phone_list_facts import audited_batteries
+        sizes = {key: read([row])["mah"] for key, row in audited_batteries().items()}
+        self.assertEqual((sizes["apple|iphone 18 pro max"], sizes["apple|iphone air"]), (5391, 3149))
+        self.assertEqual(sizes["poco|x8 5g"], 9000)  # India, not the smaller global model
+
+    @unittest.skipUnless((PUBLIC / "data/assistant_knowledge.json").is_file(), "build public/ first")
+    def test_batteries_once_missing_from_the_comparison_stay_filled(self):
+        once_blank = {"Apple iPhone " + n for n in ("11", "13", "15", "15 Plus", "16 Plus", "16 Pro Max", "16e", "17e", "18 Pro Max", "Air",
+                                                    "SE 2022 (iPhone SE 3)")} | {"POCO M8 Power 5G", "POCO X8 Power 5G"}
+        phones = json.loads((PUBLIC / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]
+        self.assertEqual([p["n"] for p in phones if p["n"] in once_blank and not (p.get("s") or {}).get("mah")], [])
+
     def test_hedged_or_unrelated_figures_stay_blank(self):
         for row in (("Charging", "MagSafe up to 25 W with a 30 W or higher adapter"), ("Charging", "15 W wireless"),
                     ("Wired reverse charging", "18 W wired reverse charging"), ("Charging", "50% in 15 min with a 60 W or higher adapter"),
