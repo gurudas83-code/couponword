@@ -12,6 +12,28 @@ from python.tv_picker import DISTANCES, detail_page, model_route, native_refresh
 
 
 class TVPickerRelease(unittest.TestCase):
+    def test_calculator_prices_match_the_exact_public_listing(self):
+        from datetime import date
+        from unittest.mock import patch
+        from python.buyer_tools import guide_tv_quote
+        item = dict(brand="Sony", code="K-43S22M2", size=43)
+        url = "https://www.flipkart.com/sony/p/itmfcc0fa647a566?pid=TVSHBYPVUQVUZHPT"
+        old = dict(flipkart=url, flipkart_price=52990, date="2026-12-28")
+        row = dict(topic="calculator", item="Sony K-43S22M2", size=43, store="Flipkart", url=url,
+                   id="TVSHBYPVUQVUZHPT", seen={"2026-12-31": 47981}, protect_fees={"2026-12-28": 99})
+        day = date(2026, 12, 31)
+        with patch("python.buyer_tools.retailer_quotes", return_value=old):
+            quote = guide_tv_quote(item, [row], day)
+            self.assertEqual((quote["flipkart_price"], quote["date"], quote["protect_fee"]), (47981, str(day), None))
+            self.assertEqual(guide_tv_quote(item, [row], date(2026, 12, 30)), old)
+            for wrong in ({"size": 55}, {"id": "other"}, {"item": "Sony K-55S25M2"}, {"url": url + "&other=1"}):
+                self.assertEqual(guide_tv_quote(item, [row | wrong], day), old)
+            gone = row | {"availability": {str(day): "sold_out"}}
+            self.assertFalse(guide_tv_quote(item, [gone], day)["available_at_check"])
+        for guarded in (old | {"pin": "110001"}, old | {"date": "2027-01-01"}, old | {"available_at_check": False}):
+            with patch("python.buyer_tools.retailer_quotes", return_value=guarded):
+                self.assertEqual(guide_tv_quote(item, [row], day), guarded)
+
     def test_42_inch_desk_decision_is_hindi_only_and_separates_body_from_stand(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)

@@ -17,8 +17,7 @@ HISTORY = Path(__file__).resolve().parents[1] / "data/guide_price_history.json"
 SEEN = "2026-12-28"
 FOR = {"Samsung Galaxy F05": ("सबसे कम दाम", "25 W तक चार्जिंग, 4 साल के security update", "अलग लेना होगा"),
        "Redmi A3x": ("फ़ोटो-वीडियो की जगह", "128 GB जगह, 10 W चार्जिंग", "डिब्बे में"),
-       "Lava Bold N2 Lite": ("नया Android", "Android 15 Go, 3 GB RAM", "डिब्बे में (Nilgiri Blue)"),
-       "Samsung Galaxy F16 5G": ("5G और लंबा साथ", "5G, AMOLED, 6 साल के security update", "")}
+       "Lava Bold N2 Lite": ("नया Android", "Android 15 Go, 3 GB RAM", "डिब्बे में (Nilgiri Blue)")}
 # Listings opened on 28 December 2026: name, page, (price, RAM, storage, colour, store page), main facts.
 NEAR = (("Moto G45 5G", "/phones/under-15000/moto-g45-5g/", (10999, 4, 128, "Brilliant Blue", "https://www.flipkart.com/motorola-g45-5g-brilliant-blue-128-gb/p/itm83cc1cca54e32"),
          "Snapdragon 6s Gen 3, 5,000 mAh, 120 Hz स्क्रीन"),
@@ -74,7 +73,32 @@ def quick_table(newest: dict, links: dict, today=None) -> str:
     return ('<style>#top-picks .cw-dated-store{display:block}#top-picks .cw-pick .cw-dated-store{display:inline-block}</style>'
             '<section class="cwq ten-table" id="budget-band" tabindex="-1" style="scroll-margin-top:6rem" data-budget-floor="0" data-budget-cap="10000" aria-labelledby="budget-band-title">'
             '<h2 id="budget-band-title">₹10,000 से कम के फ़ोन की तुलना</h2>' + _table(("फ़ोन", "किसके लिए", "देखा गया दाम"), rows)
-            + "<p><small>आख़िरी फ़ोन 5G की तुलना के लिए है। उसका दर्ज दाम बजट से ऊपर है।</small></p></section>")
+            + "</section>")
+
+
+def f16_comparison(hi, today=None) -> str:
+    """An exact over-budget example, separate from the picks and calculator presets."""
+    from python.buyer_tools import anchor, manual_listing
+    from scripts.guide_daily import local_phones
+    name = "Samsung Galaxy F16 5G"
+    entry = manual_listing(name, today=today)
+    if not entry or entry["amount"] < 10000 or entry["notify"]:
+        return ""
+    pin = local_phones(hi).get(name)
+    local = f'<p>{pin[1]}</p>' if pin and pin[2] == entry["pid"] else ""
+    label = "5G की तुलना • बजट से ऊपर" if hi else "5G comparison • above budget"
+    pack = "डिब्बे में अडैप्टर की पुष्टि करें" if hi else "Check the box for an adapter"
+    link = ("/hi" if hi else "") + "/guides/charger-in-box/#" + anchor(name)
+    fee, amount = entry["fee"], entry["amount"]
+    note = ""
+    if fee is not None:
+        note = (f"। {rupees(fee)} फ़ीस सहित {rupees(amount + fee)}। डिलीवरी और अलग अडैप्टर का खर्च इसमें शामिल नहीं है।" if hi else
+                f". With the {rupees(fee)} fee, the subtotal is {rupees(amount + fee)} before delivery and any adapter.")
+    return (f'<section class="cwq" id="f16-comparison"><h3>{label}</h3>'
+            f'<p><strong>{name}</strong> · {escape(entry["variant"])}</p>{local}'
+            f'<p>{"सामान्य लिस्टिंग" if hi else "General listing"} · {day(entry["date"], hi)} · '
+            f'<a href="{escape(entry["url"])}" rel="sponsored nofollow noreferrer">Flipkart {rupees(amount)}</a>'
+            f' · {escape(entry["seller"])}{note} <a href="{link}">{pack}</a></p></section>')
 
 
 def five_g(root: Path, today=None) -> str:
@@ -96,6 +120,9 @@ def five_g(root: Path, today=None) -> str:
             offer = store_cell((price, ram, rom, colour, observed, "Flipkart", store), hi=True, today=today)
             if name == "Moto G45 5G":
                 facts += "। यह 4/128 GB का दाम है। मॉडल पेज पर 8 GB का दाम अलग हो सकता है।"
+        fee = record.get("protect_fees", {}).get(observed)
+        if fee is not None and fresh(observed, today):
+            offer += f"<br><small>{rupees(fee)} फ़ीस सहित {rupees(price + fee)}। डिलीवरी अलग।</small>"
         rows.append((f"{shown}<br><small>{ram}/{rom} GB · {colour}</small>", facts, offer))
     for name, key, hindi, english, facts in GONE:
         price, ram, rom = SOLD_OUT[key][:3]
@@ -115,7 +142,7 @@ def five_g(root: Path, today=None) -> str:
             facts += f'। <a href="/hi/guides/charger-in-box/#{anchor(name)}">{escape(colour)} की बॉक्स सूची</a>'
         rows.append((f'<a href="{url}">{name}</a><br><small>{ram}/{rom} GB</small>', facts, f"<strong>बिक चुका था</strong><br><small>{day(seen, True)}। आख़िरी दर्ज दाम {rupees(price)}</small>"))
     return ('<section class="cwq" id="five-g-under-ten"><h2>क्या ₹10,000 से कम में 5G फ़ोन मिलता है?</h2>'
-            f"<p><strong>{day(SEEN, True)} को हमें ऐसा कोई 5G फ़ोन नहीं मिला जो स्टॉक में हो और बिना ऑफ़र ₹10,000 से कम का हो।</strong> सबसे पास के फ़ोन ये हैं:</p>"
+            "<p><strong>इन लिस्टिंग में बिना ऑफ़र ₹10,000 से कम में किसी 5G फ़ोन का स्टॉक पक्का नहीं हुआ।</strong> हर जाँच की तारीख़ नीचे है।</p>"
             + _table(("5G फ़ोन", "मुख्य बातें", "हालत"), rows)
             + history("5G", True)
             + "<p><strong>सेल में देख रहे हैं?</strong> कार्ड की छूट या एक्सचेंज से दाम ₹10,000 के नीचे जा सकता है, पर वह हर किसी को नहीं मिलता। पैसे देने से पहले आख़िरी रकम देखें। "

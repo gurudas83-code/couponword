@@ -30,7 +30,7 @@ def anchor(name):
     return "box-" + re.sub("[^a-z0-9]+", "-", name.lower().replace("+", " plus ")).strip("-")
 
 
-def manual_listing(name, observed=None, today=None):
+def manual_listing(name, observed=None, today=None, *, max_age=7):
     """Only a like-for-like general listing can supply a dated fee or stock notice."""
     from python.phone_public_price_checks import CATALOGUE_CHECKS
     key = {"Samsung Galaxy F05": "samsung|galaxy f05", "Redmi A3x": "redmi|a3x",
@@ -44,15 +44,30 @@ def manual_listing(name, observed=None, today=None):
             continue
         as_of = today or date.today()
         stamp = max((d for d in row["seen"] if d <= as_of.isoformat()), default=None)
-        if not stamp or (as_of - date.fromisoformat(stamp)).days > 7:
+        if not stamp or (as_of - date.fromisoformat(stamp)).days > max_age:
             return None
         if observed and (observed[1:4] != (ram, size, colour) or observed[5:] != ("Flipkart", row["url"])
                          or observed[4] > stamp):
             return None
+        if not row["url"].endswith("?pid=" + pid):
+            continue
         return dict(date=stamp, amount=row["seen"][stamp], variant=label.split(" · ", 1)[1],
+                    url=row["url"], pid=pid,
                     capacity=f"{ram} GB RAM / {size} GB",
                     notify=row.get("availability", {}).get(stamp) == "notify_only",
                     fee=row.get("protect_fees", {}).get(stamp), seller=row.get("sellers", {}).get(stamp, ""))
+
+
+def guide_phone(phone, today=None, *, max_age=7):
+    """Use the exact dated Flipkart pack in guide tables only. Leave the catalogue alone."""
+    price = phone.get("p")
+    if not price or phone.get("o") or len(price) < 4 or price[1] != "Flipkart":
+        return phone
+    listing = manual_listing(phone["n"], today=today, max_age=max_age)
+    if not listing or price[2] > listing["date"] or price[3] != listing["capacity"]:
+        return phone
+    return dict(phone, p=[listing["amount"], price[1], listing["date"], *price[3:]],
+                guide_listing=listing)
 
 
 def history(topic, hi):
@@ -101,12 +116,12 @@ def history(topic, hi):
 
 
 def adapter_example(hi):
-    if not 0 <= (date.today() - date(2026, 12, 30)).days <= 7:
+    if not 0 <= (date.today() - date(2026, 12, 31)).days <= 7:
         return ""
     url = "https://www.croma.com/samsung-25w-type-c-fast-charger-adapter-only-support-pd-3-pps-black-/p/306615"
     link = f'<a href="{url}" rel="nofollow noopener noreferrer">Croma · Samsung 25 W · 306615</a>'
-    return (f'<p class="cw-small">{link} • 30 दिसंबर 2026 को PIN 110001 पर USB-C PD PPS अडैप्टर ₹999 का दिखा। Croma का मॉडल नंबर EP-T251NBNGIN है। केबल साथ नहीं है। 2 जनवरी की डिलीवरी दिखी। शुल्क जाँचें। ₹10,000 से ऊपर के कार्ट की EMI छूट इसमें नहीं घटाई है।</p>' if hi else
-            f'<p class="cw-small">{link} • Croma listed the USB-C PD PPS adapter as EP-T251NBNGIN at ₹999 for PIN 110001 on 30 Dec 2026. No cable included. Delivery was shown for 2 January. Check the fee. The EMI offer above ₹10,000 is excluded.</p>')
+    return (f'<p class="cw-small">{link} • 31 दिसंबर 2026 को PIN 110001 पर USB-C PD PPS अडैप्टर ₹999 का दिखा। Croma का मॉडल नंबर EP-T251NBNGIN है। केबल साथ नहीं है। 2 जनवरी 2027 की डिलीवरी दिखी। शुल्क जाँचें। ₹10,000 से ऊपर के कार्ट की EMI छूट इसमें नहीं घटाई है।</p>' if hi else
+            f'<p class="cw-small">{link} • Croma listed the USB-C PD PPS adapter as EP-T251NBNGIN at ₹999 for PIN 110001 on 31 Dec 2026. No cable included. Delivery was shown for 2 January 2027. Check the fee. The EMI offer above ₹10,000 is excluded.</p>')
 
 
 def box_panel(hi, phones, confirmed):
@@ -172,23 +187,44 @@ def price_note(name, hi):
             f'<a href="{prefix}/guides/charger-in-box/#{anchor(name)}">{label}</a></p>')
 
 
+def guide_tv_quote(item, series, today=None):
+    """Use only matching public observations, never a PIN quote or another screen size."""
+    q = retailer_quotes(item)
+    url = q.get("flipkart", "")
+    if not url or q.get("pin") or q.get("available_at_check") is False:
+        return q
+    cutoff = (today or date.today()).isoformat()
+    for row in series:
+        if (row.get("topic") not in ("TV", "calculator") or row.get("store") != "Flipkart"
+                or row.get("size") != item["size"] or row.get("item") != f'{item["brand"]} {item["code"]}'
+                or row.get("url") != url or not url.endswith("?pid=" + row["id"])):
+            continue
+        stamp = max((d for d in row["seen"] if q.get("date", "") <= d <= cutoff), default=None)
+        if stamp:
+            if row.get("availability", {}).get(stamp) in ("sold_out", "notify_only", "unavailable", "offline_only"):
+                return dict(q, available_at_check=False)
+            return dict(q, date=stamp, flipkart_price=row["seen"][stamp],
+                        protect_fee=row.get("protect_fees", {}).get(stamp))
+    return q
+
+
 def tv_cost(hi):
     def t(en, hin):
         return hin if hi else en
     source = "https://www.samsung.com/in/tvs/uhd-4k-tv/ue81a-43-inch-crystal-4k-uhd-smart-tv-ua43ue81afulxl/"
-    q = retailer_quotes({"code": "UA43UE81AFULXL", "size": 43})
+    series = json.loads((Path(__file__).resolve().parents[1] / "data/guide_price_history.json").read_text("utf-8"))["series"]
+    q = guide_tv_quote({"brand": "Samsung", "code": "UA43UE81AFULXL", "size": 43}, series)
     price = ""
     notes = ""
     if q.get("flipkart", "").endswith("pid=TVSHBCDQGHZKDQHN"):
-        series = json.loads((Path(__file__).resolve().parents[1] / "data/guide_price_history.json").read_text("utf-8"))["series"]
-        match = next((r for r in series if r["item"] == "Samsung UA43UE81AFULXL" and r["url"] == q["flipkart"]), None)
-        latest = max(match["seen"]) if match else ""
-        if latest and latest >= q.get("date", ""):
-            q = dict(q, date=latest, flipkart_price=match["seen"][latest])
-        if q.get("date") == latest == "2026-12-30":
-            fee = match["protect_fees"][latest]
-            notes = t(f"Separate ₹{fee} Protect Promise Fee shown by Flipkart. The installer supplies one wall mount or one table stand at no extra charge. Confirm with the seller. ",
-                      f"Flipkart पर ₹{fee} Protect Promise फ़ीस अलग दिखी। इंस्टॉलेशन में वॉल माउंट या टेबल स्टैंड में से एक मुफ़्त लिखा है। विक्रेता से पुष्टि करें। ")
+        fee = q.get("protect_fee")
+        if fee is not None:
+            subtotal = q["flipkart_price"] + fee
+            notes = t(f"Flipkart showed a separate ₹{fee} Protect Promise Fee, bringing the subtotal to ₹{subtotal:,} before delivery. ",
+                      f"Flipkart की ₹{fee} Protect Promise फ़ीस जोड़कर ₹{subtotal:,} बनते हैं। डिलीवरी अलग जाँचें। ")
+        if fee is not None and q["date"] in ("2026-12-30", "2026-12-31"):
+            notes += t("The installer offers one wall mount or one table stand at no extra charge. Confirm with the seller. ",
+                       "इंस्टॉलेशन में वॉल माउंट या टेबल स्टैंड में से एक मुफ़्त लिखा है। विक्रेता से पुष्टि करें। ")
     if q.get("flipkart_price") and q.get("available_at_check") is not False and timedelta(0) <= date.today() - date.fromisoformat(q["date"]) <= timedelta(days=7):
         price = ('<table class="cw-observed"><tbody><tr data-dated-price-row><th scope="row">'
                  f'<a href="{escape(q["flipkart"])}" rel="sponsored nofollow noopener noreferrer">Samsung UA43UE81AFULXL · Flipkart</a>'
