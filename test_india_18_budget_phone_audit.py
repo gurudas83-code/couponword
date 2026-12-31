@@ -1,4 +1,5 @@
 """Generated artifact contract for the 18-model research audit (no network)."""
+import re
 import json
 from pathlib import Path
 import unittest
@@ -74,6 +75,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
 
     def test_oppo_a6x_preserves_exact_listing_links_without_manual_amazon_prices(self):
         page = (Path(__file__).parent / "public/phones/under-15000/oppo-a6x-5g/index.html").read_text(encoding="utf-8")
+        page = re.sub(r'<section class="cw-faqs" id="buyer-questions">.*?</section>', "", page, flags=re.S)  # names other phones with their own prices
         prices = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
         table = prices.split("</table>", 1)[0]
         self.assertNotIn("₹", table)

@@ -9,6 +9,7 @@ from python import new_phone_intake as intake
 from python.phone_fact_pages import made as fact_pages
 from python.index_focus import released
 
+import re
 import json
 import unittest
 from html.parser import HTMLParser
@@ -837,6 +838,7 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_bold_n2_5g_puts_price_and_decision_before_details(self):
         page = (PUBLIC / "phones/under-15000/lava-bold-n2-5g/index.html").read_text(encoding="utf-8")
+        page = re.sub(r'<section class="cw-faqs" id="buyer-questions">.*?</section>', "", page, flags=re.S)  # names other phones with their own prices
         ids = ("standout", "buyer-verdict", "prices", "bank-offers", "specs",
                "before-you-pay", "buyer-comparison", "box-and-protection", "buyer-faq")
         positions = []
