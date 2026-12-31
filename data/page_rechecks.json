@@ -51,6 +51,63 @@
       "result": "unread",
       "source": "https://www.poco.in/product-details/X8",
       "note": "The India page could not be opened; the global page was not used because its battery differs."
+    },
+    "/phones/india-sales-coverage-2026/vivo-y11-5g/": {
+      "checked": "2026-12-31",
+      "result": "same",
+      "source": "https://www.vivo.com/in/products/param/y11-5g",
+      "note": "The maker's sheet still mixes 13 MP and 50 MP for the rear camera; our page already explains this."
+    },
+    "/phones/india-sales-coverage-2026/vivo-y21-5g/": {
+      "checked": "2026-12-31",
+      "result": "same",
+      "source": "https://www.vivo.com/in/products/param/y21-5g"
+    },
+    "/phones/india-sales-coverage-2026/vivo-y31-5g/": {
+      "checked": "2026-12-31",
+      "result": "same",
+      "source": "https://www.vivo.com/in/products/param/y31-5g"
+    },
+    "/phones/iphone-18-pro/": {
+      "checked": "2026-12-31",
+      "result": "same",
+      "source": "https://www.apple.com/in/iphone-18-pro/specs/",
+      "note": "The page read does not state battery mAh."
+    },
+    "/tvs/haier-55m70uhmini/": {
+      "checked": "2026-12-31",
+      "result": "same",
+      "source": "https://www.haierindia.com/tvs/mini-led-tvs/haier-new-m70-series-miniled-139-cm-55-ai-smart-google-tv-with-gemini-hdr10-2-1-ch-with-subwoofer-gaming-120hz/55m70uhmini-led"
+    },
+    "/phones/new-india-mobiles/karbonn-rebel-pro/": {
+      "checked": "2026-12-31",
+      "result": "same",
+      "source": "https://karbonnr-bel.com/rebel-pro",
+      "note": "Camera, battery, charging, refresh rate, IP64 and updates match. The page read does not state screen size, graphics chip or RAM."
+    },
+    "/phones/new-india-mobiles/karbonn-rebel/": {
+      "checked": "2026-12-31",
+      "result": "same",
+      "source": "https://karbonnr-bel.com/",
+      "note": "Screen, processor, camera, battery, charging, IP64 and updates match. The maker lists 4+64, 4+128 and 6+128 GB; our page shows only the checked 4+128 GB listing. Refresh rate is not stated there."
+    },
+    "/accessories/earbuds-20/eb02/": {
+      "checked": "2026-12-31",
+      "result": "same",
+      "source": "https://www.realme.com/in/more-products/realme-buds-t310",
+      "note": "Noise cancelling, driver, Bluetooth and 40 h match. The maker states IP55, which our page shows as not confirmed. Earbuds-only hours and dual connection were not on the page read."
+    },
+    "/accessories/earbuds-20/eb03/": {
+      "checked": "2026-12-31",
+      "result": "unread",
+      "source": "https://www.gonoise.com/products/noise-alt-buds-s-truly-wireless-bluetooth-earbuds",
+      "note": "Only part of the page could be read: driver, four microphones and 45 h match. IP rating, Bluetooth and dual connection were not readable."
+    },
+    "/tvs/acer-ar43udggu2875bd/": {
+      "checked": "2026-12-31",
+      "result": "unread",
+      "source": "https://acertvindia.com/product/",
+      "note": "The maker's India site could not be opened and no maker page for this exact model was found."
     }
   }
 }
