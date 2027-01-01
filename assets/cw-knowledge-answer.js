@@ -21,7 +21,7 @@
     note:"नोट not nota", nord:"नॉर्ड नोर्ड", narzo:"नार्जो नारज़ो", reno:"रेनो leno लेनो", pro:"प्रो plo प्लो परो", max:"मैक्स", plus:"प्लस", ultra:"अल्ट्रा", mini:"मिनी", lite:"लाइट lait", neo:"नियो", edge:"एज", fusion:"फ्यूजन फ्यूज़न", turbo:"टर्बो", power:"पावर powel पावल", fold:"फोल्ड", flip:"फ्लिप", find:"फाइंड", signature:"सिग्नेचर", air:"एयर", enco:"एनको", ce:"सीई", fe:"एफई", gt:"जीटी", curve:"कर्व", prime:"प्राइम", spark:"स्पार्क", camon:"कैमन", pova:"पोवा", hot:"हॉट", smart:"स्मार्ट", zero:"ज़ीरो", razr:"रेज़र", agni:"अग्नि", blaze:"ब्लेज़", shark:"शार्क", bold:"बोल्ड", storm:"स्टॉर्म", yuva:"युवा", virat:"विराट", rebel:"रेबेल",
     phone:"फोन मोबाइल स्मार्टफोन मोबाईल mobile smartphone phones mobiles fone phon", tv:"टीवी टेलीविजन टेलिविजन television tvs tivi teevee", earbuds:"ईयरबड्स ईयरबड इयरबड्स इयरबड एयरबड्स earbud earphones earphone headphones headphone ईयरफोन इयरफोन हेडफोन", buds:"बड्स बड bud", charger:"चार्जर adapter एडाप्टर", watch:"वॉच घड़ी smartwatch स्मार्टवॉच", laptop:"लैपटॉप", tablet:"टैबलेट टेबलेट tab", fridge:"फ्रिज",
     battery:"बैटरी बैट्री बेटरी batery battry batry betri", charging:"चार्जिंग charge चार्ज", camera:"कैमरा कैमरे कैमेरा camra kamra cemera kaimra photo फोटो photography picture तस्वीर", selfie:"सेल्फी", front:"फ्रंट", display:"डिस्प्ले स्क्रीन screen disply skrin", processor:"प्रोसेसर prosesar procesor chip चिप चिपसेट chipset", ram:"रैम", storage:"स्टोरेज memory मेमोरी", price:"कीमत दाम rate रेट प्राइस भाव kimat keemat daam dam prise", update:"अपडेट updates अपडेट्स", speaker:"स्पीकर speakers", sound:"साउंड आवाज़ awaz awaaz", gaming:"गेमिंग गेम game games गेम्स खेलने", weight:"वजन wajan vajan भारी", colour:"रंग कलर color colors colours rang", network:"नेटवर्क signal सिग्नल", design:"डिजाइन डिज़ाइन", size:"साइज़ साइज आकार saiz", port:"पोर्ट ports", box:"बॉक्स डिब्बे डिब्बा", sim:"सिम", android:"एंड्रॉयड एंड्रॉइड", zoom:"ज़ूम जूम", wireless:"वायरलेस", mic:"माइक microphone", jack:"जैक",
-    inch:"इंच inches इन्च", feet:"फुट फीट फ़ुट foot ft", metre:"मीटर meter meters", door:"दूर दूरी distance duri", hour:"घंटे घंटा ghante ghanta hours",
+    inch:"इंच inches इन्च", feet:"फुट फीट फ़ुट फूट foot ft", metre:"मीटर meter meters metres", door:"दूर दूरी distance duri", hour:"घंटे घंटा ghante ghanta hours",
     difference:"फर्क अंतर फ़र्क fark farak antar diff", compare:"तुलना मुकाबला comparison muqabla tulna vs versus बनाम वर्सेस", better:"बेहतर behtar", meaning:"मतलब अर्थ matlab mtlb arth means", best:"बेस्ट सबसे sabse", cheapest:"सस्ता सस्ती सस्ते sasta sasti saste cheap lowest", fast:"tez तेज़ तेज teji fastest", biggest:"बड़ी बड़ा बड़े badi bada bade zyada ज्यादा सर्वाधिक highest largest most", cheapest:"सस्ता सस्ती सस्ते sasta sasti cheap", buy:"kharid खरीद खरीदूं खरीदना खरीदें लेना लूं लूँ kharidu kharidna lena lun lu", good:"अच्छा अच्छी अच्छे acha accha achha achi acchi",
     waterproof:"वॉटरप्रूफ वाटरप्रूफ watarproof", water:"पानी paani pani", android_:""
   };
@@ -566,6 +566,7 @@
       if (/\d\s*['′″"]/.test(raw)) {
         t = understand(raw.replace(/(\d)\s*['′]\s*/g, "$1 ft ").replace(/(\d)\s*["″]/g, "$1 inch "), false).text;
       }
+      t = t.replace(/ (\d+(?:\.\d+)?) ?m(?= )/g, " $1 metre");
       var measure = / (\d+(?:\.\d+)?) (feet|metre)(?: (?:and |और |aur )?(\d+(?:\.\d+)?) ?(?:inch|in))?(?= )/;
       var m = t.match(measure), panel = t.match(/ (\d{2,3}) inch /);
       var link = {label: hi ? "टीवी साइज़ कैलकुलेटर" : "TV size calculator", url: (hi ? "/hi" : "") + "/tvs/tv-size-calculator/"};
@@ -587,7 +588,7 @@
         if (diagonal) extra = 0;
         var feet = (m[2] === "metre" ? base / .3048 : base) + extra / 12;
         if (!sizing || (t.match(/ (feet|metre)(?= )/g) || []).length !== 1 ||
-            / (?:wall|room|दीवार|कमरा|कमरे) /.test(t) || /\d\s*[-–]\s*\d|\d\s+(?:to|से)\s+\d/.test(raw)) {
+            / (?:wall|room|दीवार|कमरा|कमरे) /.test(t) || /\d\s*[-–]\s*\d|\d\s+(?:to|se|से|or|या|aur|और)\s+\d/.test(raw)) {
           return result([hi ? "सही साइज़ के लिए कैलकुलेटर में बैठने की दूरी और खाली दीवार का नाप भरें।" :
             "Enter one seating distance and the available wall dimensions in the calculator to check the fit."]);
         }
@@ -667,8 +668,13 @@
       var everything = !tests.length && !cheapest && !cap && !brand && has(q, "phone") && / (?:kitne|कितने|how many) /.test(t);
       if (!tests.length && !cheapest && !brandOnly && !everything) return null;
       if (/ (5g) /.test(t)) { tests.push(function (r) { return /^5g\b/i.test(fact(r, "net") || ""); }); label.push("5G"); }
-      if (cheapest) { tests.push(function (r) { return !!r.p; }); sort = "price"; up = true; label.push(hi ? "सबसे कम देखा गया दाम" : "lowest price seen"); }
-      if (cap) { tests.push(function (r) { return r.p && r.p[0] <= cap; }); label.push(hi ? rupees(cap) + " तक" : "up to " + rupees(cap)); }
+      if (cheapest || cap) tests.push(function (r) { return r.p && r.budgetOk && !r.o; });
+      if (cheapest) { sort = "price"; up = true; label.push(hi ? "सबसे कम देखा गया दाम" : "lowest price seen"); }
+      if (cap) {
+        var strict = / (?:under|below|less than|से कम|se kam) /.test(t);
+        tests.push(function (r) { return strict ? r.p[0] < cap : r.p[0] <= cap; });
+        label.push(hi ? rupees(cap) + (strict ? " से कम" : " तक") : (strict ? "under " : "up to ") + rupees(cap));
+      }
       if (brand) { var shown = phones.filter(function (x) { return x.family.indexOf(brand) >= 0; })[0]; if (shown) label.unshift(shown.row.b); }
       if (everything) label.push(hi ? "सभी फ़ोन" : "All phones");
       var value = function (r) { return sort === "price" ? r.p[0] : fact(r, sort); };
@@ -716,7 +722,7 @@
     engine.answer = function (raw, memory) {
       memory = memory || {};
       var hi = isHindi(raw, memory.hindi), q = understand(raw, false), text = q.text;
-      var budget = / (?:\d+(?:\.\d+)?) (?:हजार|hajar|hazar|hazaar|thousand|k|lakh|लाख) | \d{2,3}k | (?:under|below|within|upto|budget) \d{4,6} | \d{4,6} (?:me|mein|में|tak|तक|ke|के|rupees|rs|wala|tk|से|se) | (?:₹|rs) ?\d{4,6} /.test(text) && !/ \d{4,5} mah /.test(text);
+      var budget = / (?:\d+(?:\.\d+)?) (?:हजार|hajar|hazar|hazaar|thousand|k|lakh|लाख) | \d{2,3}k | (?:under|below|within|upto|budget) \d{4,6} | \d{4,6} (?:me|mein|में|tak|तक|ke|के|rupees|rs|wala|tk|से|se) | (?:₹|rs) ?\d{4,6} /.test(text.replace(/ \d{4,5} mah /g, " "));
       var budWord = hasAny(q, "earbuds buds airpods enco"), tvWord = hasAny(q, "tv bravia") || / \d\d inch /.test(text);
       if (/ tws /.test(text)) budWord = true;
       if (budWord && has(q, "jack")) budWord = false;
@@ -727,6 +733,11 @@
 
       // Exact FAQ answers take precedence over category, site and keyword matches.
       var key = guideKey(raw), published = guideIndex[key];
+      if (!published && / (?:bgmi|बीजीएमआई) /.test(text) && / (?:college|कॉलेज|कालेज) /.test(text) &&
+          !/\d/.test(text) && !named(q, phones).length && !budWord && !tvWord &&
+          !/ (?:fps|charging|charger|heat|heating|lag|network|battery) /.test(text)) {
+        published = guideIndex[guideKey(hi ? "BGMI और कॉलेज, दोनों के लिए कौन सा लें?" : "Which one should I buy for BGMI and college?")];
+      }
       if (published) return done({kind: "guide", paragraphs: [published[1]], cards: [], links: [{label: published[0], url: published[2]}], products: []});
       if ((knowledge.clarify || []).some(function (question) { return guideKey(question) === key; })) {
         return done({kind: "unknown", paragraphs: [hi ? "किस फ़ोन या बजट की बात कर रहे हैं? मॉडल या बजट भी लिखें।" :
@@ -748,8 +759,9 @@
           "The battery capacity and adapter wattage alone cannot predict charge time. Check phone and cable compatibility and a full-charge test for the model."],
           cards: [], links: [{label: hi ? "चार्जर गाइड" : "Charger guide", url: (hi ? "/hi" : "") + "/guides/charger-in-box/"}], products: []});
       }
-      if (/ \d{4,5} mah /.test(text) && / (?:hour|runtime|last|lasts|backup|चलेगी|चलती|चलेगा|देर|दिन|chalegi|chalega|chalti|der|din) /.test(text) &&
-          !budget && !budWord && !tvWord && !named(q, phones).length && !/ (?:charging|charge|चार्ज) /.test(text)) {
+      if (/ \d{4,5} mah /.test(text) && / (?:hour|runtime|life|last|lasts|backup|चलेगी|चलती|चलेगा|देर|दिन|chalegi|chalega|chalti|der|din) /.test(text) &&
+          !budget && !budWord && !tvWord && !named(q, phones).length && !/ (?:charging|charge|चार्ज) /.test(text) &&
+          !q.tokens.some(function (word) { return FAMILY.test(word); })) {
         return done({kind: "guide", paragraphs: [hi ? "सिर्फ़ mAh से घंटे तय नहीं होते। एक ही टेस्ट में अलग फ़ोन के नतीजे मिलाएँ। गेम, स्क्रीन की चमक और नेटवर्क से समय बदलता है।" :
           "Capacity alone cannot predict hours. Compare phones in the same test. Games, screen brightness and signal strength change the result."],
           cards: [], links: [{label: hi ? "बैटरी के टेस्ट देखें" : "Compare battery tests", url: (hi ? "/hi" : "") + "/seo/battery-mah-vs-real-runtime.html"}], products: []});

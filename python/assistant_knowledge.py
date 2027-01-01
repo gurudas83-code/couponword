@@ -249,9 +249,15 @@ def guide_questions(output: Path, conflicts: list | None = None) -> dict:
 
 def refresh_guides(output: Path) -> dict:
     """Phone data feeds the page builders. Re-read FAQs only after they finish."""
+    from datetime import date
+    from python.search_questions import recent_quote
     from python.tv_size_calculator import SIZES, SIZE_FACTOR
     target = output / ROUTE
     knowledge = json.loads(target.read_text(encoding="utf-8"))
+    today = date.today()
+    for phone in knowledge["phones"]:
+        if phone.get("p"):
+            phone["budgetOk"] = recent_quote(phone, today)
     conflicts = []
     knowledge["general"] = guide_questions(output, conflicts)
     knowledge["clarify"] = conflicts

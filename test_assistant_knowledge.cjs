@@ -96,9 +96,13 @@ for (const prefix of ["", "/hi"]) {
 for (const q of ["६ फीट ६ इंच टीवी", "6.5 फीट टीवी", "6ft 6in TV", "6′6″ टीवी"]) {
   assert.match(words(ask(q)), /48 इंच/, q);
 }
-for (const q of ["6 feet 12 inches TV", "6.5 feet 3 inches TV", "40 ft 1 inch TV", "8 ft wall TV size"]) {
+for (const q of ["6 feet 12 inches TV", "6.5 feet 3 inches TV", "40 ft 1 inch TV", "8 ft wall TV size", "8 se 10 feet TV", "8 to 10 feet TV"]) {
   assert.doesNotMatch(words(ask(q)), /\d+-inch TV|\d+ इंच से शुरुआत/, q);
 }
+assert.match(words(ask("6 फूट 6 इंच पर टीवी")), /48 इंच/);
+assert.match(words(ask("What size TV for 2 metres?")), /48-inch/);
+assert.match(words(ask("What size TV for 2.5m?")), /55-inch/);
+assert.match(words(ask("BGMI aur college ke liye kaunsa phone le")), /FPS/);
 assert.match(words(ask("8 feet 55 inch TV")), /55 इंच/);
 assert.match(words(ask("75 इंच TV की लंबाई-चौड़ाई कितनी होती है?")), /166.*93/);
 assert.match(words(ask("5000 mAh बैटरी कितने घंटे चलती है?")), /14 घंटे 48 मिनट.*19 घंटे 59 मिनट/);
@@ -106,6 +110,12 @@ assert.match(words(ask("BGMI और कॉलेज, दोनों के ल�
 assert.match(words(ask("Are prices guaranteed?")), /dated/i);
 assert.match(words(ask("How long does a 7000mAh battery last?")), /capacity/i);
 assert.doesNotMatch(words(ask("6000 mAh कितने घंटे चलती है?")), /Galaxy A36/);
+const affordable = ask("5G phones with 5000 mAh under 20000");
+assert(affordable.cards.length > 0);
+for (const card of affordable.cards) {
+  const row = knowledge.phones.find(p => p.n === card.name);
+  assert(row.budgetOk && !row.o && row.p[0] < 20000 && /^5G/i.test(row.s.net), card.name);
+}
 // The assistant must return the exact published answer and source, including new FAQs.
 for (const [q, a, url] of [...knowledge.general.qh, ...knowledge.general.qe]) {
   const reply = ask(q);

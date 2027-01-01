@@ -131,13 +131,17 @@ def _launch(row: dict, launch: dict, first: bool, hi: bool) -> list[list[str]]:
     return out
 
 
+def recent_quote(phone: dict, today: date) -> bool:
+    """Use the same dated offer rules in a guide and an assistant shortlist."""
+    price = phone.get("p")
+    return (bool(price) and not phone.get("o") and price[1] != "Amazon" and price[0] > 0
+            and 0 <= (today - date.fromisoformat(price[2])).days <= MAX_PRICE_AGE)
+
+
 def _budget(limit: int, rows: list[dict], today: date, hi: bool) -> list[list[str]]:
     """Budget questions answered from prices already recorded, with the day each was seen."""
-    def fresh(p):
-        price = p.get("p")
-        return (price and not p.get("o") and price[1] != "Amazon" and 0 < price[0] < limit
-                and 0 <= (today - date.fromisoformat(price[2])).days <= MAX_PRICE_AGE)
-    pool = [p for p in rows if fresh(p) and re.match(r"5G\b", (p.get("s") or {}).get("net") or "")]
+    pool = [p for p in rows if recent_quote(p, today) and p["p"][0] < limit
+            and re.match(r"5G\b", (p.get("s") or {}).get("net") or "")]
     show = lambda found: "; ".join(f'{p["n"]} ({rupees(p["p"][0])}, {day(p["p"][2], hi)})' for p in found)
     money, out = rupees(limit), []
     steady = sorted((p for p in pool if p["s"].get("ois") == "YES"), key=lambda p: (p["p"][0], p["n"]))[:4]
