@@ -1,4 +1,5 @@
 """Dated first-party India listings. Not checkout quotes or live stock."""
+from datetime import date
 from html import escape
 
 CHECKED = "2026-12-21"
@@ -48,6 +49,8 @@ RECHECKED |= dict.fromkeys((
 ), "2026-12-28")
 # Same exact Bling Black 4/128 listing rechecked in guide_price_history on 31 Dec.
 RECHECKED |= dict.fromkeys(("samsung|galaxy f16 5g", "poco|m7 pro", "page|moto-g37-power", "page|redmi-a7-pro-5g", "lava|bold n2 5g"), "2026-12-31")
+# Exact F16 guide receipt and four matching public listings opened on 1 Jan 2027.
+RECHECKED |= dict.fromkeys(("samsung|galaxy f16 5g", "poco|m7 pro", "page|moto-g37-power", "page|redmi-a7-pro-5g", "lava|bold n2 5g"), "2027-01-01")
 # Galaxy A17 5G: Flipkart listed none on 25 Dec 2026, so its 21 Dec amount was removed.
 
 
@@ -159,7 +162,7 @@ CATALOGUE_CHECKS = {
     'oppo|a38': (9999, 4, 128, 'Glowing Gold', 'MOBGT3SHRFF8JBAD'),
     'page|boltt-ace-5g': (14499, 6, 128, 'Midnight Black', 'MOBHPP59KHGRQGZK'),
     'page|mivi-one-5g': (14999, 4, 128, 'Green', 'MOBHR3ZPGHBTGAUG'),
-    'page|moto-g37-power': (21999, 4, 128, 'PANTONE Capri', 'MOBHHVFYHG7QUTDZ'),
+    'page|moto-g37-power': (23999, 4, 128, 'PANTONE Capri', 'MOBHHVFYHG7QUTDZ'),
     'page|realme-14x-5g': (14999, 6, 128, 'Crystal Black', 'MOBH6YGY3S7ZQHHF'),
     'page|redmi-a7-pro-5g': (14750, 4, 64, 'Sunset Orange', 'MOBHMJZYNVJ7T2GB'),
     'poco|c85 5g': (16320, 4, 128, 'Power Black', 'MOBHMGG5DNYPWU9Q'),
@@ -325,6 +328,11 @@ def sold_out_on(key):
 def get(key):
     return CHECKS.get(key)
 
+def display_day(value):
+    day = date.fromisoformat(value)
+    return f"{day.day} {day:%b %Y}"
+
+
 def listing_price(key, *, catalogue=False):
     row = get(key) or (CATALOGUE_CHECKS.get(key) if catalogue else None)
     if not row:
@@ -338,7 +346,7 @@ def listing_price(key, *, catalogue=False):
     return (f'<p class="repo-price" data-cw-dated-phone-price="{escape(key, quote=True)}">'
             f'<strong>₹{rupees}</strong> · {memory} · {escape(colour)} · '
             f'<a rel="nofollow noopener noreferrer" href="https://www.flipkart.com/-/p/-?pid={pid}">Flipkart listing</a> · '
-            f'<time datetime="{checked_on(key)}">{int(checked_on(key)[-2:])} Dec 2026</time> · '
+            f'<time datetime="{checked_on(key)}">{display_day(checked_on(key))}</time> · '
             'Recorded price only. Confirm stock, delivery PIN and final total on Flipkart.</p>')
 
 
@@ -349,4 +357,4 @@ def sold_line(key):
     memory = f"{ram} GB RAM / {storage} GB" if ram is not None else f"{storage} GB storage"
     return (f'<p class="repo-gone">Sold out: last listed at <strong>{inr(price)}</strong> · {memory} · {escape(colour)} · '
             f'<a rel="nofollow noopener noreferrer" href="https://www.flipkart.com/-/p/-?pid={pid}">Flipkart listing</a> · '
-            f'<time datetime="{sold_out_on(key)}">{int(sold_out_on(key)[-2:])} Dec 2026</time></p>')
+            f'<time datetime="{sold_out_on(key)}">{display_day(sold_out_on(key))}</time></p>')

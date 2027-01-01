@@ -30,7 +30,7 @@ SECTION = 'id="cw-dated-phone-prices"'
 DIRECT_RECHECKS = {
     "samsung-galaxy-f16-5g": (
         "4 GB / 128 GB · Bling Black", 15999,
-        "https://www.flipkart.com/samsung-galaxy-f16-5g-bling-black-128-gb/p/itm98473f83de0f1", "2026-12-31"),
+        "https://www.flipkart.com/samsung-galaxy-f16-5g-bling-black-128-gb/p/itm98473f83de0f1", "2027-01-01"),
     "samsung-galaxy-f70e-5g": (
         "4 GB / 128 GB · Spotlight Blue", 17999,
         "https://1.www.flipkart.com/samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itmfe8b93b7695f6?ov_redirect=true", "2026-12-28"),
@@ -46,6 +46,11 @@ F16_UPDATE = "https://news.samsung.com/in/samsung-launches-galaxy-f16-5g-with-se
 def load():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     date.fromisoformat(data["checked"])
+    by_phone = data.get("checked_by_phone", {})
+    if not set(by_phone) <= data["phones"].keys():
+        raise ValueError("Checked date must match an exact phone slug")
+    for day in by_phone.values():
+        date.fromisoformat(day)
     if not set(data["out_of_stock"]) <= data["phones"].keys():
         raise ValueError("Stock note must match an exact phone slug")
     for slug, rows in data["phones"].items():
@@ -66,6 +71,10 @@ def load():
                 raise ValueError(f"Unsafe phone price reference: {slug} {store}")
             sources.add(signature)
     return data
+
+def checked_for(data, slug):
+    return data.get("checked_by_phone", {}).get(slug, data["checked"])
+
 
 def render(rows, checked, hi, *, out_of_stock=False, a56_olive=False, recheck=None, f16=False):
     title = "स्टोर पर दर्ज कीमत" if hi else "Dated store price"
@@ -130,7 +139,7 @@ def publish(output, css, unlicensed_links):
                 continue
             if re.search(r'<meta[^>]+http-equiv=["\']refresh', s, re.I):
                 continue
-            block = render(rows, data["checked"], bool(prefix), out_of_stock=slug in data["out_of_stock"],
+            block = render(rows, checked_for(data, slug), bool(prefix), out_of_stock=slug in data["out_of_stock"],
                            a56_olive=slug == "samsung-galaxy-a56-5g" and not any(r[2] is not None for r in rows))
             s, n = re.subn(r"</h1\s*>", lambda m: m[0]+block, s, count=1, flags=re.I)
             if not n:
@@ -157,7 +166,7 @@ def publish_direct_rechecks(output, css):
             html = page.read_text(encoding="utf-8")
             if f'<link rel="canonical" href="https://coupon-world.in/{route}">' not in html:
                 continue
-            block = render(data["phones"].get(slug, []), data["checked"], bool(prefix),
+            block = render(data["phones"].get(slug, []), checked_for(data, slug), bool(prefix),
                            out_of_stock=slug in data["out_of_stock"], recheck=observation,
                            f16=slug == "samsung-galaxy-f16-5g")
             if block in html:

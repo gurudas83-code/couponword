@@ -93,6 +93,16 @@ class PriorityPriceFrontTests(unittest.TestCase):
             self.assertEqual(publish(root), [])
 
 
+    def test_apple_checked_date_does_not_refresh_other_models(self):
+        from python.phone_detail_prices import checked_for, load, render
+        data = load()
+        for hi in (False, True):
+            block = render(data["phones"]["apple-iphone-17"], checked_for(data, "apple-iphone-17"), hi)
+            self.assertEqual(block.count('datetime="2027-01-01"'), 2)
+            self.assertIn("₹99,900", block)
+            self.assertIn("₹1,24,900", block)
+        self.assertEqual(checked_for(data, "vivo-t4x-5g"), "2026-12-21")
+
     def test_direct_rechecks_leave_older_store_date_intact(self):
         from python.phone_detail_prices import DIRECT_RECHECKS, load, render
         data = load()

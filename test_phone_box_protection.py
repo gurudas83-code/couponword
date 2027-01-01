@@ -46,6 +46,24 @@ class BuyerExtrasTests(unittest.TestCase):
             self.assertNotIn("15 W charger", realme)
             self.assertNotIn("15 W चार्जर", realme)
 
+    def test_fact_page_exact_p4_and_note15_pack_notes(self):
+        from python.phone_fact_pages import _entries
+        for hi in (False, True):
+            for key, source, phrase in (
+                ("realme|p4 pro", "realme-p4-pro-5g/specs", "80 W"),
+                ("realme|p4x", "realme-p4x-5g/specs", "चार्जर" if hi else "Charger"),
+                ("redmi|redmi note 15 5g", "redmi-note-15-5g/specs", "45 W"),
+            ):
+                with self.subTest(key=key, hi=hi):
+                    rows = _entries({"keys": [key], "rows": {}}, {}, hi)
+                    pack = next(row for row in rows if row["key"] == "in_box")
+                    self.assertIn(source, pack["source"])
+                    self.assertIn(phrase, pack["value"])
+                    if key == "realme|p4x":
+                        self.assertNotIn("45 W charger", pack["value"])
+                        self.assertNotIn("45 W चार्जर", pack["value"])
+        self.assertEqual(_entries({"keys": ["realme|p4 lite"], "rows": {}}, {}, False), [])
+
     def test_scoped_build_works_in_both_languages_without_new_routes(self):
         with TemporaryDirectory() as d:
             root = Path(d)

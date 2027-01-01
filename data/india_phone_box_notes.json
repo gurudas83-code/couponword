@@ -2676,5 +2676,61 @@
       "This is the checked Obsidian Black 8 GB / 256 GB India listing; confirm the selected seller and sealed pack before ordering.",
       "यह देखी गई Obsidian Black 8 GB / 256 GB वाली भारतीय लिस्टिंग है; ऑर्डर करने से पहले चुने हुए विक्रेता और सीलबंद पैक की पुष्टि करें।"
     ]
+  },
+  "realme|p4 pro": {
+    "source": "https://www.realme.com/in/realme-p4-pro-5g/specs",
+    "included": [
+      [
+        "80 W power adapter and USB-C cable",
+        "80 W पावर अडैप्टर और USB-C केबल"
+      ],
+      [
+        "Protective case, SIM tool and quick guide",
+        "सुरक्षा कवर, SIM पिन और क्विक गाइड"
+      ]
+    ]
+  },
+  "realme|p4x": {
+    "source": "https://www.realme.com/in/realme-p4x-5g/specs",
+    "included": [
+      [
+        "Charger and USB data cable",
+        "चार्जर और USB डेटा केबल"
+      ],
+      [
+        "Protective case, SIM tool and quick guide",
+        "सुरक्षा कवर, SIM पिन और क्विक गाइड"
+      ]
+    ],
+    "fit_note": [
+      "The India box list includes a charger but does not state the adapter wattage. The phone supports up to 45 W.",
+      "भारत की बॉक्स सूची में चार्जर है, लेकिन अडैप्टर के वॉट नहीं बताए गए हैं। फ़ोन 45 W तक चार्जिंग सपोर्ट करता है।"
+    ]
+  },
+  "redmi|redmi note 15 5g": {
+    "source": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+    "included": [
+      [
+        "45 W adapter and USB-C cable",
+        "45 W अडैप्टर और USB-C केबल"
+      ],
+      [
+        "Protective case, SIM tool, quick start guide and warranty card",
+        "सुरक्षा कवर, SIM पिन, क्विक गाइड और वारंटी कार्ड"
+      ]
+    ]
+  },
+  "xiaomi redmi|redmi note 15": {
+    "source": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+    "included": [
+      [
+        "45 W adapter and USB-C cable",
+        "45 W अडैप्टर और USB-C केबल"
+      ],
+      [
+        "Protective case, SIM tool, quick start guide and warranty card",
+        "सुरक्षा कवर, SIM पिन, क्विक गाइड और वारंटी कार्ड"
+      ]
+    ]
   }
 }
