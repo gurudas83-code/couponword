@@ -95,6 +95,21 @@ UNITS = {field: unit for field, unit in FILL_ROWS.values()} | {"rear_telephoto_m
 def _entries(card: dict, fills: dict, hi: bool) -> list[dict]:
     from python.phone_hindi_pages import SPEC_LABELS
     rows = {k: dict(v) for k, v in card["rows"].items()}
+    # The fact-page renderer does not use the separate buyer-box block. Surface
+    # these exact OEM pack notes from the shared manifest, only when absent.
+    pack_keys = {"realme|p4 pro", "realme|p4x", "redmi|redmi note 15 5g",
+                 "xiaomi redmi|redmi note 15"}.intersection(card.get("keys") or [])
+    if pack_keys and "in_box" not in rows:
+        from python.phone_box_protection import DATA
+        notes = json.loads(DATA.read_text("utf-8"))
+        selected = [notes[key] for key in sorted(pack_keys)]
+        if all(note == selected[0] for note in selected):
+            note = selected[0]
+            pieces = [item[int(hi)] for item in note["included"]]
+            if note.get("fit_note"):
+                pieces.append(note["fit_note"][int(hi)])
+            rows["in_box"] = {"value": "; ".join(pieces), "source_url": note["source"],
+                              "label": "बॉक्स में क्या है" if hi else "In the box"}
     for short, item in fills.items():
         field = FILL_ROWS[short][0]
         rows.setdefault(field, {"value": item["value"], "source_url": item["source"]})

@@ -17,10 +17,10 @@ from xml.etree import ElementTree as ET
 
 from python.charger_box_page import _file, _table
 from python.indexed_route_prices import CANDIDATES, seen_on
-from python.phone_detail_prices import load as detail_prices
+from python.phone_detail_prices import load as detail_prices, checked_for
 from python.phone_fact_pages import NS, SITE, _shell, day, host, rupees
 from python.phone_guides import _BUDGET_PUBLIC_CHECKS
-from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKED, CHECKS, checked_on, recheck_of
+from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKS, checked_on, recheck_of
 from python.product_launch_prices import load_prices
 from python.under_30k_picks import checked
 
@@ -75,7 +75,7 @@ def rows() -> list[dict]:
     phone = launches["iPhone 17"]
     store, _variant, price, url = detail_prices()["phones"]["apple-iphone-17"][0]
     out.append({"name": "Apple iPhone 17", "memory": "256 GB", "year": 2025, "launch": phone["variants"][0]["inr"], "launch_url": phone["source"],
-                "now": price, "store": store, "now_url": url, "date": CHECKED})
+                "now": price, "store": store, "now_url": url, "date": checked_for(detail_prices(), "apple-iphone-17")})
     return sorted(out, key=lambda r: r["launch"] - r["now"])
 
 

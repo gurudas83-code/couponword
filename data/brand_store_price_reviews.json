@@ -1,6 +1,6 @@
 {
   "apple|iphone 16": {
-    "checked_on": "2026-12-06",
+    "checked_on": "2027-01-01",
     "link_kind": "brand_store",
     "price_inr": 89900,
     "source_url": "https://www.apple.com/in/shop/buy-iphone/iphone-16/6.1%22-display-128gb-black",
@@ -8,7 +8,7 @@
     "variant": "128 GB · Black"
   },
   "apple|iphone 17": {
-    "checked_on": "2026-12-06",
+    "checked_on": "2027-01-01",
     "link_kind": "brand_store",
     "price_inr": 99900,
     "source_url": "https://www.apple.com/in/shop/buy-iphone/iphone-17/6.3%22-display-256gb-mist-blue",
@@ -16,7 +16,7 @@
     "variant": "256 GB · Mist Blue"
   },
   "apple|iphone air": {
-    "checked_on": "2026-12-06",
+    "checked_on": "2027-01-01",
     "link_kind": "brand_store",
     "price_inr": 149900,
     "source_url": "https://www.apple.com/in/shop/buy-iphone/iphone-air/6.5%22-display-256gb-space-black",

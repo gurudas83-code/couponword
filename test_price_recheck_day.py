@@ -5,7 +5,7 @@ from pathlib import Path
 
 from python import budget_picks, unread_answers_design as design
 from python.phone_guides import reopened
-from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKS, SOLD_OUT, recheck_of, sold_line
+from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKS, SOLD_OUT, recheck_of, sold_line, listing_price
 
 KNOWN = Path(__file__).resolve().parent / "public/data/assistant_knowledge.json"
 
@@ -41,6 +41,17 @@ class PriceRecheckDay(unittest.TestCase):
         self.assertEqual(recheck_of(history["id"]), (history["seen"][day], day))
         exact = DIRECT_RECHECKS["samsung-galaxy-f16-5g"]
         self.assertEqual((exact[1], exact[3]), (history["seen"][day], day))
+
+    def test_january_observations_display_correct_month_and_variant(self):
+        price = listing_price("page|moto-g37-power", catalogue=True)
+        self.assertIn("₹23,999", price)
+        self.assertIn("4 GB RAM / 128 GB", price)
+        self.assertIn("PANTONE Capri", price)
+        self.assertIn('<time datetime="2027-01-01">1 Jan 2027</time>', price)
+        self.assertNotIn("₹21,999", price)
+        for key in ("poco|m7 pro", "page|redmi-a7-pro-5g", "lava|bold n2 5g", "samsung|galaxy f16 5g"):
+            with self.subTest(key=key):
+                self.assertIn('<time datetime="2027-01-01">1 Jan 2027</time>', listing_price(key, catalogue=True))
 
     @unittest.skipUnless(KNOWN.is_file(), "build public/ first")
     def test_no_older_amount_survives_for_a_sold_out_phone(self):
