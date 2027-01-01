@@ -726,7 +726,7 @@ def render_upcoming_pamphlet(model, launched):
         price = f'<a href="{esc(page)}">See the dated India price</a>'
         full = f'<a class="uc-btn" href="{esc(page)}">Open the full {esc(name)} page</a>'
     else:
-        price, full = PRICE_PENDING, ""
+        price, full = ("See dated launch sources below" if launched else PRICE_PENDING), ""
     return (
         f'<dialog class="uc-pamphlet" id="details-{anchor}" aria-labelledby="details-{anchor}-title">'
         f'<a class="uc-close" href="#upcoming-{anchor}" data-uc-close aria-label="Close {esc(name)} details">✕</a>'

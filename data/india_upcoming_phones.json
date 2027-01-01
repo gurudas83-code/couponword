@@ -1,6 +1,6 @@
 {
-  "reviewed_on": "2026-12-31",
-  "rules": "List a phone only when its manufacturer has confirmed an India launch. 'confirmed' holds only details the manufacturer has confirmed for India. 'global_specs' holds the manufacturer's own published specs for the already-launched global or China model, always labelled as such, because the India model can differ. Price and stock stay 'To be provided soon' until the India launch and a matching in-stock listing are verified. Never add prices, rumours or tipped dates.",
+  "reviewed_on": "2027-01-01",
+  "rules": "List a phone only when its manufacturer has confirmed an India launch. 'confirmed' holds only details the manufacturer has confirmed for India. 'global_specs' holds the manufacturer's own published specs for the already-launched global or China model, always labelled as such, because the India model can differ. Price and stock stay 'To be provided soon' until the India launch and a matching in-stock listing are verified. Never add unannounced India prices, rumours or tipped dates. An explicitly dated exact-variant overseas OEM store observation may appear only under its separate market context; never use it as an India price or stock claim.",
   "news_rules": "Launch news and leaks, shown in their own section and always labelled 'not confirmed'. One short item per phone: phone, kind (Leak, Teaser or Report), text, source (outlet, page), published (the report's date). Only what a named outlet's page says, opened on the day it is added. No price, no buy link, no specification as a fact. Say so when reports disagree. An item leaves by itself after 45 days, or once the phone joins 'models' with a maker-confirmed India launch.",
   "news": [
     {
@@ -123,7 +123,7 @@
       "launch_date": "2026-12-28",
       "launch_label": "India launch 28 Dec 2026",
       "launch_window": "28 Dec 2026",
-      "summary": "A Nothing phone with a 6.67-inch 120 Hz screen, a 50 MP main camera and a 5200 mAh battery. It launched in India on 28 December 2026.",
+      "summary": "A Nothing phone with a 6.67-inch 120 Hz screen, a 50 MP main camera and a 5200 mAh battery. It was announced in India on 28 December 2026; FoneArena reports sales start on 8 January 2027, distinct from the announcement date.",
       "confirmed": [
         ["Launch date", "28 Dec 2026"],
         ["Processor", "MediaTek Dimensity 6300"],
@@ -134,15 +134,19 @@
         ["Charging", "18 W wired"],
         ["Water and dust rating", "IP52"],
         ["India RAM / storage options", "4 GB + 128 GB"],
-        ["Colours", "White, Black, Blue"]
+        ["Colours", "White, Black, Blue"],
+        ["Software support", "2 years of Android updates and 4 years of security patches from first availability"],
+        ["Box contents", "USB-C cable, case and applied screen protector; wall adapter not listed"],
+        ["Storage expansion", "Up to 2 TB microSD; shared with second SIM slot"]
       ],
-      "pending": "This phone now has its own page on this site, with the India launch price and full specifications. Search for Nothing Phone (4c).",
+      "pending": "Search Coupon World for Nothing Phone (4c) to see the reported India launch price for 4 GB + 128 GB. The announced first sale is not proof of current stock. The official box list omits a wall adapter.",
       "unknown": [],
       "sources": [
         ["Nothing India Phone (4c) product page (official)", "https://in.nothing.tech/products/phone-4c?Color=Blue"],
         ["Nothing India teaser with the launch date and design (report)", "https://www.91mobiles.com/hub/nothing-phone-4c-india-launch-december-28/"],
         ["Nothing India teaser wording, colour and cameras (report)", "https://www.businesstoday.in/technology/news/story/nothing-phone-4c-india-launch-confirmed-for-december-28-first-look-reveals-a-new-design-575562-2026-12-24"],
-        ["Nothing India launch confirmation (report)", "https://9to5google.com/2026/12/24/nothing-phone-4c-official-teaser-date/"]
+        ["Nothing India launch confirmation (report)", "https://9to5google.com/2026/12/24/nothing-phone-4c-official-teaser-date/"],
+        ["India launch price and first sale (report, 28 Dec 2026)", "https://www.fonearena.com/blog/499412/nothing-phone-4c-price-india-specifications.html"]
       ]
     },
     {
@@ -199,7 +203,7 @@
       "launch_label": "India launch 7 Jan 2027",
       "launch_window": "7 Jan 2027",
       "segment": "Upper mid-range",
-      "summary": "A smaller, lower-priced iQOO 16 sibling with a 3x periscope camera. It launches in India alongside the iQOO 16 on 7 January 2027.",
+      "summary": "A compact iQOO 16 sibling with a 3x periscope camera. It launches in India alongside the iQOO 16 on 7 January 2027; compare the final India variants before choosing.",
       "confirmed": [
         ["Launch date", "7 Jan 2027"],
         ["Processor", "Snapdragon 8s Gen 4"],
@@ -212,13 +216,27 @@
         ["Colours", "Vector, Sigma"],
         ["Where to buy", "Amazon India"]
       ],
-      "pending": "iQOO India's page does not state the screen size, charging speed, memory options or price yet.",
+      "global_specs": {
+        "label": "Malaysia model, as published by iQOO",
+        "source": ["iQOO Malaysia 16s specifications", "https://www.iqoo.com/my/products/param/iqoo-16s"],
+        "rows": [
+          ["Display", "6.59-inch AMOLED, 2750 × 1260, up to 144 Hz"],
+          ["Charging", "90 W wired; charger listed in Malaysia box"],
+          ["Front camera", "32 MP"],
+          ["Durability", "IP68 / IP69"],
+          ["Memory", "8 GB + 256 GB or 12 GB + 256 GB; no microSD"],
+          ["Malaysia store price (1 Jan 2027)", "MYR 2,999 promotional listing; 8 GB + 256 GB Shadow Black, struck-through MYR 3,199. Not an India price, launch price, or delivery quote."]
+        ]
+      },
+      "pending": "The India screen size, charging speed, memory choices and price still need India confirmation. Some Malaysia software features require 12 GB physical RAM; verify India variant features rather than assuming the cheaper model includes them.",
       "unknown": ["Display size and refresh rate", "Charging speed", "India RAM / storage options", "Water and dust rating", "India price"],
       "sources": [
         ["iQOO India iQOO 16s page (official)", "https://shop.iqoo.com/in/sp/iqoo16s"],
         ["iQOO India head sets 7 January launch for iQOO 16 and 16s (report)", "https://gadgets.beebom.com/news/iqoo-16-and-iqoo-16s-india-launch-date-revealed"],
         ["iQOO India CEO confirms iQOO 16s (report)", "https://gadgets.beebom.com/news/iqoo-16s-india-launch-confirmed"],
-        ["iQOO 16 and 16s India cameras, battery and software (report)", "https://theopenpress.in/article/iqoo-16-india-launch-january-7-triple-50mp-camera-8100mah-battery"]
+        ["iQOO 16 and 16s India cameras, battery and software (report)", "https://theopenpress.in/article/iqoo-16-india-launch-january-7-triple-50mp-camera-8100mah-battery"],
+        ["iQOO Malaysia product and memory-dependent features (official)", "https://www.iqoo.com/my/products/iqoo-16s"],
+        ["vivo Malaysia exact 8 GB + 256 GB Shadow Black store listing (official)", "https://shop.vivo.com/my/product/2788?skuId=9804"]
       ]
     },
     {
@@ -328,7 +346,7 @@
         ["Software", "ColorOS 17, shown for the Reno17 Series"],
         ["Pre-booking", "Open on the OPPO India store and Amazon"]
       ],
-      "pending": "OPPO India's pages we read do not state the processor, screen, battery or memory options yet.",
+      "pending": "The processor, screen, battery, memory options and phone price remain unannounced. OPPO Store terms checked 1 Jan: the separate INR 9 privilege pack is not the phone price. The INR 2,000 exchange coupon and 12-month extended warranty require an eligible phone purchase; the Bubble gift is limited to 500 units. Coupon redemption runs from launch day at noon through 17 January 2027; unused packs are eligible for refund under the terms. Check eligibility before paying.",
       "unknown": ["Processor", "Display", "Battery and charging", "India RAM / storage options", "India price"],
       "sources": [
         ["OPPO India homepage, Reno17 Series launch date (official)", "https://www.oppo.com/in/"],
@@ -356,7 +374,7 @@
         ["Shown for the Reno17 Series", "4K 60 fps HDR video and ColorOS 17; OPPO has not said whether both phones have them"],
         ["Pre-booking", "Open for the Reno17 Series on the OPPO India store and Amazon"]
       ],
-      "pending": "OPPO India's pages we read do not state the processor, screen, battery or memory options yet.",
+      "pending": "The processor, screen, battery, memory options and phone price remain unannounced. OPPO Store terms checked 1 Jan: the separate INR 9 privilege pack is not the phone price. The INR 2,000 exchange coupon and 12-month extended warranty require an eligible phone purchase; the Bubble gift is limited to 500 units. Coupon redemption runs from launch day at noon through 17 January 2027; unused packs are eligible for refund under the terms. Check eligibility before paying.",
       "unknown": ["Water and dust rating for this model", "Processor", "Display", "Battery and charging", "India RAM / storage options", "India price"],
       "sources": [
         ["OPPO India homepage, Reno17 Series launch date (official)", "https://www.oppo.com/in/"],
@@ -430,21 +448,22 @@
       "brand": "realme",
       "launch_label": "India launch date not announced yet",
       "launch_window": "Date not announced",
-      "summary": "realme's first Ultra phone in its number series, with a cooling fan built in. realme India has shown the design and lists the phone on its website, but has not announced the launch date yet.",
+      "summary": "realme's first Ultra phone in its number series, with active cooling teased. realme India has shown the design and lists the phone on its website, but has not announced the launch date yet.",
       "confirmed": [
         ["India launch", "Confirmed; date not announced"],
         ["Colours", "Ultra Red, Ultra Silver"],
-        ["Cooling", "Built-in fan"],
+        ["Cooling", "Active cooling teased; fan location and included accessories need final confirmation"],
         ["Frame", "Metal"],
         ["Gaming", "Up to 185 fps, as claimed by realme"]
       ],
-      "pending": "realme India has not published the launch date, processor, cameras, battery or memory options yet.",
-      "unknown": ["India launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "pending": "realme India has not published the exact launch date, processor, cameras, battery or memory options yet. Reports differ on whether the fan is part of the handset or a cooling case; check the India box list at launch.",
+      "unknown": ["India launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "Cooling fan placement and box contents", "India price"],
       "sources": [
         ["realme India 17 Ultra coming soon page (official)", "https://event.realme.com/in/realme-17-ultra-new-launch"],
         ["realme India website, New Launch menu (official)", "https://www.realme.com/in/"],
         ["realme 17 Ultra India design teaser (report)", "https://www.fonearena.com/blog/498786/realme-17-ultra-active-cooling-fan-design-teaser-india.html"],
-        ["realme 17 Ultra India launch confirmed (report)", "https://www.91mobiles.com/hub/realme-17-ultra-india-launch-confirmed/"]
+        ["realme 17 Ultra India launch confirmed (report)", "https://www.91mobiles.com/hub/realme-17-ultra-india-launch-confirmed/"],
+        ["Later cooling accessory and sale-date report (not official)", "https://www.91mobiles.com/hub/realme-17-ultra-india-sale-date-realme-17-c200x-5g-leak/"]
       ]
     },
     {
