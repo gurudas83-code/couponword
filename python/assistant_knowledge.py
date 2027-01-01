@@ -266,6 +266,29 @@ def guide_questions(output: Path, conflicts: list | None = None) -> dict:
     return general
 
 
+def adapter_records(output: Path) -> dict:
+    """Read only the pack facts printed beside the same model on both guides."""
+    def records(route):
+        result = {}
+        for tag, url in re.findall(r'(<span id="box-[^>]+>)\s*<a href="([^"]+)"', page(output, route)):
+            attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
+            state = attrs.get("data-box-state")
+            if state not in ("yes", "no", "unlisted"):
+                continue
+            jump = attrs["id"]
+            watts = attrs.get("data-box-watts", "") if state == "yes" else ""
+            limit = attrs.get("data-box-limit", "")
+            key = url[3:] if url.startswith("/hi/") else url
+            if key in result or not re.fullmatch(r"box-[a-z0-9-]+", jump):
+                raise ValueError(f"Ambiguous charger-guide entry: {key}")
+            result[key] = {"state": state, "jump": jump, "watts": watts, "limit": limit}
+        return result
+    packs = records("/guides/charger-in-box/")
+    if not packs or packs != records("/hi/guides/charger-in-box/"):
+        raise ValueError("Check charger guide model, inclusion and wattage in both languages")
+    return packs
+
+
 def refresh_guides(output: Path) -> dict:
     """Phone data feeds the page builders. Re-read FAQs only after they finish."""
     from datetime import date
@@ -274,7 +297,10 @@ def refresh_guides(output: Path) -> dict:
     target = output / ROUTE
     knowledge = json.loads(target.read_text(encoding="utf-8"))
     today = date.today()
+    packs = adapter_records(output)
     for phone in knowledge["phones"]:
+        if phone["u"] in packs:
+            phone["pack"] = packs[phone["u"]]
         if phone.get("p"):
             phone["budgetOk"] = recent_quote(phone, today)
     conflicts = []

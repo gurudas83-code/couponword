@@ -38,7 +38,8 @@
   }
   var ENGLISH = /(^| )(what|which|how|why|does|is|are|the|with|for|under|best|can|should|do|i|tell|explain|difference|between|good|will|any|have|has|much|many|it|this|my|a|on|of|in)( |$)/;
   function isHindi(value, fallback) {
-    var raw = String(value || ""), words = " " + raw.toLowerCase().replace(/[^a-z0-9 ]+/g, " ") + " ";
+    // The model suffix in “iPhone SE 2022” is not a Hindi postposition.
+    var raw = String(value || "").replace(/\biphone se (?=2022\b|3\b)/ig, "iphone "), words = " " + raw.toLowerCase().replace(/[^a-z0-9 ]+/g, " ") + " ";
     if (fallback !== undefined && !/[\u0900-\u097f]/.test(raw) && !QUESTION_WORDS.test(words) && !ENGLISH.test(words)) return fallback;
     return /[\u0900-\u097f]/.test(raw) || QUESTION_WORDS.test(" " + raw.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ") + " ");
   }
@@ -559,6 +560,51 @@
       ip68: ["धूल से पूरा बचाव और 1 मीटर से ज़्यादा गहरे पानी में डूबने की जाँच; गहराई और समय कंपनी बताती है।", "full dust protection and immersion deeper than 1 metre; the maker states depth and time."],
       ip69: ["धूल से पूरा बचाव और पास से तेज़ गर्म पानी की धार। यह डूबने की जाँच नहीं है, इसलिए IP69 अकेला IP68 की जगह नहीं लेता।", "full dust protection and close, hot, high-pressure jets. It is not an immersion test, so IP69 alone does not replace IP68."]
     };
+    // Keep every part of the model name. Short names are safe only when unique
+    // across the whole catalogue, including phones without a checked pack.
+    var fullNames = Object.create(null), packNames = Object.create(null);
+    function modelKey(value) {
+      return fold(value).replace(/\+/g, " plus ").replace(/[^a-z0-9\u0900-\u0963]+/g, " ").trim();
+    }
+    function registerPackName(name, x) {
+      if (!name) return;
+      packNames[name] = name in packNames && packNames[name] !== x ? null : x;
+    }
+    phones.forEach(function (x) {
+      var name = modelKey(x.row.n), brand = modelKey(x.row.b);
+      fullNames[name] = name in fullNames ? null : x;
+      var options = [name];
+      if (brand && name.indexOf(brand + " ") === 0) options.push(name.slice(brand.length + 1));
+      if (name.indexOf("samsung galaxy ") === 0) options.push(name.slice("samsung galaxy ".length));
+      options.forEach(function (v) {
+        registerPackName(v, x);
+        if (/ 5g$/.test(v)) registerPackName(v.slice(0, -3), x);
+      });
+    });
+
+    function chargerPack(raw, hi) {
+      var t = " " + modelKey(raw) + " ";
+      if (!/ (?:charger|adapter|adaptor|charjar|चार्जर|एडाप्टर|अडैप्टर|एडॉप्टर) /.test(t) ||
+          !/ (?:box|boxed|included|include|includes|comes? with|bundled|dabbe|dibb[eay]|saath|sath|साथ|डिब्बे|डब्बे|बॉक्स|पैक) /.test(t)) return null;
+      if (/ (?:vs|or|aur|या|और|compatible|instead|replacement|warranty|खरीदें|fake) /.test(t)) return null;
+      var name = t.trim().replace(/^(?:(?:does|do|is|the|a|an|kya|क्या|with|in|which|what|come|comes|charger|adapter|included|box|में) )+/, "");
+      name = name.replace(/ (?:के|का|साथ|में|को|पर|डिब्बे|बॉक्स|चार्जर|अडैप्टर|एडाप्टर|ke|ka|me|mein|mai|main|box|come|comes|include|includes|with|in|charger|adapter|adaptor|does|has|is|pack|संग|की|फोन|क्या|kya|sath|saath)(?: |$).*$/, "");
+      var x = name in fullNames ? fullNames[name] : packNames[name], p = x && x.row.pack;
+      if (!p) return null;
+      var yes = p.state === "yes", no = p.state === "no";
+      var line = hi ? (yes ? "जाँचे गए भारतीय पैक में चार्जर मिलता है।" : no ? "जाँचे गए भारतीय पैक में चार्जर नहीं मिलता।" :
+        "बॉक्स की सूची से चार्जर की पुष्टि नहीं हुई। सिर्फ़ केबल लिखी हो तो अडैप्टर शामिल मत मानें।") :
+        (yes ? "The Indian pack we checked includes a charger." : no ? "The Indian pack we checked excludes the charger." :
+        "The box list does not confirm a charger. A cable alone does not establish that an adapter is included.");
+      var notes = [x.row.n + " — " + line];
+      if (yes) notes.push(p.watts ? (hi ? "साथ मिले अडैप्टर की रेटिंग " + p.watts + " W है।" : "Supplied adapter rating is " + p.watts + " W.") :
+        (hi ? "साथ मिले चार्जर की वॉट रेटिंग की पुष्टि नहीं हुई।" : "The supplied adapter wattage is unconfirmed."));
+      if (p.limit) notes.push(hi ? "फ़ोन की वायर्ड चार्जिंग सीमा " + p.limit + " W है।" : "The phone supports wired charging up to " + p.limit + " W.");
+      notes.push(hi ? "खरीदने से पहले विक्रेता की बॉक्स लिस्ट और वेरिएंट मिलाएँ।" : "Confirm the exact variant and seller's box list before paying.");
+      return {kind: "guide", paragraphs: notes, cards: [], products: [x], links: [
+        {label: hi ? "पैक और स्रोत जाँचें" : "Check pack and source", url: (hi ? "/hi" : "") + "/guides/charger-in-box/#" + p.jump}, link(x.row, hi)]};
+    }
+
     function tvSize(q, hi) {
       var sizing = knowledge.tvSizing;
       var raw = fold(q.raw).replace(/′′/g, '"'), t = q.text;
@@ -756,6 +802,7 @@
       var site = siteAliases.filter(function (a) { return text.indexOf(a[0]) >= 0; })[0];
       if (site && !(site[1].id === "price_live" && named(q, phones).length)) return done({kind: "site", paragraphs: [hi ? site[1].hi : site[1].en], cards: [], links: [{label: hi ? "Coupon World के बारे में" : "About Coupon World", url: site[1].u}], products: []});
 
+      var pack = chargerPack(raw, hi); if (pack) return done(pack);
       var size = tvSize(q, hi); if (size) return done(size);
 
       // A capacity alone cannot predict runtime. Do not turn hours into a phone filter.
