@@ -956,7 +956,7 @@ def build(output: Path) -> Path:
     from python.priority_price_front import CSS as front_price_css
     print("Exact detail price rechecks:", len(publish_direct_rechecks(output, front_price_css)))
     from python.search_questions import publish as publish_search_questions
-    print("Most-searched questions answered:", publish_search_questions(output))
+    print("Buyer questions answered:", publish_search_questions(output))
     from python.query_sections import publish as publish_query_sections
     print("Search questions answered on indexed pages:", publish_query_sections(output))
     from python.main_pages import publish as publish_main_pages
@@ -1003,6 +1003,10 @@ def build(output: Path) -> Path:
     # The guide pages in the same tap-to-open boxes as the TV pages.
     from python.box_pages import publish as publish_box_pages
     print("Guide pages in boxes:", publish_box_pages(output))
+    from python.hub_questions import add_ask_forms
+    print("Buyer pages with a question box:", add_ask_forms(output))
+    from python.assistant_knowledge import refresh_guides
+    print("Assistant FAQs on finished pages:", refresh_guides(output))
     _write_discovery_release_manifest(output)
     _validate_public_content(output)
     return output

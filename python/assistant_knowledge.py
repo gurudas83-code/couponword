@@ -21,7 +21,8 @@ ROUTE = "data/assistant_knowledge.json"
 MODE = "PUBLISHED_FACTS_ONLY_V1"
 CATALOGUES = ("mobile_research_catalogue", "india_sales_eight_research",
               "india_recent_manufacturer_research")
-DETAILS = re.compile(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", re.S)
+# An outer accordion can contain several FAQs. Only read the innermost answers.
+DETAILS = re.compile(r"<details\b[^>]*>\s*<summary\b[^>]*>((?:(?!</summary>).)*)</summary>((?:(?!<details\b).)*?)</details>", re.S)
 NOINDEX = re.compile(r'<meta[^>]+name="robots"[^>]+noindex', re.I)
 QUESTION = re.compile(r"(\?|？)\s*$")
 # Catalogue field -> short key used by the browser.
@@ -62,16 +63,16 @@ def _short(value: str, limit: int) -> str:
     return cut[:stop + 1] if stop > limit * .4 else cut.rsplit(" ", 1)[0] + "…"
 
 
-def questions(markup: str) -> list[list[str]]:
+def questions(markup: str, *, full=False) -> list[list[str]]:
     rows, seen = [], set()
     for question, answer in DETAILS.findall(markup):
         # A trailing link caption ("Motorola India tray specifications") is not part of the answer.
         answer = re.sub(r"([.।])\s*(?:<(?!a\b)[^>]*>\s*)*<a\b[^>]*href=\"https?://[^>]*>[^<]*</a>[.।\s]*((?:<[^>]*>\s*)*)$", r"\1", answer)
         q, a = text(question), text(answer)
-        if not QUESTION.search(q) or len(a) < 15 or q in seen or len(q) > 170:
+        if not QUESTION.search(q) or len(a) < 8 or q in seen or len(q) > 170:
             continue
         seen.add(q)
-        rows.append([q, _short(a, 420)])
+        rows.append([q, a if full else _short(a, 420)])
     return rows
 
 
@@ -217,6 +218,73 @@ def _news() -> list[dict]:
     return sorted(rows, key=lambda row: row["d"], reverse=True)
 
 
+def guide_rows(markup: str) -> list:
+    """Some buyer pages answer the heading in a lead paragraph instead of an FAQ."""
+    rows = questions(markup, full=True)
+    if not rows:
+        heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", markup, re.S)
+        lead = re.search(r'<p class="(?:cr-answer|answer-lead)">(.*?)</p>', markup, re.S)
+        if not lead:
+            lead = re.search(r'<section id="answer-quick"[^>]*>\s*<h2>[^<]*</h2>\s*<p>(.*?)</p>', markup, re.S)
+        if heading and lead and QUESTION.search(text(heading[1])):
+            rows.append([text(heading[1]), text(lead[1])])
+    # Only the explanatory paragraph belongs in a spoken answer. Skip the table.
+    for section in re.findall(r'<section id="(?:cwq-new|cwq-models)">(.*?)</section>', markup, re.S):
+        heading = re.search(r"<h2>(.*?)</h2>", section, re.S)
+        paragraph = re.search(r"<p>(.*?)</p>", section, re.S)
+        if heading and paragraph and QUESTION.search(text(heading[1])):
+            rows.append([text(heading[1]), text(paragraph[1])])
+    return rows
+
+
+def guide_questions(output: Path, conflicts: list | None = None) -> dict:
+    """Read only current, public answers. A question that needs page context
+    (e.g. 'Do these phones come with a charger?') cannot pick an arbitrary page.
+    """
+    patterns = ("index.html", "seo/*.html", "guides/index.html", "guides/*/index.html",
+                "answers/index.html", "answers/*/index.html", "compare/index.html",
+                "tvs/index.html", "tvs/how-to-choose/index.html", "tvs/*-inch/index.html",
+                "tvs/tv-size-calculator/index.html", "accessories/index.html",
+                "accessories/*/index.html", "accessories/earbuds-20/*/index.html")
+    general = {}
+    for prefix, bucket in (("", "qe"), ("hi/", "qh")):
+        by_question, ambiguous = {}, set()
+        for pattern in patterns:
+            for path in sorted(output.glob(prefix + pattern)):
+                markup = path.read_text(encoding="utf-8")
+                if NOINDEX.search(markup) or re.search(r'http-equiv=["\x27]refresh', markup, re.I):
+                    continue
+                url = "/" + path.relative_to(output).as_posix().removesuffix("index.html")
+                for q, a in guide_rows(markup):
+                    key = q.casefold().rstrip("?？").strip()
+                    if key in by_question and by_question[key][1] != a:
+                        ambiguous.add(key)
+                    by_question.setdefault(key, [q, a, url])
+        if conflicts is not None:
+            conflicts.extend(by_question[key][0] for key in sorted(ambiguous))
+        general[bucket] = [row for key, row in by_question.items() if key not in ambiguous]
+    return general
+
+
+def refresh_guides(output: Path) -> dict:
+    """Phone data feeds the page builders. Re-read FAQs only after they finish."""
+    from datetime import date
+    from python.search_questions import recent_quote
+    from python.tv_size_calculator import SIZES, SIZE_FACTOR
+    target = output / ROUTE
+    knowledge = json.loads(target.read_text(encoding="utf-8"))
+    today = date.today()
+    for phone in knowledge["phones"]:
+        if phone.get("p"):
+            phone["budgetOk"] = recent_quote(phone, today)
+    conflicts = []
+    knowledge["general"] = guide_questions(output, conflicts)
+    knowledge["clarify"] = conflicts
+    knowledge["tvSizing"] = {"sizes": SIZES, "factor": SIZE_FACTOR}
+    target.write_text(json.dumps(knowledge, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    return {k: len(rows) for k, rows in knowledge["general"].items()}
+
+
 def collect(output: Path) -> dict:
     data = output / "data"
     directory = json.loads((data / "phone_directory.json").read_text(encoding="utf-8"))["phones"]
@@ -325,23 +393,6 @@ def collect(output: Path) -> dict:
         if rows:
             buds.append({"n": name, "u": route, "s": rows, **_merge_questions(output, route)})
 
-    # General buying questions from guides, category hubs and answer pages.
-    general, seen = {"qe": [], "qh": []}, set()
-    globs = ("seo/*.html", "guides/*/index.html", "answers/*/index.html", "tvs/index.html",
-             "tvs/how-to-choose/index.html", "tvs/*-inch/index.html", "accessories/index.html")
-    for prefix, bucket in (("", "qe"), ("hi/", "qh")):
-        for pattern in globs:
-            for path in sorted(output.glob(prefix + pattern)):
-                markup = path.read_text(encoding="utf-8")
-                if not prefix and NOINDEX.search(markup):
-                    continue
-                url = "/" + path.relative_to(output).as_posix().removesuffix("index.html")
-                for q, a in questions(markup):
-                    if q in seen:
-                        continue
-                    seen.add(q)
-                    general[bucket].append([q, a, url])
-
     terms = []
     for term in glossary_entries():
         if not page(output, term["u"]):
@@ -355,7 +406,7 @@ def collect(output: Path) -> dict:
         "diff": [[a, b, hi, en] for (a, b), (hi, en) in DIFFERENCES.items()],
         "site": [{"id": i, "a": [x.strip().lower() for x in a.split(",")], "hi": hi, "en": en, "u": u}
                  for i, a, hi, en, u in SITE],
-        "general": general,
+        "general": guide_questions(output),
         "news": _news(),
     }
 

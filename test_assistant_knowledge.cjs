@@ -77,5 +77,54 @@ const visit = (u) => { const f = u.split("#")[0]; if (!fs.existsSync(path.join(r
 ["phones", "tvs", "buds", "terms"].forEach((g) => knowledge[g].forEach((r) => { visit(r.u); if (r.h) visit("/hi" + r.u); }));
 knowledge.site.forEach((s) => visit(s.u));
 ["/hi/tvs/tv-size-calculator/", "/tvs/tv-size-calculator/", "/tvs/how-to-choose/", "/accessories/earbuds-20/", "/hi/tvs/", "/phones/all/", "/hi/guides/smartphone-buying-guide/", "/hi/guides/earbuds-buying-guide/"].forEach(visit);
+// Match both language calculators, including the boundaries between panel sizes.
+for (const prefix of ["", "/hi"]) {
+  const html = fs.readFileSync(path.join(root, prefix, "tvs/tv-size-calculator/index.html"), "utf8");
+  const sizes = JSON.parse(html.match(/const sizes = (\[[^\]]+\])/)[1]);
+  const factor = Number(html.match(/const target = distanceIn \* ([.\d]+)/)[1]);
+  assert.deepEqual(knowledge.tvSizing, {sizes, factor});
+  for (let inches = 24; inches <= 480; inches++) {
+    const ft = Math.floor(inches / 12), extra = inches % 12;
+    const q = prefix ? ft + " फ़ुट " + (extra ? extra + " इंच " : "") + "पर कितने इंच का TV लें?" :
+      "What size TV for " + ft + " ft " + extra + " in?";
+    const size = sizes.filter(s => s <= inches * factor).pop() || sizes[0];
+    const reply = ask(q);
+    assert(words(reply).includes(size + (prefix ? " इंच" : "-inch")), q + " " + words(reply));
+    assert.equal(reply.links[0].url, prefix + "/tvs/tv-size-calculator/");
+  }
+}
+for (const q of ["६ फीट ६ इंच टीवी", "6.5 फीट टीवी", "6ft 6in TV", "6′6″ टीवी"]) {
+  assert.match(words(ask(q)), /48 इंच/, q);
+}
+for (const q of ["6 feet 12 inches TV", "6.5 feet 3 inches TV", "40 ft 1 inch TV", "8 ft wall TV size", "8 se 10 feet TV", "8 to 10 feet TV"]) {
+  assert.doesNotMatch(words(ask(q)), /\d+-inch TV|\d+ इंच से शुरुआत/, q);
+}
+assert.match(words(ask("6 फूट 6 इंच पर टीवी")), /48 इंच/);
+assert.match(words(ask("What size TV for 2 metres?")), /48-inch/);
+assert.match(words(ask("What size TV for 2.5m?")), /55-inch/);
+assert.match(words(ask("BGMI aur college ke liye kaunsa phone le")), /FPS/);
+assert.match(words(ask("8 feet 55 inch TV")), /55 इंच/);
+assert.match(words(ask("75 इंच TV की लंबाई-चौड़ाई कितनी होती है?")), /166.*93/);
+assert.match(words(ask("5000 mAh बैटरी कितने घंटे चलती है?")), /14 घंटे 48 मिनट.*19 घंटे 59 मिनट/);
+assert.match(words(ask("BGMI और कॉलेज, दोनों के लिए कौन सा लें?")), /FPS/);
+assert.match(words(ask("Are prices guaranteed?")), /dated/i);
+assert.match(words(ask("How long does a 7000mAh battery last?")), /capacity/i);
+assert.doesNotMatch(words(ask("6000 mAh कितने घंटे चलती है?")), /Galaxy A36/);
+const affordable = ask("5G phones with 5000 mAh under 20000");
+assert(affordable.cards.length > 0);
+for (const card of affordable.cards) {
+  const row = knowledge.phones.find(p => p.n === card.name);
+  assert(row.budgetOk && !row.o && row.p[0] < 20000 && /^5G/i.test(row.s.net), card.name);
+}
+assert.match(words(ask("EP-T2510N में केबल मिलती है?")), /EP-T2510N.*नहीं.*EP-T2510X.*USB-C/);
+assert.match(words(ask("Does the EP-T2510X come with a cable?")), /EP-T2510N without.*EP-T2510X with/);
+// The assistant must return the exact published answer and source, including new FAQs.
+for (const [q, a, url] of [...knowledge.general.qh, ...knowledge.general.qe]) {
+  const reply = ask(q);
+  assert.equal(words(reply), a, q);
+  assert.equal(reply.links[0].url, url, q);
+  visit(url);
+}
+for (const q of knowledge.clarify) assert.equal(ask(q).kind, "unknown", q);
 assert.deepEqual([...missing], []);
 console.log("PASS assistant knowledge:", knowledge.phones.length, "phones,", knowledge.tvs.length, "TVs,", knowledge.buds.length, "earbuds,", knowledge.terms.length, "terms");

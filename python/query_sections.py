@@ -314,7 +314,7 @@ def compare(pg):
         a, b = pg.phones.get(one), pg.phones.get(two)
         if a and b:
             blocks.append(f'<h3>{escape(one)} {pg.t("vs", "या")} {escape(two)}</h3><p>{pg.t(en, hindi)}</p>{facing(pg, a, b)}')
-    return (section("cwq-pairs", pg.t("Two phones people compare most: which one to buy", "लोग सबसे ज़्यादा इन दो फ़ोन में चुनते हैं: कौन सा लें"),
+    return (section("cwq-pairs", pg.t("Compare two phones side by side", "दो फ़ोन की खूबियाँ साथ में देखें"),
                     "".join(blocks) + f'<p><small>{pg.t("From makers’ specifications and dated store prices. We have not used these phones ourselves.", "कंपनी की जानकारी और तारीख़ वाले दाम से। हमने ये फ़ोन ख़ुद चलाकर नहीं देखे।")}</small></p>') if blocks else None,)
 
 
@@ -488,11 +488,11 @@ def genuine(pg):
                     + "<p>For 45 W you need both the adapter and a cable marked 5 A; with an ordinary 3 A cable the phone charges slower. For the 25 W adapter any good USB-C to USB-C cable will do.</p>"),
             section("cwq-models", "EP-T2510N or EP-T2510X: which one comes with a cable?",
                     table(("Code on the box", "What you get", "Colours"), (("EP-T2510N", "Adapter only, no cable", f'{out("https://www.samsung.com/in/mobile-accessories/25w-power-adapter-black-ep-t2510nbngin/", "Black")}, {out("https://www.samsung.com/in/mobile-accessories/25w-power-adapter-white-ep-t2510nwngin/", "White")}'),
-                                                                        ("EP-T2510X", f'Adapter with a USB-C cable, as {out("https://www.samsung.com/us/mobile-accessories/25w-pd-power-adapter-with-usb-c-cable-white-sku-ep-t2510xwegus/", "Samsung’s own page")} names it', "Check the listing")))
-                    + "<p>Samsung’s India pages we read list the N version. If a store sells the X version, check that the cable is named in the listing. Already have a USB-C to USB-C cable? Buy the N.</p>"),
+                                                                        ("EP-T2510X", f'Adapter with a USB-C to USB-C cable. {out("https://www.samsung.com/in/multistore/in_scb/pd.EP-T2510XBNGIN/", "Samsung India packaging contents")}', "Check the listing")))
+                    + "<p>Samsung India lists EP-T2510N without a cable and EP-T2510X with a USB-C to USB-C cable. Match the full code on the box to the store listing before paying.</p>"),
             section("cwq-25w-qa", "Samsung 25W charger: common questions",
-                    f"<ul><li><strong>How long does a full charge take?</strong> About 80 to 90 minutes for a 5,000 mAh Galaxy. In GSMArena’s tests on 25 W, the {out('https://www.gsmarena.com/samsung_galaxy_a16_5g-review-2758p3.php', 'Galaxy A16 5G')} took 1 hour 21 minutes and the {out('https://www.gsmarena.com/samsung_galaxy_a35-review-2682p3.php', 'Galaxy A35')} 1 hour 26 minutes.</li>"
-                    "<li><strong>Does a cable come in the box?</strong> Not with the EP-T2510N. You get the adapter and a leaflet.</li>"
+                    f"<ul><li><strong>How long does a full charge take?</strong> Time varies by model. In GSMArena’s tests on 25 W, the {out('https://www.gsmarena.com/samsung_galaxy_a16_5g-review-2758p3.php', 'Galaxy A16 5G')} took 1 hour 21 minutes and the {out('https://www.gsmarena.com/samsung_galaxy_a35-review-2682p3.php', 'Galaxy A35')} 1 hour 26 minutes.</li>"
+                    "<li><strong>Does a cable come in the box?</strong> EP-T2510N has just the adapter and leaflet. EP-T2510X also includes a USB-C to USB-C cable.</li>"
                     f"<li><strong>Will it charge an iPhone?</strong> Yes. {out('https://support.apple.com/en-in/102574', 'Apple')} says a USB-C adapter with USB Power Delivery and at least 18 W fast-charges an iPhone. An iPhone 14 or older needs a USB-C to Lightning cable.</li>"
                     "<li><strong>OnePlus, realme, OPPO or vivo phone?</strong> It will charge, but may not reach the speed the brand advertises. Use the brand’s own charger for that.</li></ul>"))
 

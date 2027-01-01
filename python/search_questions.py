@@ -1,4 +1,4 @@
-"""Put the questions people search most at the top of each page's answers.
+"""Show buyer questions with their provenance and any dated price checks.
 
 The questions come from Google's search suggestions for India and are kept in
 data/search_questions.json, in the order they were suggested. Search Console has
@@ -21,8 +21,8 @@ SOURCE = ROOT / "data/search_questions.json"
 MAX_PRICE_AGE = 30  # days
 STYLE = ('<style>#cw-asked{margin-block:1rem}#cw-asked details{border:1px solid #cbd8ea;border-radius:10px;margin:.5rem 0;padding:.65rem .8rem;background:#fff}'
          '#cw-asked summary{cursor:pointer;font-weight:700;color:#10294b}#cw-asked p{margin:.5rem 0 0;color:#203a5c}#cw-asked .cw-asked-from{font-size:.85rem;color:#52657f}#cw-asked .cw-asked-phones{display:flex;flex-wrap:wrap;gap:.5rem}#cw-asked .cw-asked-phones a{border:1px solid #cbd8ea;border-radius:10px;background:#fff;padding:.6rem .8rem;min-height:44px;box-sizing:border-box}</style>')
-TEXT = {False: ("Questions people search most", "From Google’s search suggestions in India, read on {}. The ones suggested first come first.", "Specifications on this page"),
-        True: ("लोग सबसे ज़्यादा क्या पूछते हैं", "Google के भारत वाले सर्च सुझावों से, {} को देखे गए। जो पहले सुझाए गए, वे पहले हैं।", "इसी पेज के स्पेसिफिकेशन")}
+TEXT = {False: ("Buyer questions", "Includes questions from Google India suggestions seen on {}. Suggestion order does not measure search volume.", "Specifications on this page"),
+        True: ("खरीदारों के सवाल", "इनमें {} को देखे गए Google के भारतीय सर्च सुझाव भी हैं। सुझावों के क्रम से खोज की संख्या पता नहीं चलती।", "इसी पेज के स्पेसिफिकेशन")}
 
 
 PHONES_HEAD = "Answers by phone model"
@@ -131,25 +131,31 @@ def _launch(row: dict, launch: dict, first: bool, hi: bool) -> list[list[str]]:
     return out
 
 
+def recent_quote(phone: dict, today: date) -> bool:
+    """Use the same dated offer rules in a guide and an assistant shortlist."""
+    price = phone.get("p")
+    return (bool(price) and not phone.get("o") and price[1] != "Amazon" and price[0] > 0
+            and 0 <= (today - date.fromisoformat(price[2])).days <= MAX_PRICE_AGE)
+
+
 def _budget(limit: int, rows: list[dict], today: date, hi: bool) -> list[list[str]]:
     """Budget questions answered from prices already recorded, with the day each was seen."""
-    def fresh(p):
-        price = p.get("p")
-        return price and price[1] != "Amazon" and price[0] <= limit and (today - date.fromisoformat(price[2])).days <= MAX_PRICE_AGE
-    pool = [p for p in rows if fresh(p) and (p.get("s") or {}).get("net", "5G") == "5G" and "5G" in p["n"] + str(p["s"].get("net", ""))]
+    pool = [p for p in rows if recent_quote(p, today) and p["p"][0] < limit
+            and re.match(r"5G\b", (p.get("s") or {}).get("net") or "")]
     show = lambda found: "; ".join(f'{p["n"]} ({rupees(p["p"][0])}, {day(p["p"][2], hi)})' for p in found)
     money, out = rupees(limit), []
-    steady = sorted((p for p in pool if p["s"].get("ois") == "YES"), key=lambda p: -p["p"][0])[:4]
+    steady = sorted((p for p in pool if p["s"].get("ois") == "YES"), key=lambda p: (p["p"][0], p["n"]))[:4]
     big = sorted((p for p in pool if p["s"].get("mah")), key=lambda p: (-p["s"]["mah"], p["p"][0]))[:3]
-    roomy = sorted((p for p in pool if re.search(r"\b(8|12) ?GB\b.*\b256 ?GB\b", p["p"][3] or "")), key=lambda p: p["p"][0])[:4]
-    tail = "दाम देखने की तारीख़ साथ है; स्टॉक दुकान पर जाँचें।" if hi else "Each price has the day we saw it; check stock at the store."
+    roomy = sorted((p for p in pool if re.search(r"\b8 ?GB\b.*\b256 ?GB\b", p["p"][3] or "")), key=lambda p: p["p"][0])[:4]
+    tail = "दाम दी गई तारीख़ के हैं। दुकान पर वेरिएंट, दाम और स्टॉक जाँचें।" if hi else "Prices are dated. Check the variant, price and stock at the store."
     if len(steady) > 1:
         out.append([f"{money} तक सबसे अच्छा कैमरा किस 5G फ़ोन में है?" if hi else f"Which 5G phone under {money} has the best camera?",
-                    ("पहले OIS वाला मुख्य कैमरा देखें, उससे कम रोशनी में फ़ोटो कम हिलती है। हमारी लिस्ट में: " if hi else "Start with a main camera that has OIS, which reduces blur in low light. On our list: ") + show(steady) + f". {tail}", ""])
+                    ("सिर्फ़ OIS से सबसे अच्छा कैमरा तय नहीं होता। यह हाथ हिलने से होने वाला धुंधलापन घटाता है। एक जैसी रोशनी में ली गई तस्वीरें मिलाएँ। OIS वाले विकल्प कम दाम से शुरू हैं। " if hi else
+                     "OIS reduces blur from hand shake. It cannot identify the best camera by itself. Compare sample photos in similar light. These OIS options start at the lowest recorded price. ") + show(steady) + f". {tail}", ""])
     if len(big) > 1:
         out.append([f"{money} तक सबसे बड़ी बैटरी किस फ़ोन में है?" if hi else f"Which phone under {money} has the biggest battery?",
-                    ("सबसे ज़्यादा mAh वाले: " if hi else "The highest capacities we list: ") + "; ".join(f'{p["n"]}, {p["s"]["mah"]:,} mAh ({rupees(p["p"][0])}, {day(p["p"][2], hi)})' for p in big) + f". {tail}", ""])
-    if len(roomy) > 1:
+                    ("इस बजट में दर्ज 5G फ़ोन की बैटरी क्षमता के हिसाब से ये आगे हैं। चलने का समय इस्तेमाल पर निर्भर है। " if hi else "These 5G phones lead our budget list by capacity. Hours of use depend on your workload. ") + "; ".join(f'{p["n"]}, {p["s"]["mah"]:,} mAh ({rupees(p["p"][0])}, {day(p["p"][2], hi)})' for p in big) + f". {tail}", ""])
+    if roomy:
         out.append([f"{money} तक 8 GB RAM और 256 GB वाला फ़ोन कौन सा है?" if hi else f"Which phones under {money} have 8 GB RAM and 256 GB storage?",
                     ("इन दामों पर यह वेरिएंट दिखा: " if hi else "We saw this version at these prices: ") + show(roomy) + f". {tail}", ""])
     return out
@@ -160,6 +166,9 @@ def _section(items, seen: str, hi: bool, phone: bool, links: str = "", home: str
     if suggestion_only:
         head = "Questions from Google suggestions"
         note = "India search suggestions observed on {}. These are not measured search volumes."
+    if items and not phone and all(not url for _, _, url in items):
+        note = ("दर्ज स्पेसिफिकेशन और तारीख़ वाले दाम के आधार पर।" if hi else
+                "Based on recorded specifications and dated prices.")
     if not items:
         head = PHONES_HEAD
     rows = []

@@ -20,8 +20,10 @@ from python.query_sections import Page, chip, chip_rank, file_of, spec, text, tv
 SEEN = "2026-12-28"
 STYLE = ('<style>.hubq{margin:28px 0;color:#142d42;line-height:1.6}.hubq>h2{font-size:1.28rem;line-height:1.3;margin:0 0 .4rem;color:#10283f}.hubq details{border:1px solid #cbd8ea;border-radius:10px;margin:.5rem 0;padding:.65rem .8rem;background:#fff}'
          '.hubq summary{cursor:pointer;font-weight:700;color:#10294b}.hubq details p{margin:.5rem 0 0;color:#203a5c}.hubq a{color:#0b5a8a}.hubq small{color:#465a6d;font-size:.84rem}.hubq .hubq-from{font-size:.88rem;color:#465a6d;margin:0 0 .6rem}'
-         '.hubq-ask{margin-top:1rem;padding:14px;border:1px solid #b9cbdc;border-radius:12px;background:#eaf1f8}.hubq-ask label{display:block;font-weight:700;margin-bottom:.4rem;color:#10283f}.hubq-ask div{display:flex;gap:8px}'
-         '.hubq-ask input{flex:1;min-width:0;min-height:44px;padding:0 .7rem;border:1px solid #6d8498;border-radius:8px;font:inherit;background:#fff;color:#142d42}.hubq-ask button{min-height:44px;padding:0 1rem;border:0;border-radius:8px;background:#0b5a4c;color:#fff;font:inherit;font-weight:700}.hubq-ask p{margin:.5rem 0 0}</style>')
+         '</style>')
+ASK_STYLE = ('<style>.hubq-ask{box-sizing:border-box;max-width:48rem;margin:1rem auto;color:#142d42;line-height:1.5;grid-column:1/-1;padding:14px;border:1px solid #b9cbdc;border-radius:12px;background:#eaf1f8}.hubq-ask label{display:block;font-weight:700;margin-bottom:.4rem;color:#10283f}.hubq-ask div{display:flex;gap:8px}'
+         '.hubq-ask input{flex:1;min-width:0;min-height:44px;padding:0 .7rem;border:1px solid #6d8498;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#142d42}.hubq-ask button{min-height:44px;padding:0 1rem;border:0;border-radius:8px;background:#0b5a4c;color:#fff;font:inherit;font-weight:700}.hubq-ask p{margin:.5rem 0 0}</style>')
+STYLE += ASK_STYLE
 
 
 def wireless(p) -> bool:
@@ -59,8 +61,8 @@ def budget(pg: Page, cap: int, best: str, why: str) -> list[tuple[str, str]]:
     fits = phone and pg.fresh(phone) and phone["p"][0] < cap
     by_chip = lambda p: (chip_rank(p), p["p"][0])
     rows = [(f"Which phone is best under {money}?", f"For most people, {pg.row(phone)}. {why} The best one for you depends on what you need most; the table above sorts them by need.") if fits else None,
-            (f"Which phone under {money} has the best camera?", have(pg, cap, lambda p: text(p, "ois") == "YES", "Start with OIS, which keeps low-light photos sharper. These have it:", "None on our list has OIS at this price.", lambda p: f'{spec(p, "main"):.0f} MP' if spec(p, "main") else "")
-             + " More megapixels alone do not mean better photos. We have not compared photos ourselves."),
+            (f"Which phone under {money} has the best camera?", have(pg, cap, lambda p: text(p, "ois") == "YES", "OIS helps reduce blur from shaky hands. Options by price, lowest first.", "We found no confirmed OIS option at this price.", key=lambda p: p["p"][0])
+             + " Compare photos taken in similar light. We have not tested these cameras ourselves."),
             (f"Which phone under {money} has the highest AnTuTu score or is best for gaming?", have(pg, cap, lambda p: chip_rank(p) < 99, "We do not run AnTuTu, so we give no scores. By chip, the stronger ones are:", "No phone here has one of the stronger chips we track.", chip, by_chip)),
             (f"Which phone under {money} has wireless charging?", have(pg, cap, wireless, "Only a few do. On our list:", "None on our list at this price.")),
             (f"Which Samsung phone is best under {money}?", have(pg, cap, lambda p: p["b"] == "Samsung", "Pick the one with the longer update promise and enough RAM:", "No Samsung phone with a recent price here.", lambda p: f'{spec(p, "sec"):.0f} years of security updates' if spec(p, "sec") else "", lambda p: (-spec(p, "sec"), -ram(p), -p["p"][0]))),
@@ -197,16 +199,46 @@ def have_tv(pg: Page, rows, cap: int) -> str:
     return "Not among the TVs we could price. The lowest we saw was " + tv_cell(pg, rows[0]) + "." if rows else "We have no recent price at this size."
 
 
+def ask_form(hi: bool, tv: bool = False) -> str:
+    label, button = ("अपना सवाल पूछें", "पूछें") if hi else ("Ask a buying question", "Ask")
+    if tv:
+        hint = "6 फ़ुट 6 इंच पर कितने इंच का TV लें?" if hi else "What size TV for 6 ft 6 in?"
+    else:
+        hint = "मॉडल या बजट के साथ सवाल लिखें" if hi else "Include a model or budget"
+    foot = ("जवाब होमपेज पर खुलेगा। जानकारी का आधार हमारी साइट है। निजी जानकारी न लिखें।" if hi else
+            "The homepage assistant checks this site's records. Leave out personal details.")
+    return ('<form class="hubq-ask" action="/#cwAssistant" onsubmit="location.href=\'/#cwAssistant?ask=\'+encodeURIComponent(this.querySelector(\'input\').value.trim());return false">'
+            f'<label for="hub-ask">{label}</label><div><input id="hub-ask" type="search" required maxlength="240" autocomplete="off" placeholder="{hint}"><button type="submit">{button}</button></div><p><small>{foot}</small></p></form>')
+
+
+def add_ask_forms(root: Path) -> int:
+    """Reuse the question box on buyer guides, without loading the assistant on each page."""
+    from python.query_sections import ROUTES, ENGLISH, HINDI
+    routes = set(ROUTES) | {"/hi" + route for route in ROUTES} | set(ENGLISH) | set(HINDI)
+    count = 0
+    for route in sorted(routes):
+        path = file_of(root, route)
+        if not path.is_file():
+            continue
+        markup = path.read_text("utf-8")
+        if 'id="hub-ask"' in markup or 'id="cwAssistant"' in markup or 'http-equiv="refresh"' in markup:
+            continue
+        start, end, tail = markup.rpartition("</main>")
+        if not end:
+            continue
+        form = ask_form(route.startswith("/hi/"), "/tvs/" in route)
+        path.write_text(start.replace("</head>", ASK_STYLE + "</head>", 1) + form + end + tail, "utf-8")
+        count += 1
+    return count
+
+
 def block(items, hi: bool) -> str:
     items = [i for i in items if i]
     head = "लोग Google पर यह पूछते हैं" if hi else "Questions people ask on Google"
     note = (f"सवाल Google के भारत वाले सुझावों से हैं, {day(SEEN, True)} को देखे। हर दाम के साथ तारीख है।" if hi else f"Based on Google’s suggestions for India, read on {day(SEEN, False)}. Every price shows the day we saw it.")
-    label, hint, button = ("आपका सवाल यहाँ नहीं है? लिखकर पूछें", "जैसे: A56 की बैटरी कितनी है?", "पूछें") if hi else ("Your question is not here? Ask it", "e.g. Galaxy A56 battery", "Ask")
-    foot = "जवाब साइट पर दर्ज जानकारी से मिलता है। जो पक्का पता नहीं, वह साफ़ बता दिया जाता है।" if hi else "The answer comes from the facts recorded on this site. If we do not know, it says so."
     rows = "".join(f"<details{' open' if n == 0 else ''}><summary>{escape(q)}</summary><p>{a}</p></details>" for n, (q, a) in enumerate(items))
     return (f'<section class="hubq" id="hub-questions" aria-labelledby="hub-questions-title"><h2 id="hub-questions-title">{head}</h2><p class="hubq-from">{note}</p>{rows}'
-            '<form class="hubq-ask" onsubmit="location.href=\'/#cwAssistant?ask=\'+encodeURIComponent(this.q.value);return false">'
-            f'<label for="hub-ask">{label}</label><div><input id="hub-ask" name="q" type="search" required maxlength="240" autocomplete="off" placeholder="{hint}"><button type="submit">{button}</button></div><p><small>{foot}</small></p></form></section>')
+            + ask_form(hi) + "</section>")
 
 
 # Where the questions go on each page: before the first of these that is there.
