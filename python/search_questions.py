@@ -155,8 +155,11 @@ def _budget(limit: int, rows: list[dict], today: date, hi: bool) -> list[list[st
     return out
 
 
-def _section(items, seen: str, hi: bool, phone: bool, links: str = "", home: str = "") -> str:
+def _section(items, seen: str, hi: bool, phone: bool, links: str = "", home: str = "", *, suggestion_only: bool = False) -> str:
     head, note, own = TEXT[hi]
+    if suggestion_only:
+        head = "Questions from Google suggestions"
+        note = "India search suggestions observed on {}. These are not measured search volumes."
     if not items:
         head = PHONES_HEAD
     rows = []
@@ -200,7 +203,7 @@ def publish(root: Path, today: date | None = None) -> dict:
         page = path.read_text("utf-8")
         if 'id="cw-asked"' in page or not (items or links):
             return
-        path.write_text(_place(page, _section(items, data["seen"], hi, phone, links, 'class="container"' if route == "/" else ""), phone, last=route == "/guides/"), "utf-8")
+        path.write_text(_place(page, _section(items, data["seen"], hi, phone, links, 'class="container"' if route == "/" else "", suggestion_only=route == "/accessories/earbuds-20/eb12/"), phone, last=route == "/guides/"), "utf-8")
         done["phones" if phone else "pages"] += 1
         done["answers"] += len(items)
 

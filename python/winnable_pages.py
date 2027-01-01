@@ -46,6 +46,8 @@ FACTS = (
     ("Microphones", "3, plus a bone sensor for your voice"),
     ("Water and dust", "IP55 for the earbuds, not the case"),
     ("Charging time", "70 min by cable, 2 h 30 min wireless"),
+    ("Charging case input", "5 V / 2 A (10 W)"),
+    ("In the box", "USB-C cable; no wall adapter listed"),
     ("Weight", "5.28 g each earbud, 61.13 g with case"),
     ("Ear tips in the box", "XS, S, M, L"),
     ("Colours", "Midnight Opus, Lunar Radiance, Sapphire Blue"),
@@ -76,7 +78,9 @@ def buds(root: Path) -> None:
              f'<p>Source: {LINK(MAKER, "OnePlus India’s product page")}. Reviewers differ on Hi-Res with other brands: {LINK(GSMA, "GSMArena")} found the switch in the HeyMelody app, while {LINK(TOMS, "Tom’s Guide")} says those phones lose it. '
              'Tom’s Guide also heard no difference with it on, so do not pay extra for Hi-Res.</p>'
              f'<h2>How long one charge lasts</h2>{battery}'
-             f'<p>{LINK(SPECS, "OnePlus figures")}; music was measured at 50% volume. The 43-hour claim needs the case and noise cancelling off. GSMArena measured 8 h 47 min on LHDC with noise cancelling off.</p></section>')
+             f'<p>{LINK(SPECS, "OnePlus figures")}; music was measured at 50% volume. The 43-hour claim needs the case and noise cancelling off. GSMArena measured 8 h 47 min on LHDC with noise cancelling off.</p>'
+             f'<p><strong>Six-hour commute or study session?</strong> The maker gives 6 h with AAC and ANC, 5 h with LHDC and ANC and only 4 h of calls with ANC. Leave margin or schedule a case break; 25.5 h includes repeated recharges. {LINK("https://www.gadgets360.com/audio/reviews/oneplus-buds-pro-3-review-6377216", "Gadgets 360’s own test")} reported about 24 h total on AAC with ANC, and 20 h 18 min with LHDC and smart ANC, at half volume. These are combined runtimes, not one uninterrupted session.</p>'
+             f'<p><strong>Reuse your phone charger?</strong> The case accepts 5 V / 2 A; check the adapter’s 5 V output and use a suitable cable. Its wireless and wired charging times are maker figures, not a reason to buy a high-wattage phone adapter. {LINK(SPECS, "India charging specifications")}.</p></section>')
     # Prices opened the page; they now follow the answer.
     found = re.search(r'<div id="cw-front-prices".*?(?=<p class="eb-byline">)', markup, re.S)
     if not found:
@@ -95,7 +99,7 @@ def buds(root: Path) -> None:
     markup = _sub(r"<section><h2>What to check on this model</h2>.*?</section>",
                   "<section><h2>Before you pay</h2><ul><li>Look for LHDC in your phone’s own specifications. GSMArena notes that most Android phones will use AAC instead.</li>"
                   "<li>GSMArena found the treble too bright; the equaliser in the app can lower it. Listen first if you can.</li>"
-                  "<li>Ask about returns before opening the box, and check the India warranty.</li></ul></section>", markup)
+                  "<li>Try different tip sizes, check the seal using quiet music or steady indoor background noise, then switch ANC on and off at the same volume. Ask the person on the other end whether your voice sounds clear on a test call. Ask about returns before opening the box, and check the India warranty.</li></ul></section>", markup)
     markup = markup.replace('"@type": "WebPage", "name": "OnePlus Buds Pro 3"', f'"@type": "WebPage", "dateModified": "{UPDATED}", "name": "OnePlus Buds Pro 3: what works with your phone?"', 1)
     path.write_text(markup.replace("</head>", CSS + "</head>", 1), "utf-8")
 

@@ -20,6 +20,16 @@ class Built(unittest.TestCase):
         for stale in ("specifications in India</h1>", "data-price-observations", "Verified product on", "Manufacturer source", "43 hours on the box"):
             self.assertNotIn(stale, markup)
 
+    def test_exact_india_buyer_decisions(self):
+        markup = EB12.read_text("utf-8")
+        for fact in ("5 V / 2 A (10 W)", "no wall adapter listed", "20 h 18 min", "Peak ANC dB is not an overall noise-isolation score", "Questions from Google suggestions", "not measured search volumes"):
+            self.assertIn(fact, markup)
+        self.assertNotIn("No, if you use an iPhone", markup)
+        buds3 = (PUBLIC / "accessories/oneplus-buds-3/index.html").read_text("utf-8")
+        for fact in ("LHDC 4.0 or later", "5.5 h", "24 h", "up to 4 h for calls", "up to 2 h of music", "up to 7 h in total", "select OnePlus phones using Pro Gaming mode", "not proof of better real-world isolation"):
+            self.assertIn(fact, buds3)
+        self.assertNotIn("claims stronger noise cancelling", buds3)
+
     def test_earbud_spec_tables_fit_a_phone_screen(self):
         # category-research.css gives these tables min-width:540px, which cut the values off.
         for page in (PUBLIC / "accessories/earbuds-20").glob("eb*/index.html"):

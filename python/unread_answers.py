@@ -856,19 +856,21 @@ def powerbank(root: Path) -> tuple:
 
 
 def buds3(root: Path) -> tuple:
-    rows = (("OnePlus phone", "Settings are built into the phone. Hi-Res (LHDC) if the phone supports it"), ("Other Android phone", "Features through the HeyMelody app. Hi-Res only if the phone lists LHDC"),
+    rows = (("OnePlus phone", "Hi-Res requires LHDC 4.0 or later; built-in earbud settings on supported OnePlus phones running Android 12 or later"), ("Other Android phone", "HeyMelody (Android 7 or later for Hi-Res); the phone must support LHDC 4.0 or later"),
             ("iPhone", "Noise cancelling and sound settings through HeyMelody. No Hi-Res"))
     toms = "https://www.tomsguide.com/reviews/oneplus-buds-3"
     _what, last, stock, _url, when = design.SEEN["/accessories/oneplus-buds-3/"]
     newer = json.loads((Path(__file__).resolve().parents[1] / "data/earbud_flipkart_price_rechecks.json").read_text("utf-8"))["EB05"]
     sold = "" if stock else f" They were sold out on Flipkart on {day(when, False)}, last listed at ₹{last:,}."
-    instead = f" The newer Nord Buds 4 was ₹{newer['price_inr']:,} on {day(newer['checked_on'], False)} and claims stronger noise cancelling, 52 dB against 49 dB." if newer["price_inr"] < last else ""
+    instead = f" The newer Nord Buds 4 was ₹{newer['price_inr']:,} on {day(newer['checked_on'], False)} and advertises a higher peak ANC figure (52 dB vs 49 dB). That does not establish better noise reduction in your ears." if newer["price_inr"] < last else ""
     return ("OnePlus Buds 3 in India: still worth buying? Price, iPhone use", "Should you still buy the OnePlus Buds 3? Last price seen, newer options, use with an iPhone or any Android, battery, call quality and gaming delay.",
             "OnePlus Buds 3: still worth buying, and do you need a OnePlus phone?",
-            f"not for most people now. This is a January 2024 model.{sold}{instead} You do not need a OnePlus phone: noise cancelling and the app work on any Android phone or iPhone.",
+            f"not for most people now. This is a January 2024 model.{sold}{instead} You do not need a OnePlus phone: noise cancelling and Bluetooth audio do not require one; use a compatible phone and the supported HeyMelody app.",
             '<h2>Find your phone</h2>' + table(("Your phone", "What you get"), rows, f'From {LINK(BUDS3, "OnePlus India")} and {LINK(toms, "Tom’s Guide’s review")}.')
-            + '<h2>How long will they play?</h2>' + table(("Use", "Earbuds", "With the case"), (("Noise cancelling off", "10 h", "44 h"), ("Noise cancelling on", "6.5 h", "28 h")), "Rated by OnePlus, not measured by us.")
+            + '<h2>How long will they play?</h2>' + table(("Use", "Earbuds", "With the case"), (("AAC, noise cancelling off", "10 h", "44 h"), ("AAC, noise cancelling on", "6.5 h", "28 h"), ("LHDC, noise cancelling off", "7 h", "30 h"), ("LHDC, noise cancelling on", "5.5 h", "24 h")), "OnePlus India ratings at 50% volume; case totals require charging breaks.")
             + f'<p>Turning on noise cancelling, LHDC and spatial audio together cuts playing time by about 2.5 hours, {LINK("https://www.tomsguide.com/reviews/oneplus-buds-3", "Tom’s Guide found")}. So plan on the noise-cancelling figure, not on 44 hours.</p>'
+            + f'<p><strong>For six hours of classes or work:</strong> the maker rates a single charge for up to 6.5 h with AAC and ANC, 5.5 h with LHDC and ANC, but only up to 4 h for calls with ANC or transparency. Plan a charging break for continuous calls. {LINK(BUDS3, "OnePlus India specifications")} distinguishes a 10-minute top-up of the buds alone (up to 2 h of music) from the buds plus case (up to 7 h in total), both using AAC with ANC off.</p>'
+            + f'<p>{LINK("https://www.gadgets360.com/audio/reviews/oneplus-buds-3-review-specifications-india-5150004", "Gadgets 360’s own review")} reported about six hours per charge on AAC with ANC and about five with LHDC. If long listening matters, try AAC before paying extra for Hi-Res. Actual runtime depends on fit, volume, age and calls.</p>'
               '<h2>Skip them if</h2><ul><li>you want wireless charging; the case has only USB-C.</li><li>you need a case that can get wet. IP55 is for the earbuds, not the case.</li><li>the store asks more than the ₹5,499 they launched at in January 2024, or nearly as much as the Pro pair. Compare <a href="/accessories/earbuds-20/eb12/">the OnePlus Buds Pro 3</a> first.</li></ul>')
 
 
