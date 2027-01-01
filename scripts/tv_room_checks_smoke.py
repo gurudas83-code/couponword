@@ -92,6 +92,8 @@ def check_controls(page, path):
 def check_room_tools(page, url, width):
     for path, section in PAGES.items():
         page.goto(url + path, wait_until="domcontentloaded", timeout=30000)
+        if section == "#tv-desk":
+            page.locator('a.bx-tap[href="#bx-desk"]').click()
         page.wait_for_selector(section, timeout=5000)
         assert page.locator("h1").count() == 1, path
         assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + path, path
@@ -114,6 +116,7 @@ def check_room_tools(page, url, width):
 def check_six_guides(page, url, width):
     for path in ("hi/tvs/42-inch/", "tvs/42-inch/"):
         page.goto(url + path, wait_until="domcontentloaded")
+        page.locator('a.bx-tap[href="#bx-cost"]').click()
         page.locator("#cw-42-compare details:has(#tv-bill-0) > summary").click()
         page.locator("#tv-bill-0").fill("33000")
         page.locator("#tv-bill-2").fill("500")
@@ -173,6 +176,8 @@ def check_six_guides(page, url, width):
         page.locator("#cb-extra").fill("599")
         assert "10,098" in page.locator("#cb-total").inner_text()
     page.goto(url + "hi/seo/phones-under-10000.html", wait_until="domcontentloaded")
+    page.locator('a.bx-tap[href="#bx-prices"]').click()
+    page.wait_for_selector("#bp-model", timeout=5000)
     if "PIN 110001" in page.locator("#bp-proof").inner_text():
         assert page.locator("#bp-phone").input_value() == page.locator("#bp-model option:checked").get_attribute("data-amount")
     for model in ("samsung-galaxy-f05", "redmi-a3x", "lava-bold-n2-lite"):

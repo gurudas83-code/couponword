@@ -116,12 +116,12 @@ def history(topic, hi):
 
 
 def adapter_example(hi):
-    if not 0 <= (date.today() - date(2026, 12, 31)).days <= 7:
+    if not 0 <= (date.today() - date(2027, 1, 1)).days <= 7:
         return ""
     url = "https://www.croma.com/samsung-25w-type-c-fast-charger-adapter-only-support-pd-3-pps-black-/p/306615"
     link = f'<a href="{url}" rel="nofollow noopener noreferrer">Croma · Samsung 25 W · 306615</a>'
-    return (f'<p class="cw-small">{link} • 31 दिसंबर 2026 को PIN 110001 पर USB-C PD PPS अडैप्टर ₹999 का दिखा। केबल साथ नहीं है। पैसे देने से पहले डिब्बे का मॉडल नंबर EP-T2510 मिलाएँ; Croma की लिस्टिंग में EP-T251NBNGIN लिखा है।</p>' if hi else
-            f'<p class="cw-small">{link} • ₹999 for PIN 110001 on 31 Dec 2026, no cable included. Match the model number EP-T2510 before paying; Croma’s listing writes it as EP-T251NBNGIN.</p>')
+    return (f'<p class="cw-small">{link} • 1 जनवरी 2027 को PIN 110001 पर USB-C PD PPS अडैप्टर ₹999 का दिखा। केबल साथ नहीं है। पैसे देने से पहले डिब्बे का मॉडल नंबर EP-T2510 मिलाएँ; Croma की लिस्टिंग में EP-T251NBNGIN लिखा है।</p>' if hi else
+            f'<p class="cw-small">{link} • ₹999 for PIN 110001 on 1 Jan 2027, no cable included. Match the model number EP-T2510 before paying; Croma’s listing writes it as EP-T251NBNGIN.</p>')
 
 
 def box_panel(hi, phones, confirmed):

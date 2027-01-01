@@ -152,6 +152,7 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
         key, url = PHONES[name], phones[name]["u"]
         observed = seen(key)
         listing_note = ""
+        entry = None
         if cap == 10000:
             from python.hindi_under_ten import listing
             observed = (*observed[:-1], listing(observed[-1]))
@@ -163,7 +164,11 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
                                     '<p><strong>Notify Me only. The listed price does not confirm stock.</strong></p>')
         newest[name] = observed
         sold_on.append(observed[4])
-        if observed[0] >= cap:
+        if observed[0] >= cap and entry:
+            # Retain the dated comparison, but never call it an in-budget offer.
+            listing_note += ('<p><strong>सामान्य लिस्टिंग बजट से बाहर है। अपने PIN का कुल खर्च अलग जाँचें।</strong></p>' if hi else
+                             '<p><strong>General listing over budget. Check the full cost for your PIN separately.</strong></p>')
+        elif observed[0] >= cap:
             raise RuntimeError(f"{name} now costs {observed[0]}; it no longer fits under {cap}")
         if hi and "#" not in url and _file(root, "/hi" + url).is_file():
             url = "/hi" + url

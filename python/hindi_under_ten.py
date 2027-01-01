@@ -59,6 +59,9 @@ def quick_table(newest: dict, links: dict, today=None) -> str:
             if entry["fee"] is not None:
                 quote += (f'<br><small>{escape(entry["seller"])} · {escape(entry["variant"])}'
                           f' · ₹{entry["fee"]} Protect Promise फ़ीस अलग</small>')
+            if entry["amount"] >= 10000:
+                subtotal = entry["amount"] + (entry["fee"] or 0)
+                quote = (f'<strong>बजट से बाहर · {rupees(subtotal)} डिलीवरी से पहले</strong><br>' + quote)
         if name in pins and seen[-1].endswith("pid=" + pins[name][2]):
             quote = (f'<strong>{pins[name][1]}</strong><details><summary>सामान्य लिस्टिंग</summary>'
                      + quote + '</details>')
