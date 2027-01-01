@@ -314,7 +314,7 @@ def compare(pg):
         a, b = pg.phones.get(one), pg.phones.get(two)
         if a and b:
             blocks.append(f'<h3>{escape(one)} {pg.t("vs", "या")} {escape(two)}</h3><p>{pg.t(en, hindi)}</p>{facing(pg, a, b)}')
-    return (section("cwq-pairs", pg.t("Two phones people compare most: which one to buy", "लोग सबसे ज़्यादा इन दो फ़ोन में चुनते हैं: कौन सा लें"),
+    return (section("cwq-pairs", pg.t("Compare two phones side by side", "दो फ़ोन की खूबियाँ साथ में देखें"),
                     "".join(blocks) + f'<p><small>{pg.t("From makers’ specifications and dated store prices. We have not used these phones ourselves.", "कंपनी की जानकारी और तारीख़ वाले दाम से। हमने ये फ़ोन ख़ुद चलाकर नहीं देखे।")}</small></p>') if blocks else None,)
 
 

@@ -216,10 +216,18 @@
       });
     });
     // Any ordinary word that our own pages use is a real word, not a mishearing.
-    var real = Object.create(null);
+    var real = Object.create(null), guideIndex = Object.create(null);
+    function guideKey(value) {
+      return fold(value).replace(/(\d),(?=\d{2,3}\b)/g, "$1").replace(/[?？!।,]+/g, " ").replace(/\s+/g, " ").trim();
+    }
     function readWords(value) { fold(value).split(/[^a-z\u0900-\u0963\u0970-\u097f]+/).forEach(function (w) { if (w.length > 2) real[w] = 1; }); }
     ["qe", "qh"].forEach(function (k) {
-      knowledge.general[k].forEach(function (r) { readWords(r[0] + " " + r[1]); });
+      knowledge.general[k].forEach(function (r) {
+        readWords(r[0] + " " + r[1]);
+        var key = guideKey(r[0]);
+        if (key in guideIndex && (!guideIndex[key] || guideIndex[key][1] !== r[1])) guideIndex[key] = null;
+        else guideIndex[key] = r;
+      });
       ["phones", "tvs", "buds"].forEach(function (g) { knowledge[g].forEach(function (x) { (x[k] || []).forEach(function (r) { readWords(r[0] + " " + r[1]); }); }); });
     });
     knowledge.terms.forEach(function (t) { readWords(t.hi + " " + t.en); });
@@ -400,11 +408,14 @@
       }
       return (LIGHT.test(word) ? .35 : 1) * Math.log(1 + 400 / (1 + (frequency[word] || 0)));
     }
-    function closest(rows, words, need) {
+    // A similar question about a different budget, capacity or model can mislead.
+    function numbers(value) { return guideKey(value).match(/\d+(?:\.\d+)?/g) || []; }
+    function closest(rows, words, need, question) {
       if (!words.length) return null;
-      var best = null, total = 0;
+      var best = null, total = 0, digits = question === undefined ? null : numbers(question).join("|");
       words.forEach(function (w) { total += rarity(w); });
       rows.forEach(function (row) {
+        if (digits !== null && numbers(row[0]).join("|") !== digits) return;
         var own = bagOf(row[0]), shared = 0, all = 0, count = 0;
         own.forEach(function (w) { var r = rarity(w); all += r; if (words.indexOf(w) >= 0) { shared += r; count++; } });
         if (!count || own.every(function (w) { return words.indexOf(w) < 0 || LIGHT.test(w); })) return;
@@ -453,7 +464,7 @@
     // One plain sentence on what the figure means for the buyer.
     function advice(key, r, hi) {
       var s = r.s || {};
-      if (key === "battery" && s.mah) return s.mah >= 6500 ? (hi ? "यह बड़ी बैटरी है; हल्के इस्तेमाल में दो दिन तक की उम्मीद रख सकते हैं।" : "That is a large battery; light use can stretch towards two days.") : s.mah >= 4800 ? (hi ? "आम इस्तेमाल में करीब एक दिन की क्षमता है; असली समय स्क्रीन और नेटवर्क पर निर्भर है।" : "Expect about a day of ordinary use; screen time and signal decide the rest.") : (hi ? "क्षमता औसत से कम है; ज़्यादा गेम या वीडियो हो तो रनटाइम टेस्ट देख लें।" : "That is below average capacity; check runtime tests if you game or stream a lot.");
+      if (key === "battery" && s.mah) return hi ? "mAh से घंटे तय नहीं होते। अपने इस्तेमाल से मिलता हुआ बैटरी टेस्ट देखें।" : "Capacity alone cannot predict hours. Look for a battery test that matches your use.";
       if (key === "hz" && s.hz) return s.hz >= 120 ? (hi ? "स्क्रॉल चिकना दिखेगा; हर गेम इतने पर नहीं चलता।" : "Scrolling looks smooth; not every game runs that fast.") : s.hz >= 90 ? (hi ? "60 Hz से चिकना, 120 Hz से थोड़ा कम।" : "Smoother than 60 Hz, a little less than 120 Hz.") : "";
       if (key === "ip" && s.ip) return /6[89]/.test(s.ip) ? (hi ? "साफ़ पानी में डूबने की लैब जाँच वाली रेटिंग है; पानी से खराबी अक्सर वारंटी में नहीं आती।" : "This covers lab immersion in fresh water; water damage is often outside warranty.") : /IP67/.test(s.ip) ? (hi ? "मतलब 1 मीटर साफ़ पानी में 30 मिनट की लैब जाँच।" : "That means a lab test of 30 minutes in 1 metre of fresh water.") : (hi ? "यह छींटों या पानी की धार तक के लिए है, डुबाने के लिए नहीं।" : "This is for splashes or jets, not for dipping in water.");
       if (key === "w" && s.w) return hi ? "पूरी रफ़्तार के लिए चार्जर और केबल भी इसी क्षमता के होने चाहिए।" : "Charger and cable must support the same power for full speed.";
@@ -548,21 +559,55 @@
       ip68: ["धूल से पूरा बचाव और 1 मीटर से ज़्यादा गहरे पानी में डूबने की जाँच; गहराई और समय कंपनी बताती है।", "full dust protection and immersion deeper than 1 metre; the maker states depth and time."],
       ip69: ["धूल से पूरा बचाव और पास से तेज़ गर्म पानी की धार। यह डूबने की जाँच नहीं है, इसलिए IP69 अकेला IP68 की जगह नहीं लेता।", "full dust protection and close, hot, high-pressure jets. It is not an immersion test, so IP69 alone does not replace IP68."]
     };
-    var SIZES = [32, 43, 50, 55, 65, 75, 85];
     function tvSize(q, hi) {
-      var m = q.text.match(/ (\d+(?:\.\d+)?) (feet|metre) /);
-      if (m && (has(q, "tv") || has(q, "inch") || has(q, "size") || has(q, "door"))) {
-        var feet = Number(m[1]) * (m[2] === "metre" ? 3.281 : 1);
-        if (feet < 3 || feet > 30) return null;
-        var target = feet * 12 * .62, size = SIZES.filter(function (s) { return s <= target + .5; }).pop() || 32;
-        return {kind: "size", paragraphs: [hi ? "करीब " + Math.round(feet * 10) / 10 + " फ़ुट की दूरी के लिए " + size + " इंच का टीवी ठीक रहेगा।" : "For about " + Math.round(feet * 10) / 10 + " feet, a " + size + "-inch TV fits.",
-          hi ? "पहले दीवार या मेज़ की चौड़ाई नाप लें: " + size + " इंच का टीवी करीब " + Math.round(size * 2.214) + " सेमी चौड़ा होता है (फ्रेम अलग)।" : "Measure the wall or table first: a " + size + "-inch screen is about " + Math.round(size * 2.214) + " cm wide plus frame."],
-          cards: [], links: [{label: hi ? "टीवी साइज़ कैलकुलेटर" : "TV size calculator", url: (hi ? "/hi" : "") + "/tvs/tv-size-calculator/"}, {label: hi ? "टीवी कैसे चुनें" : "How to choose a TV", url: "/tvs/how-to-choose/"}], products: []};
+      var sizing = knowledge.tvSizing;
+      var raw = fold(q.raw).replace(/′′/g, '"'), t = q.text;
+      // Preserve feet and inch marks which normal speech tokenisation drops.
+      if (/\d\s*['′″"]/.test(raw)) {
+        t = understand(raw.replace(/(\d)\s*['′]\s*/g, "$1 ft ").replace(/(\d)\s*["″]/g, "$1 inch "), false).text;
       }
-      m = q.text.match(/ (\d\d) inch /);
-      if (m && has(q, "door")) {
-        var away = Math.ceil(Number(m[1]) / .62 / 12);
-        return {kind: "size", paragraphs: [hi ? m[1] + " इंच का टीवी करीब " + away + " फ़ुट या उससे दूर से देखना आरामदायक है।" : "A " + m[1] + "-inch TV is comfortable from about " + away + " feet or more."], cards: [], links: [{label: hi ? "टीवी साइज़ कैलकुलेटर" : "TV size calculator", url: (hi ? "/hi" : "") + "/tvs/tv-size-calculator/"}], products: []};
+      var measure = / (\d+(?:\.\d+)?) (feet|metre)(?: (?:and |और |aur )?(\d+(?:\.\d+)?) ?(?:inch|in))?(?= )/;
+      var m = t.match(measure), panel = t.match(/ (\d{2,3}) inch /);
+      var link = {label: hi ? "टीवी साइज़ कैलकुलेटर" : "TV size calculator", url: (hi ? "/hi" : "") + "/tvs/tv-size-calculator/"};
+      function result(lines) {
+        return {kind: "size", paragraphs: lines, cards: [], links: [link], products: []};
+      }
+      function screenInfo(diagonal) {
+        var cm = Math.round(diagonal * 0.8716 * 2.54) + " × " + Math.round(diagonal * 0.4903 * 2.54);
+        return hi ? "16:9 स्क्रीन की चौड़ाई × ऊँचाई लगभग " + cm + " सेमी होगी। फ्रेम, स्टैंड और खाली जगह का नाप अलग से जाँचें।" :
+          "A 16:9 screen is about " + cm + " cm (width × height). Check the frame, stand and available space separately.";
+      }
+      if (panel && / (?:width|height|wide|tall|dimensions|चौडाई|चौडा|लंबाई|ऊंचाई|ऊँचाई|chaudai|lambai) /.test(t)) {
+        return result([(hi ? panel[1] + " इंच तिरछा माप है। " : panel[1] + " inches is the diagonal. ") + screenInfo(Number(panel[1]))]);
+      }
+      if (m && / (?:tv|inch|size|door) /.test(t)) {
+        var extra = Number(m[3] || 0), base = Number(m[1]);
+        // A separate TV diagonal, e.g. "8 feet 55 inch TV", is not extra distance.
+        var diagonal = extra >= 24 ? extra : 0;
+        if (diagonal) extra = 0;
+        var feet = (m[2] === "metre" ? base / .3048 : base) + extra / 12;
+        if (!sizing || (t.match(/ (feet|metre)(?= )/g) || []).length !== 1 ||
+            / (?:wall|room|दीवार|कमरा|कमरे) /.test(t) || /\d\s*[-–]\s*\d|\d\s+(?:to|से)\s+\d/.test(raw)) {
+          return result([hi ? "सही साइज़ के लिए कैलकुलेटर में बैठने की दूरी और खाली दीवार का नाप भरें।" :
+            "Enter one seating distance and the available wall dimensions in the calculator to check the fit."]);
+        }
+        if (base < (m[2] === "metre" ? .6096 : 2) || feet > 40 || extra > 11 || !Number.isInteger(extra) ||
+            (extra && (!Number.isInteger(base) || m[2] !== "feet")) || /(?:^|\s)-\d/.test(raw)) {
+          return result([hi ? "दूरी 2 से 40 फ़ुट के बीच रखें। पूरे फ़ुट के साथ 0 से 11 इंच दें या सिर्फ़ दशमलव फ़ुट लिखें।" :
+            "Use 2 to 40 feet. Give whole feet plus 0 to 11 inches, or decimal feet alone."]);
+        }
+        var target = feet * 12 * sizing.factor, size = sizing.sizes.filter(function (s) { return s <= target; }).pop() || sizing.sizes[0];
+        var display = m[2] === "metre" ? base + (hi ? " मीटर" : " m") : base + (hi ? " फ़ुट" : " ft") + (extra ? " " + extra + (hi ? " इंच" : " in") : "");
+        var lines = [hi ? display + " की दूरी पर रोज़ देखने के लिए " + size + " इंच से शुरुआत करें, अगर दीवार पर जगह हो।" :
+          "For " + display + ", start with a " + size + "-inch TV for everyday viewing, if wall space allows."];
+        if (target < size) lines.push(hi ? "यह हमारी सूची का सबसे छोटा साइज़ है। इतनी दूरी के लिए इससे छोटा भी देख सकते हैं।" : "This is our smallest listed size and exceeds the distance target.");
+        if (diagonal && diagonal !== size) lines.push(hi ? "आपके बताए " + diagonal + " इंच के मॉडल का नाप कैलकुलेटर में मिलाएँ।" : "Check the " + diagonal + "-inch option you mentioned in the calculator.");
+        return result(lines.concat(screenInfo(size)));
+      }
+      if (sizing && panel && has(q, "door")) {
+        var away = Math.ceil(Number(panel[1]) / sizing.factor / 12 * 10) / 10;
+        return result([hi ? panel[1] + " इंच के लिए हमारे कैलकुलेटर में करीब " + away + " फ़ुट शुरुआती दूरी है।" :
+          "For " + panel[1] + " inches, our calculator suggests starting at about " + away + " feet."]);
       }
       return null;
     }
@@ -621,7 +666,7 @@
       var brandOnly = !tests.length && !cheapest && !cap && brand && !/ (?:best|camera|gaming|battery|display) /.test(t) && / (?:kitne|kitni|कितने|कितनी|list|लिस्ट|sabhi|sare|saare|सभी|सारे|dikhao|दिखाओ|how many|all) /.test(t);
       var everything = !tests.length && !cheapest && !cap && !brand && has(q, "phone") && / (?:kitne|कितने|how many) /.test(t);
       if (!tests.length && !cheapest && !brandOnly && !everything) return null;
-      if (/ (5g) /.test(t)) { tests.push(function (r) { return /5g/i.test(fact(r, "net") || ""); }); label.push("5G"); }
+      if (/ (5g) /.test(t)) { tests.push(function (r) { return /^5g\b/i.test(fact(r, "net") || ""); }); label.push("5G"); }
       if (cheapest) { tests.push(function (r) { return !!r.p; }); sort = "price"; up = true; label.push(hi ? "सबसे कम देखा गया दाम" : "lowest price seen"); }
       if (cap) { tests.push(function (r) { return r.p && r.p[0] <= cap; }); label.push(hi ? rupees(cap) + " तक" : "up to " + rupees(cap)); }
       if (brand) { var shown = phones.filter(function (x) { return x.family.indexOf(brand) >= 0; })[0]; if (shown) label.unshift(shown.row.b); }
@@ -680,13 +725,39 @@
       var meaning = hasAny(q, "meaning difference") || / (?:kya|क्या|kise|किसे|what) (?:hota|hoti|hote|होता|होती|होते|hai|है|is|are|h|kehte|कहते) /.test(text) || /(?:^| )what (?:is|are|does) /.test(text) || / (?:explain|समझाओ|samjhao|define|full form|यानी|yani) /.test(text) || / (?:kya|क्या) (?:$|cheez|cheej|चीज) /.test(text) || / (?:kyu|kyun|kyon|kaise|क्यों|क्यूं|कैसे|why|how) /.test(text);
       function done(reply) { if (reply) { reply.hindi = hi; reply.understood = q.tokens.join(" "); } return reply; }
 
+      // Exact FAQ answers take precedence over category, site and keyword matches.
+      var key = guideKey(raw), published = guideIndex[key];
+      if (published) return done({kind: "guide", paragraphs: [published[1]], cards: [], links: [{label: published[0], url: published[2]}], products: []});
+      if ((knowledge.clarify || []).some(function (question) { return guideKey(question) === key; })) {
+        return done({kind: "unknown", paragraphs: [hi ? "किस फ़ोन या बजट की बात कर रहे हैं? मॉडल या बजट भी लिखें।" :
+          "Which phones or budget do you mean? Add the model names or a price limit so I can check the right guide."],
+          cards: [], links: [], products: []});
+      }
+
       // 1. Questions about Coupon World.
       var site = siteAliases.filter(function (a) { return text.indexOf(a[0]) >= 0; })[0];
       if (site && !(site[1].id === "price_live" && named(q, phones).length)) return done({kind: "site", paragraphs: [hi ? site[1].hi : site[1].en], cards: [], links: [{label: hi ? "Coupon World के बारे में" : "About Coupon World", url: site[1].u}], products: []});
 
+      var size = tvSize(q, hi); if (size) return done(size);
+
+      // A capacity alone cannot predict runtime. Do not turn hours into a phone filter.
+      if (/ \d{4,5} mah /.test(text) && / (?:charging|charge|चार्ज) /.test(text) &&
+          / (?:hour|time|long|minutes|minute|देर|समय|मिनट|der|samay) /.test(text) &&
+          !budget && !budWord && !tvWord && !named(q, phones).length) {
+        return done({kind: "guide", paragraphs: [hi ? "सिर्फ़ mAh और चार्जर के वॉट से समय तय नहीं होता। फ़ोन और केबल का सपोर्ट जाँचें। अपने मॉडल का पूरा चार्ज होने का टेस्ट देखें।" :
+          "The battery capacity and adapter wattage alone cannot predict charge time. Check phone and cable compatibility and a full-charge test for the model."],
+          cards: [], links: [{label: hi ? "चार्जर गाइड" : "Charger guide", url: (hi ? "/hi" : "") + "/guides/charger-in-box/"}], products: []});
+      }
+      if (/ \d{4,5} mah /.test(text) && / (?:hour|runtime|last|lasts|backup|चलेगी|चलती|चलेगा|देर|दिन|chalegi|chalega|chalti|der|din) /.test(text) &&
+          !budget && !budWord && !tvWord && !named(q, phones).length && !/ (?:charging|charge|चार्ज) /.test(text)) {
+        return done({kind: "guide", paragraphs: [hi ? "सिर्फ़ mAh से घंटे तय नहीं होते। एक ही टेस्ट में अलग फ़ोन के नतीजे मिलाएँ। गेम, स्क्रीन की चमक और नेटवर्क से समय बदलता है।" :
+          "Capacity alone cannot predict hours. Compare phones in the same test. Games, screen brightness and signal strength change the result."],
+          cards: [], links: [{label: hi ? "बैटरी के टेस्ट देखें" : "Compare battery tests", url: (hi ? "/hi" : "") + "/seo/battery-mah-vs-real-runtime.html"}], products: []});
+      }
+
       // The same question is already answered on one of our guides.
       var asked = bag(raw), clean = bag(raw, true), bank = hi ? knowledge.general.qh : knowledge.general.qe, bare = meaning && / (?:hota|hoti|hote|होता|होती|होते|meaning|what is|what are) /.test(text) && clean.length <= 3;
-      var direct = bare ? null : [closest(bank, asked, .8), closest(bank, clean, .8)].filter(Boolean).sort(function (a, b) { return b.score - a.score; })[0];
+      var direct = bare || budget || has(q, "cheapest") ? null : [closest(bank, asked, .8, raw), closest(bank, clean, .8, raw)].filter(Boolean).sort(function (a, b) { return b.score - a.score; })[0];
       if (direct && direct.count >= 2 && !(named(q, phones).length + named(q, buds).length)) return done({kind: "guide", paragraphs: [direct.row[1]], cards: [], links: [{label: direct.row[0], url: direct.row[2]}], products: []});
 
       // A budget with a measurable wish ("15000 में सबसे बड़ी बैटरी") is a list, not a guess.
@@ -696,9 +767,6 @@
         var picked = budget || / (?:cheapest|kitne|कितने|sabhi|सभी|list|dikhao|दिखाओ|how many|all) /.test(text) ? filterPhones(q, hi, budget ? spokenBudget(text) : 0) : null;
         if (picked) return done(picked);
       }
-
-      // 2. TV size by distance.
-      var size = tvSize(q, hi); if (size) return done(size);
 
       // 3. Named products.
       var list = tvWord && !budWord ? [] : budWord ? named(q, buds) : named(q, phones);
@@ -768,7 +836,7 @@
       if (phoneList) return done(phoneList);
       if (!shopping || meaning) {
         // Exact guide question first when it covers more than the bare term.
-        var words = bag(raw), general = closest(hi ? knowledge.general.qh : knowledge.general.qe, words, terms.length ? .72 : .6);
+        var words = bag(raw), general = closest(hi ? knowledge.general.qh : knowledge.general.qe, words, terms.length ? .72 : .6, raw);
         if (general && general.count >= 2 && !(terms.length === 1 && meaning && words.length <= 3)) return done({kind: "guide", paragraphs: [general.row[1]], cards: [], links: [{label: general.row[0], url: general.row[2]}], products: []});
         if (terms.length && !budgetPhone) return done(define(terms.slice(0, 1), hi));
       }
@@ -781,7 +849,7 @@
       if (tvWord || budWord || hasAny(q, "charger") || / (?:power bank|powerbank) /.test(text)) return null;
 
       // 6. Nearest guide answer, otherwise an honest "did not understand".
-      var loose = closest(hi ? knowledge.general.qh : knowledge.general.qe, bag(raw), .5);
+      var loose = closest(hi ? knowledge.general.qh : knowledge.general.qe, bag(raw), .5, raw);
       if (loose && loose.count >= 2) return done({kind: "guide", paragraphs: [loose.row[1]], cards: [], links: [{label: loose.row[0], url: loose.row[2]}], products: []});
       if (terms.length) return done(define(terms.slice(0, 1), hi));
       if (q.tokens.some(function (x) { return FAMILY.test(x); }) || hasAny(q, "phone camera battery gaming display processor ram storage charging")) return null;
@@ -810,7 +878,7 @@
   var loading = null;
   function load() {
     if (loading) return loading;
-    loading = root.fetch("/data/assistant_knowledge.json", {credentials: "same-origin"})
+    loading = root.fetch("/data/assistant_knowledge.json", {credentials: "same-origin", cache: "no-cache"})
       .then(function (r) { if (!r.ok) throw Error("Knowledge unavailable"); return r.json(); })
       .then(function (data) { if (data.mode !== "PUBLISHED_FACTS_ONLY_V1") throw Error("Unknown knowledge file"); return build(data); })
       .catch(function (e) { loading = null; throw e; });

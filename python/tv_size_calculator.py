@@ -20,6 +20,7 @@ STYLE = r"""<style>
 
 
 SIZES = (32, 42, 43, 48, 50, 55, 65, 75, 85, 98)
+SIZE_FACTOR = 0.62
 
 SCRIPT = r"""<script>
 (() => {
@@ -74,7 +75,7 @@ SCRIPT = r"""<script>
         'The available wall must be within the room width and height.');
     }
     const distanceIn = distance * 12;
-    const target = distanceIn * 0.62;
+    const target = distanceIn * __CW_FACTOR__;
     // Planning allowance, not a universal installation requirement.
     const wallCap = Math.min((wallW * 12 - 12) / 0.8716, (wallH * 12 - 16) / 0.4903);
     if (wallCap < sizes[0]) {
@@ -168,14 +169,14 @@ SCRIPT = r"""<script>
   $('viewMode')?.addEventListener('change', e => $('room').dataset.view = e.target.value);
   calc();
 })();
-</script>""".replace("__CW_SIZES__", str(list(SIZES)))
+</script>""".replace("__CW_SIZES__", str(list(SIZES))).replace("__CW_FACTOR__", str(SIZE_FACTOR))
 
 
 
 
 
 def size_for(distance_ft: float) -> int:
-    target = distance_ft * 12 * 0.62
+    target = distance_ft * 12 * SIZE_FACTOR
     return max([s for s in SIZES if s <= target] or [32])
 
 

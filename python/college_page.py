@@ -114,6 +114,15 @@ def timing(pg: Page) -> str:
 
 def new_questions(pg: Page) -> str:
     hi, t, base = pg.hi, pg.t, "/hi" if pg.hi else ""
+    gaming = []
+    for name in ("POCO X7 Pro 5G", "vivo T4x 5G"):
+        phone = pg.phones[name]
+        if phone.get("o") or not pg.fresh(phone) or phone["p"][0] >= 25000:
+            continue
+        amount, store, when, variant = phone["p"]
+        version = f", {escape(variant)}" if variant else ""
+        gaming.append(f"{name} ({FACTS[name][1]}{version}, {rupees(amount)}, {escape(store)}, {day(when, hi)})")
+    choices = " · ".join(gaming) or t("Check current store prices before choosing.", "चुनने से पहले दुकान पर नए दाम जाँचें।")
     order = sorted(WEIGHTS, key=lambda n: WEIGHTS[n][0])
     grams = ", ".join(f"{n} {WEIGHTS[n][0]} g" for n in order)
     sources = " · ".join(out(WEIGHTS[n][1], f"{n}: {WEIGHTS[n][2]}") for n in order)
@@ -128,8 +137,8 @@ def new_questions(pg: Page) -> str:
          t(f"The {order[0]}, but only just: {grams}. That is a {WEIGHTS[order[-1]][0] - WEIGHTS[order[0]][0]} g gap, so do not choose on weight alone. The vivo figure is for Pronto Purple. <small>Sources: {sources}</small>",
            f"{order[0]}, पर फ़र्क बहुत कम है: {grams}। सबसे हल्के और सबसे भारी में सिर्फ़ {WEIGHTS[order[-1]][0] - WEIGHTS[order[0]][0]} g का अंतर है, इसलिए सिर्फ़ वज़न देखकर फ़ोन न चुनें। vivo का वज़न Pronto Purple रंग का है। <small>स्रोत: {sources}</small>")),
         (t("Which one should I buy for BGMI and college?", "BGMI और कॉलेज, दोनों के लिए कौन सा लें?"),
-         t(f'The POCO X7 Pro 5G has the fastest chip of the four. Under ₹20,000, look at the vivo T4x 5G. We have not measured frame rates, so check which FPS options BGMI shows on that phone. <a href="{base}/answers/phone-for-bgmi-under-25000/">BGMI phones under ₹25,000</a>',
-           f'चारों में सबसे तेज़ चिप POCO X7 Pro 5G में है। ₹20,000 से कम में vivo T4x 5G देखें। FPS हमने ख़ुद नहीं नापा, इसलिए देख लें कि उस फ़ोन पर BGMI कौन से FPS विकल्प देता है। <a href="{base}/answers/phone-for-bgmi-under-25000/">₹25,000 तक के BGMI फ़ोन</a>')),
+         t(f'For BGMI, check the chip and your budget first. {choices} We have not measured FPS. Check the current game settings on the exact phone. For classes, compare screen readability and space for notes. <a href="{base}/answers/phone-for-bgmi-under-25000/">BGMI phone guide</a>',
+           f'BGMI के लिए चिप और बजट साथ देखें। {choices} हमने FPS नहीं नापा है। उसी मॉडल में गेम की सेटिंग जाँचें। क्लास के लिए स्क्रीन पर पढ़ने में आसानी और नोट्स की जगह भी देखें। <a href="{base}/answers/phone-for-bgmi-under-25000/">BGMI गाइड</a>')),
         (t("Which of these phones come with a charger in the box?", "किस फ़ोन के डिब्बे में चार्जर मिलता है?"),
          t(f'{watts}. The {", ".join(bare)} does not, so add the price of a USB-C charger if you do not have one. <a href="{base}/guides/charger-in-box/">Check more phones</a>',
            f'{watts}। {", ".join(bare)} में चार्जर नहीं आता; घर में USB-C चार्जर न हो तो उसका दाम भी जोड़ लें। <a href="{base}/guides/charger-in-box/">और फ़ोन देखें</a>')),
