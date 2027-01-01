@@ -2,11 +2,12 @@
 
 Made by `scripts/store_photo_library.py`. Files are in `assets/phone-photos/`; the record is `data/owner_phone_photos.json`.
 
-## Our own photos: 21 phones
+## Our own photos: 22 phones
 
 | Phone | Photos | Files |
 | --- | --- | --- |
 | Apple iPhone 17 | 2 | `apple-iphone-17-owner-rear.webp`, `apple-iphone-17-owner-camera.webp` |
+| iQOO Z10x 5G | 2 | `iqoo-z10x-5g-rear.webp`, `iqoo-z10x-5g-front.webp` |
 | Motorola Signature 27 | 2 | `motorola-signature-27-rear.webp`, `motorola-signature-27-front.webp` |
 | OPPO F35 5G | 1 | `oppo-f35-5g.webp` |
 | OPPO F35 Pro 5G | 1 | `oppo-f35-pro-5g.webp` |
@@ -28,7 +29,7 @@ Made by `scripts/store_photo_library.py`. Files are in `assets/phone-photos/`; t
 | vivo S2 FE | 2 | `vivo-s2-fe.webp`, `vivo-s2-fe-front.webp` |
 | vivo V80 FE | 2 | `vivo-v80-fe.webp`, `vivo-v80-fe-front.webp` |
 
-## Licensed photo now, ours would be better: 49
+## Licensed photo now, ours would be better: 50
 
 - [Apple iPhone 11](https://coupon-world.in/phones/apple-iphone-11/)
 - [Apple iPhone 13](https://coupon-world.in/phones/apple-iphone-13/)
@@ -51,6 +52,7 @@ Made by `scripts/store_photo_library.py`. Files are in `assets/phone-photos/`; t
 - [Google Pixel 9 Pro XL](https://coupon-world.in/phones/google-pixel-9-pro-xl/)
 - [Google Pixel 9a](https://coupon-world.in/phones/google-pixel-9a/)
 - [Infinix GT 30 Pro](https://coupon-world.in/phones/infinix-gt-30-pro/)
+- [iQOO 15](https://coupon-world.in/phones/iqoo-15/)
 - [Motorola Edge 60 Pro](https://coupon-world.in/phones/motorola-edge-60-pro/)
 - [Nothing Phone (2a)](https://coupon-world.in/phones/nothing-phone-2a/)
 - [Nothing Phone (3)](https://coupon-world.in/phones/nothing-phone-3/)
@@ -80,7 +82,7 @@ Made by `scripts/store_photo_library.py`. Files are in `assets/phone-photos/`; t
 - [Xiaomi 14](https://coupon-world.in/phones/xiaomi-14/)
 - [Xiaomi 17 Ultra](https://coupon-world.in/phones/xiaomi-17-ultra/)
 
-## No real photo yet: 174
+## No real photo yet: 178
 
 - [Ai+ Nova 2 5G](https://coupon-world.in/phones/under-15000/ai-plus-nova-2-5g/)
 - [Apple iPhone 16e](https://coupon-world.in/phones/apple-iphone-16e/)
@@ -104,13 +106,15 @@ Made by `scripts/store_photo_library.py`. Files are in `assets/phone-photos/`; t
 - [iQOO 13](https://coupon-world.in/phones/iqoo-13/)
 - [iQOO 15R](https://coupon-world.in/phones/iqoo-15r/)
 - [iQOO Neo 10](https://coupon-world.in/phones/iqoo-neo-10/)
+- [iQOO Neo 9 Pro](https://coupon-world.in/phones/iqoo-neo-9-pro/)
 - [iQOO Z10 Lite 5G](https://coupon-world.in/phones/under-15000/iqoo-z10-lite-5g/)
-- [iQOO Z10x 5G](https://coupon-world.in/phones/under-15000/iqoo-z10x-5g/)
+- [iQOO Z10R](https://coupon-world.in/phones/iqoo-z10r/)
 - [iQOO Z11 5G](https://coupon-world.in/phones/iqoo-z11-5g/)
 - [iQOO Z11 Lite 5G](https://coupon-world.in/phones/iqoo-z11-lite-5g/)
 - [iQOO Z11x](https://coupon-world.in/phones/iqoo-z11x/)
 - [iQOO Z9 5G](https://coupon-world.in/phones/iqoo-z9-5g/)
 - [iQOO Z9x 5G](https://coupon-world.in/phones/under-15000/iqoo-z9x-5g/)
+- [itel A300+](https://coupon-world.in/phones/itel-a300-plus/)
 - [Karbonn Rebel](https://coupon-world.in/phones/new-india-mobiles/karbonn-rebel/)
 - [Karbonn Rebel Pro](https://coupon-world.in/phones/new-india-mobiles/karbonn-rebel-pro/)
 - [Lava Agni 4](https://coupon-world.in/phones/lava-agni-4/)
@@ -133,6 +137,7 @@ Made by `scripts/store_photo_library.py`. Files are in `assets/phone-photos/`; t
 - [Motorola Signature](https://coupon-world.in/phones/motorola-signature/)
 - [Nothing Phone (2a) Plus](https://coupon-world.in/phones/nothing-phone-2a-plus/)
 - [Nothing Phone (3a)](https://coupon-world.in/phones/nothing-phone-3a/)
+- [Nothing Phone (4c)](https://coupon-world.in/phones/nothing-phone-4c/)
 - [OnePlus 12](https://coupon-world.in/phones/oneplus-12/)
 - [OnePlus 12R](https://coupon-world.in/phones/oneplus-12r/)
 - [OnePlus 15R](https://coupon-world.in/phones/oneplus-15r/)
@@ -254,5 +259,6 @@ Made by `scripts/store_photo_library.py`. Files are in `assets/phone-photos/`; t
 - [vivo Y11 5G](https://coupon-world.in/phones/india-sales-coverage-2026/vivo-y11-5g/)
 - [vivo Y21 5G](https://coupon-world.in/phones/india-sales-coverage-2026/vivo-y21-5g/)
 - [vivo Y31 5G](https://coupon-world.in/phones/india-sales-coverage-2026/vivo-y31-5g/)
+- [vivo Y32 5G](https://coupon-world.in/phones/vivo-y32-5g/)
 - [Xiaomi 14 Civi](https://coupon-world.in/phones/xiaomi-14-civi/)
 - [Xiaomi 14 Ultra](https://coupon-world.in/phones/xiaomi-14-ultra/)
