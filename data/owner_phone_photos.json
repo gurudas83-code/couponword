@@ -266,5 +266,26 @@
     "detail_routes": {
       "/phones/redmi-note-17-pro-max-5g/": {}
     }
+  },
+  "iqoo|z10x 5g": {
+    "url": "/assets/phone-photos/iqoo-z10x-5g-rear.webp",
+    "width": 1050,
+    "height": 1400,
+    "name": "iQOO Z10x 5G",
+    "in_store": false,
+    "alt": "Blue back of a used phone, two rear cameras, paint worn at the edges",
+    "alt_hi": "इस्तेमाल किया हुआ नीला फ़ोन, पीछे दो कैमरे, किनारों पर रंग घिसा हुआ",
+    "closeups": [
+      {
+        "url": "/assets/phone-photos/iqoo-z10x-5g-front.webp",
+        "width": 1050,
+        "height": 1400,
+        "alt": "Front with the home screen on",
+        "alt_hi": "सामने की चालू होम स्क्रीन"
+      }
+    ],
+    "detail_routes": {
+      "/phones/under-15000/iqoo-z10x-5g/": {}
+    }
   }
 }
