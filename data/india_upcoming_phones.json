@@ -65,13 +65,13 @@
     },
     {
       "phone": "Motorola Razr Flex 27",
-      "kind": "Report",
-      "text": "This foldable is due to be shown globally on 6 January 2027. Whether and when it comes to India is not confirmed.",
+      "kind": "Teaser",
+      "text": "Motorola India has teased a new compact foldable with a 7 January date, a day after its global showing. It has not given the name; Razr Flex 27 comes from leaks. An India sale date is not confirmed.",
       "source": [
-        "The Mobile Indian",
-        "https://themobileindian.com/picture-story/smartphones-launching-in-january-2027-motorola-razr-flex-27-iqoo-16-series-and-more"
+        "91mobiles",
+        "https://www.91mobiles.com/hub/motorola-razr-flex-27-india-unveiling-teased-january-7/"
       ],
-      "published": "2026-12-25"
+      "published": "2026-12-28"
     }
   ],
   "models": [
@@ -371,11 +371,12 @@
         ["Colour shown", "Wonder Blue, with a 3D floating cat design"],
         ["Rear cameras", "50 MP main + 50 MP 3.5x telephoto + 8 MP ultrawide (116°)"],
         ["Front camera", "50 MP ultrawide (100°) with autofocus"],
+        ["Water and dust rating", "IP69K"],
         ["Shown for the Reno17 Series", "4K 60 fps HDR video and ColorOS 17; OPPO has not said whether both phones have them"],
         ["Pre-booking", "Open for the Reno17 Series on the OPPO India store and Amazon"]
       ],
       "pending": "The processor, screen, battery, memory options and phone price remain unannounced. OPPO Store terms checked 1 Jan: the separate INR 9 privilege pack is not the phone price. The INR 2,000 exchange coupon and 12-month extended warranty require an eligible phone purchase; the Bubble gift is limited to 500 units. Coupon redemption runs from launch day at noon through 17 January 2027; unused packs are eligible for refund under the terms. Check eligibility before paying.",
-      "unknown": ["Water and dust rating for this model", "Processor", "Display", "Battery and charging", "India RAM / storage options", "India price"],
+      "unknown": ["Processor", "Display", "Battery and charging", "India RAM / storage options", "India price"],
       "sources": [
         ["OPPO India homepage, Reno17 Series launch date (official)", "https://www.oppo.com/in/"],
         ["OPPO India Reno17 Series launch page (official)", "https://www.oppo.com/in/store/events/reno17_series_launch"],
@@ -383,6 +384,7 @@
         ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"],
         ["Reno17 Series pre-reservation on Amazon (report)", "https://gadgets.beebom.com/news/oppo-reno-17-reno-17c-launch-date-in-india-revealed"],
         ["OPPO India's Reno17 Series camera and software teasers (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/oppo-reno17-series-india-launch-officially-confirmed-for-january-7th-2027-50mp-3-5x-telephoto-camera-4k-60fps-hdr-video-recording-and-more-teased/"],
+        ["OPPO's confirmed IP69K rating and telephoto for the Reno17c (report)", "https://www.91mobiles.com/hub/oppo-reno-17c-price-leaked-ahead-launch/"],
         ["OPPO's confirmed Reno17 and Reno17c cameras (report)", "https://www.mymobileindia.com/oppo-reno-17-reno-17c-india-launch-on-january-7-50mp-telephoto-cameras-ai-photography-features-confirmed/"]
       ]
     },
@@ -428,6 +430,7 @@
         ["Battery", "6500 mAh"],
         ["Charging", "44 W wired, with reverse charging"],
         ["Water and dust rating", "IP65"],
+        ["Thickness", "About 8.39 mm"],
         ["Network", "5G"],
         ["Software", "OriginOS"],
         ["Colours", "Wave Blue, Twilight Shadow"],
@@ -439,7 +442,8 @@
         ["vivo India T6 Lite 5G launch page (official)", "https://shop.vivo.com/in/sp/vivo_t6lite_5g_launch"],
         ["Flipkart page with the launch date, charging, screen and colours (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/vivo-t6-lite-5g-confirmed-to-launch-in-india-on-5th-january-key-details-officially-teased/"],
         ["vivo T6 Lite 5G India launch teaser (report)", "https://www.91mobiles.com/hub/vivo-t6-lite-india-launch-6500mah-battery/"],
-        ["Flipkart page with the battery and software (report)", "https://www.mymobileindia.com/vivo-t6-lite-5g-india-launch-teased-via-flipkart-microsite-6500mah-battery-and-design-revealed/"]
+        ["Flipkart page with the battery and software (report)", "https://www.mymobileindia.com/vivo-t6-lite-5g-india-launch-teased-via-flipkart-microsite-6500mah-battery-and-design-revealed/"],
+        ["What vivo has confirmed and what is only leaked (report)", "https://www.mymobileindia.com/vivo-t6-lite-5g-india-launch-january-5-specifications/"]
       ]
     },
     {
@@ -448,21 +452,22 @@
       "brand": "realme",
       "launch_label": "India launch date not announced yet",
       "launch_window": "Date not announced",
-      "summary": "realme's first Ultra phone in its number series, with active cooling teased. realme India has shown the design and lists the phone on its website, but has not announced the launch date yet.",
+      "summary": "realme's first Ultra phone in its number series, with a cooling system that uses a detachable fan case. realme India has shown the design and lists the phone on its website, but has not announced the launch date yet.",
       "confirmed": [
         ["India launch", "Confirmed; date not announced"],
         ["Colours", "Ultra Red, Ultra Silver"],
-        ["Cooling", "Active cooling teased; fan location and included accessories need final confirmation"],
+        ["Cooling", "AceCooling: cooling hardware inside the phone plus a detachable case with a fan"],
         ["Frame", "Metal"],
         ["Gaming", "Up to 185 fps, as claimed by realme"]
       ],
-      "pending": "realme India has not published the exact launch date, processor, cameras, battery or memory options yet. Reports differ on whether the fan is part of the handset or a cooling case; check the India box list at launch.",
-      "unknown": ["India launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "Cooling fan placement and box contents", "India price"],
+      "pending": "realme India has not published the exact launch date, processor, cameras, battery or memory options yet. A tipster says the fan case comes in the box; realme has not confirmed that, so check the India box list at launch.",
+      "unknown": ["India launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "Whether the fan case is in the box", "India price"],
       "sources": [
         ["realme India 17 Ultra coming soon page (official)", "https://event.realme.com/in/realme-17-ultra-new-launch"],
         ["realme India website, New Launch menu (official)", "https://www.realme.com/in/"],
         ["realme 17 Ultra India design teaser (report)", "https://www.fonearena.com/blog/498786/realme-17-ultra-active-cooling-fan-design-teaser-india.html"],
         ["realme 17 Ultra India launch confirmed (report)", "https://www.91mobiles.com/hub/realme-17-ultra-india-launch-confirmed/"],
+        ["realme's AceCooling press brief, with the detachable fan case (report)", "https://www.91mobiles.com/hub/realme-17-ultra-acecooling-system-design-images-leaked/"],
         ["Later cooling accessory and sale-date report (not official)", "https://www.91mobiles.com/hub/realme-17-ultra-india-sale-date-realme-17-c200x-5g-leak/"]
       ]
     },

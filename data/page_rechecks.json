@@ -108,6 +108,66 @@
       "result": "unread",
       "source": "https://acertvindia.com/product/",
       "note": "The maker's India site could not be opened and no maker page for this exact model was found."
+    },
+    "/phones/new-india-mobiles/oppo-f35-5g/": {
+      "checked": "2027-01-01",
+      "result": "same",
+      "source": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/",
+      "note": "The IP rating is not in the maker's specification table read today."
+    },
+    "/phones/new-india-mobiles/oppo-f35-pro-5g/": {
+      "checked": "2027-01-01",
+      "result": "same",
+      "source": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/",
+      "note": "The IP rating is not in the maker's specification table read today."
+    },
+    "/phones/new-india-mobiles/oppo-find-x10-pro-max/": {
+      "checked": "2027-01-01",
+      "result": "same",
+      "source": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/",
+      "note": "The IP rating is not in the maker's specification table read today."
+    },
+    "/phones/new-india-mobiles/oppo-find-x10/": {
+      "checked": "2027-01-01",
+      "result": "same",
+      "source": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/specs/",
+      "note": "The maker's sheet names the graphics chip differently (ARM Mali Drage MC12) from our page (Arm Mali-G1 Ultra); left as it is. The IP rating is not in the maker's specification table read today."
+    },
+    "/phones/new-india-mobiles/realme-16-5g/": {
+      "checked": "2027-01-01",
+      "result": "same",
+      "source": "https://www.realme.com/in/realme-16-5g/specs",
+      "note": "The IP rating is not in the maker's specification table read today."
+    },
+    "/phones/new-india-mobiles/realme-16t-5g/": {
+      "checked": "2027-01-01",
+      "result": "same",
+      "source": "https://www.realme.com/in/realme-16t-5g/specs",
+      "note": "The IP rating is not in the maker's specification table read today."
+    },
+    "/tvs/hisense-65u7q/": {
+      "checked": "2027-01-01",
+      "result": "fixed",
+      "source": "https://www.hisense-india.com/tv-series/mini-led/hisense-164-cm-65-inch-4k-ultra-hd-mini-led-65u7q",
+      "note": "System: 'Google TV in our older record, VIDAA in a newer listing' changed to VIDAA; Bluetooth 5 to 5.3; refresh rate 'up to 144 Hz' to a 144 Hz panel. Added 49 W sound, VRR and Wi-Fi 5. Files: data/tv_facts.json, and the system in data/tv_50_catalogue.json. Size, weight and warranty are not on the maker's page and stay from the store listing."
+    },
+    "/tvs/hisense-55e75q/": {
+      "checked": "2027-01-01",
+      "result": "unread",
+      "source": "https://www.hisense-india.com/tv-series/uled-qled-tv",
+      "note": "No page for this exact model was found on the maker's India site."
+    },
+    "/accessories/earbuds-20/eb04/": {
+      "checked": "2027-01-01",
+      "result": "unread",
+      "source": "https://nothing.community/d/61543-cmf-buds-neo-india-launch",
+      "note": "The maker's India product page was not found in search this time."
+    },
+    "/accessories/earbuds-20/eb05/": {
+      "checked": "2027-01-01",
+      "result": "same",
+      "source": "https://www.oneplus.in/oneplus-nord-buds-4/specs",
+      "note": "ANC, driver, 54 h, Bluetooth 6.1, IP55 and six microphones match. Codecs and hours on the buds alone were not on the page read."
     }
   }
 }

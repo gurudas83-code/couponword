@@ -1661,30 +1661,24 @@
 "mem": "2 GB / 32 GB"
 },
 "65U7Q": {
-"src": "https://www.smartprix.com/tvs/hisense-u7q-65-inch-ultra-hd-4k-smart-mini-ppd1aptspx2k",
-"kind": "listing",
+"src": "https://www.hisense-india.com/tv-series/mini-led/hisense-164-cm-65-inch-4k-ultra-hd-mini-led-65u7q",
+"src2": "https://www.smartprix.com/tvs/hisense-u7q-65-inch-ultra-hd-4k-smart-mini-ppd1aptspx2k",
+"kind": "maker",
 "p": "Mini-LED",
 "res": "4K",
 "hz": 144,
-"hzn": "upto",
+"vrr": true,
 "hdr": "Dolby Vision, HDR10+, HDR10, HLG",
-"osc": "Google TV in our older record, VIDAA in a newer listing",
+"os": "VIDAA",
+"w": 49,
 "ch": "2.1",
 "atmos": true,
 "hdmi": 4,
 "usb": 2,
-"wifi": "Yes",
-"bt": "5",
-"nos": [
-144.6,
-83.7,
-7.5
-],
-"st": [
-144.6,
-89.6,
-32.6
-],
+"wifi": "Wi-Fi 5",
+"bt": "5.3",
+"nos": [144.6, 83.7, 7.5],
+"st": [144.6, 89.6, 32.6],
 "kg": 19.5,
 "kgs": 20.4,
 "war": 2
