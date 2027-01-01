@@ -634,12 +634,12 @@ def bud_table(pg, names, first=()):
 def buds_pro(pg):
     names = ("OnePlus Buds Pro 3", "OnePlus Buds 4 (E513A)", "OnePlus Nord Buds 4 Pro", "realme Buds Air 8 Pro", "Apple AirPods 4 with ANC", "Sony WF-1000XM6")
     return (section("cwq-vs", "OnePlus Buds Pro 3 vs Buds 4, Nord Buds 4 Pro, AirPods 4 and Sony XM6",
-                    "<ul><li><strong>Buds 4 or Nord Buds 4 Pro:</strong> on one charge with noise cancelling, the maker rates both for as long or longer. The Pro 3 adds wireless charging and a voice-pickup sensor for calls. If you do not need those, save the money.</li>"
+                    "<ul><li><strong>Buds 4 or Nord Buds 4 Pro:</strong> on one charge with noise cancelling, the maker rates both for as long or longer. The Pro 3 adds wireless charging and a voice-pickup sensor for calls. If you do not need those, compare less expensive options.</li>"
                     "<li><strong>AirPods 4 with ANC:</strong> the better match for an iPhone. They play for a shorter time on one charge.</li>"
                     "<li><strong>Sony WF-1000XM6:</strong> rated longest here with noise cancelling on, and it supports LDAC.</li></ul>" + bud_table(pg, names)
-                    + "<p><small>Makers’ figures, not our tests. A dash means the maker’s page does not say.</small></p>"),
+                    + "<p><small>Makers’ figures, not our tests. Peak ANC dB is not an overall noise-isolation score: the frequency, fit and test method matter. A dash means the maker’s page does not say.</small></p>"),
             section("cwq-worth", "Are the OnePlus Buds Pro 3 worth buying?",
-                    "<p>Yes, if you want wireless charging and the voice sensor for calls. No, if you use an iPhone, or mainly want long battery life with noise cancelling: a cheaper pair does that as well on paper. Do not buy them for Hi-Res alone.</p>"
+                    "<p>Consider them if you want wireless charging and the voice sensor for calls. iPhone users can still use ordinary Bluetooth audio and ANC, but not LHDC Hi-Res. If battery life is your priority, a cheaper pair matches or exceeds the maker’s AAC/ANC figures. Do not buy them for Hi-Res alone.</p>"
                     + ("<p><strong>Compare two stores before you pay.</strong> Croma listed the Midnight Opus pair at ₹7,864 on 21 December 2026; Flipkart had it at ₹12,999 on 28 December. We could not confirm Croma’s delivery, so check your PIN code there first.</p>" if (pg.today - date(2026, 12, 21)).days <= MAX_AGE else "")))
 
 
@@ -649,9 +649,10 @@ def buds_three(pg):
     from python.unread_answers_design import SEEN
     _what, last, stock, _url, when = SEEN["/accessories/oneplus-buds-3/"]
     three = f'{rupees(last)} <small>Flipkart, {pg.when(when)}</small>' if stock else f'Sold out <small>last {rupees(last)}, Flipkart, {pg.when(when)}</small>'
-    maker = out("https://www.oneplus.com/global/oneplus-buds-3/specs", "OnePlus")
+    maker = out("https://www.oneplus.in/oneplus-buds-3/specs", "OnePlus")
     gsma = out("https://m.gsmarena.com/oneplus_buds_3_review-amp-61480.php", "GSMArena")
     arena = out("https://www.fonearena.com/blog/415846/oneplus-buds-3-review-feature-packed-anc-earbuds.html", "FoneArena")
+    maker_product = out("https://www.oneplus.in/oneplus-buds-3", "India product note")
     return (section("cwq-buds3", "OnePlus Buds 3, Nord Buds 3r or Buds 4?",
                     f"<ul><li><strong>Nord Buds 3r</strong> is a different, cheaper model. It has no active noise cancelling, only noise reduction for calls. It is rated IP55.{cost}</li>"
                     "<li><strong>Buds 3</strong> adds real noise cancelling, up to 49 dB claimed.</li><li><strong>Buds 4</strong> is the newer one, with up to 55 dB claimed.</li></ul>"
@@ -660,10 +661,10 @@ def buds_three(pg):
             section("cwq-buds3-qa", "Calls, two devices, gaming, water: quick answers",
                     f"<ul><li><strong>How is the mic on calls?</strong> {maker} lists three microphones in each earbud. {gsma} found voices clear, though not the most natural.</li>"
                     f"<li><strong>Can it connect to two devices?</strong> Yes, two at once, for example a phone and a laptop. LHDC quality drops while both are connected, {gsma} notes.</li>"
-                    f"<li><strong>Is there a gaming mode?</strong> OnePlus claims a 94 ms delay, but {arena} says that needs a OnePlus phone with game mode on. On another phone, expect more delay in BGMI.</li>"
+                    f"<li><strong>Is there a gaming mode?</strong> OnePlus’s {maker_product} limits its 94 ms claim to select OnePlus phones using Pro Gaming mode; {arena} discusses that condition too. Other phones and games have no guaranteed figure. Try your own game before relying on it.</li>"
                     "<li><strong>Is the OnePlus Buds 3 waterproof?</strong> No. IP55 covers sweat, rain and dust on the earbuds. Do not swim or shower with them, and keep the case dry.</li>"
                     "<li><strong>Does it have wireless charging?</strong> No, only USB-C.</li><li><strong>Does it have noise cancelling?</strong> Yes.</li>"
-                    "<li><strong>Is it worth buying now?</strong> Only well below its ₹5,499 launch price. The newer Nord Buds 4 and Buds 4 both claim stronger noise cancelling.</li></ul>"))
+                    "<li><strong>Is it worth buying now?</strong> Only well below its ₹5,499 launch price. The newer Nord Buds 4 and Buds 4 advertise higher peak ANC figures; those are not proof of better real-world isolation.</li></ul>"))
 
 
 def earbuds(pg):
