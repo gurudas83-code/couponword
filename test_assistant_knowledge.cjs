@@ -126,5 +126,33 @@ for (const [q, a, url] of [...knowledge.general.qh, ...knowledge.general.qe]) {
   visit(url);
 }
 for (const q of knowledge.clarify) assert.equal(ask(q).kind, "unknown", q);
+// A pack is a different fact from the phone's maximum wired charging speed.
+const packs = knowledge.phones.filter(x => x.pack);
+assert(packs.length >= 100);
+for (const prefix of ["", "/hi"]) {
+  const guide = fs.readFileSync(path.join(root, prefix, "guides/charger-in-box/index.html"), "utf8");
+  assert.equal(packs.length, (guide.match(/<span [^>]*data-box-state=/g) || []).length);
+  for (const r of packs) {
+    const {state, jump, watts, limit} = r.pack;
+    const tag = guide.match(new RegExp('<span id="' + jump + '"[^>]+>'))[0];
+    for (const [k,v] of Object.entries({state, watts, limit})) assert(tag.includes('data-box-' + k + '="' + v + '"'), r.n);
+    const q = prefix ? r.n + " के डिब्बे में चार्जर मिलता है?" : "Does " + r.n + " come with a charger in the box?";
+    const reply = ask(q);
+    assert.equal(reply.links[0].url, prefix + "/guides/charger-in-box/#" + jump, q);
+    assert.equal(reply.products[0].row.u, r.u);
+    const mark = {yes: ["includes a charger", "चार्जर मिलता है"], no: ["excludes the charger", "चार्जर नहीं मिलता"], unlisted: ["does not confirm", "पुष्टि नहीं हुई"]};
+    assert(words(reply).includes(mark[state][prefix ? 1 : 0]), q);
+    if (watts) assert(words(reply).includes(watts + " W"), q);
+    if (state === "yes" && !watts) assert(words(reply).includes(prefix ? "रेटिंग की पुष्टि नहीं हुई" : "wattage is unconfirmed"), q);
+    if (limit) assert(words(reply).includes(limit + " W"), q);
+    visit(reply.links[0].url);
+    if (prefix) assert.equal(ask(r.n + " ke box me charger milta hai kya?").products[0].row.u, r.u);
+  }
+}
+assert.match(words(ask("POCO M7 5G ke box me charger hai?")), /33 W.*18 W/);
+assert.match(words(ask("Galaxy A56 के साथ चार्जर मिलता है?")), /चार्जर नहीं मिलता/);
+assert.match(words(ask("क्या vivo T4x 5G के साथ चार्जर मिलता है?")), /चार्जर मिलता है/);
+assert.equal(ask("Does iPhone 29 come with a charger in the box?").kind, "missing");
+assert.equal(ask("Galaxy A56 charging speed").kind, "spec");
 assert.deepEqual([...missing], []);
 console.log("PASS assistant knowledge:", knowledge.phones.length, "phones,", knowledge.tvs.length, "TVs,", knowledge.buds.length, "earbuds,", knowledge.terms.length, "terms");
