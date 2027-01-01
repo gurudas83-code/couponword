@@ -9,7 +9,7 @@ from html import escape
 
 from python.tv_retailer_quotes import retailer_quotes
 
-ASSETS = '<link rel="stylesheet" href="/assets/buyer-tools.css?v=2"><script defer src="/assets/buyer-tools.js?v=3"></script>'
+ASSETS = '<link rel="stylesheet" href="/assets/buyer-tools.css?v=2"><script defer src="/assets/buyer-tools.js?v=4"></script>'
 
 # Reviewed 29 December 2026. A phone's input rating is NOT an adapter rating.
 # Lava is the Nilgiri Blue 3/64 pack, not the Kolar Gold listing.
@@ -116,12 +116,12 @@ def history(topic, hi):
 
 
 def adapter_example(hi):
-    if not 0 <= (date.today() - date(2026, 12, 31)).days <= 7:
+    if not 0 <= (date.today() - date(2027, 1, 1)).days <= 7:
         return ""
     url = "https://www.croma.com/samsung-25w-type-c-fast-charger-adapter-only-support-pd-3-pps-black-/p/306615"
     link = f'<a href="{url}" rel="nofollow noopener noreferrer">Croma · Samsung 25 W · 306615</a>'
-    return (f'<p class="cw-small">{link} • 31 दिसंबर 2026 को PIN 110001 पर USB-C PD PPS अडैप्टर ₹999 का दिखा। केबल साथ नहीं है। पैसे देने से पहले डिब्बे का मॉडल नंबर EP-T2510 मिलाएँ; Croma की लिस्टिंग में EP-T251NBNGIN लिखा है।</p>' if hi else
-            f'<p class="cw-small">{link} • ₹999 for PIN 110001 on 31 Dec 2026, no cable included. Match the model number EP-T2510 before paying; Croma’s listing writes it as EP-T251NBNGIN.</p>')
+    return (f'<p class="cw-small">{link} • 1 जनवरी 2027 को PIN 110001 पर USB-C PD PPS अडैप्टर ₹999 का दिखा। केबल साथ नहीं है। पैसे देने से पहले डिब्बे का मॉडल नंबर EP-T2510 मिलाएँ; Croma की लिस्टिंग में EP-T251NBNGIN लिखा है।</p>' if hi else
+            f'<p class="cw-small">{link} • ₹999 for PIN 110001 on 1 Jan 2027, no cable included. Match the model number EP-T2510 before paying; Croma’s listing writes it as EP-T251NBNGIN.</p>')
 
 
 def box_panel(hi, phones, confirmed):
@@ -222,7 +222,7 @@ def tv_cost(hi):
             subtotal = q["flipkart_price"] + fee
             notes = t(f"Flipkart showed a separate ₹{fee} Protect Promise Fee, bringing the subtotal to ₹{subtotal:,} before delivery. ",
                       f"Flipkart की ₹{fee} Protect Promise फ़ीस जोड़कर ₹{subtotal:,} बनते हैं। डिलीवरी अलग जाँचें। ")
-        if fee is not None and q["date"] in ("2026-12-30", "2026-12-31"):
+        if fee is not None and q["date"] in ("2026-12-30", "2026-12-31", "2027-01-01"):
             notes += t("The installer offers one wall mount or one table stand at no extra charge. Confirm with the seller. ",
                        "इंस्टॉलेशन में वॉल माउंट या टेबल स्टैंड में से एक मुफ़्त लिखा है। विक्रेता से पुष्टि करें। ")
     if q.get("flipkart_price") and q.get("available_at_check") is not False and timedelta(0) <= date.today() - date.fromisoformat(q["date"]) <= timedelta(days=7):

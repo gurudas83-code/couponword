@@ -973,14 +973,15 @@ def compare_42_prices(matches, lang):
     rd42 = "https://www.reliancedigital.in/product/lg-106-cm-42-inches-oled-evo-tv-c6-with-alpha-11-ai-processor-4k-gen3-vrr-165hz-refresh-rate-dolby-vision-atmos-2026-black-oled42c6pla-mq6ji6-10141501"
     croma48 = "https://www.croma.com/lg-evo-ai-121-cm-48-inch-3-star-oled-4k-ultra-hd-smart-webos-tv-with-ambient-filmmaker-mode-2026-model-/p/322607"
     croma42c5 = "https://www.croma.com/lg-evo-ai-c5-106-cm-42-inch-oled-4k-ultra-hd-smart-webos-tv-with-dolby-vision-dolby-atmos-2025-model-/p/316884"
+    from python.phone_fact_pages import day
     rows = (
-        ("LG OLED evo C6 42 · OLED42C6PLA", "LG India", lg42, "₹1,25,990", 19, "MRP ₹1,39,990; Buy Now shown", "MRP ₹1,39,990; Buy Now दिख रहा था"),
-        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", 31, "Unavailable online. Standard installation and demo were listed as free. Check mount and extras separately.", "ऑनलाइन उपलब्ध नहीं था। सामान्य इंस्टॉलेशन और डेमो मुफ़्त दिखे। माउंट और अतिरिक्त काम का खर्च अलग जाँचें।"),
-        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", 22, "Not available for PIN 110001 then", "PIN 110001 पर तब उपलब्ध नहीं था"),
-        ("LG OLED evo C5 42 · OLED42C54LA", "Croma", croma42c5, "—", 19, "Marked discontinued", "बिक्री बंद दिखाई"),
-        ("LG OLED evo C6 48 · OLED48C6PLA", "Croma", croma48, "₹1,07,990", 31, "Not available for PIN 110001. Display price before bank or cart offers.", "PIN 110001 पर उपलब्ध नहीं था। यह बैंक और कार्ट ऑफ़र से पहले का दाम है।"),
+        ("LG OLED evo C6 42 · OLED42C6PLA", "LG India", lg42, "₹1,25,990", "2026-12-19", "MRP ₹1,39,990; Buy Now shown", "MRP ₹1,39,990; Buy Now दिख रहा था"),
+        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", "2027-01-01", "Unavailable online for PIN 110001. Check store stock, mounting and installation fees separately.", "PIN 110001 पर ऑनलाइन उपलब्ध नहीं था। स्टोर में स्टॉक, माउंट और इंस्टॉलेशन का खर्च अलग जाँचें।"),
+        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", "2026-12-22", "Not available for PIN 110001 then", "PIN 110001 पर तब उपलब्ध नहीं था"),
+        ("LG OLED evo C5 42 · OLED42C54LA", "Croma", croma42c5, "—", "2026-12-19", "Marked discontinued", "बिक्री बंद दिखाई"),
+        ("LG OLED evo C6 48 · OLED48C6PLA", "Croma", croma48, "₹1,07,990", "2027-01-01", "Not available for PIN 110001. Display price before bank or cart offers.", "PIN 110001 पर उपलब्ध नहीं था। यह बैंक और कार्ट ऑफ़र से पहले का दाम है।"),
     )
-    when = lambda d: f'<time datetime="2026-12-{d}">' + T(lang, f"{d} Dec 2026", f"{d} दिसंबर 2026") + '</time>'
+    when = lambda d: f'<time datetime="{d}">{day(d, lang == "hi")}</time>'
     heads = T(lang, ("Model", "Store", "Price", "Note"), ("मॉडल", "दुकान", "दाम", "नोट"))
     body = "".join(f'<tr data-dated-price-row><th scope="row">{esc(name)}</th><td data-l="{heads[1]}"><a href="{esc(url)}" rel="nofollow">{esc(store)}</a></td>'
                    f'<td data-l="{heads[2]}">{esc(price)} · {when(d)}</td><td data-l="{heads[3]}">{esc(T(lang, en, hi))}</td></tr>'

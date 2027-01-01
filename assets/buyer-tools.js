@@ -100,9 +100,10 @@
       unlisted:t('Check with seller. The list is silent.','सूची में ज़िक्र नहीं है। विक्रेता से पूछें।')}[data.boxState];
     const line = document.createElement('p');
     const limit = data.boxLimit ? t('Phone accepts up to ','फ़ोन की सीमा ') + data.boxLimit + ' W' : t('Phone limit unconfirmed','फ़ोन की सीमा अपुष्ट');
-    const listed = row.cells[1].textContent.match(/\b\d+\s*W\b/);
-    line.textContent = [state + (listed ? ' · '+listed[0] : ''),limit].join(' • ');
-    line.append(row.querySelector('.cb-src').cloneNode(true));
+    // The visible cell also contains a variant label and one or two source links.
+    const listed = data.boxState === 'yes' && data.boxWatts;
+    line.textContent = [state + (listed ? ' · '+listed+' W' : ''),limit].join(' • ');
+    row.querySelectorAll('.cb-src').forEach(source => line.append(source.cloneNode(true)));
     desc.append(heading,line);
     const details = document.createElement('p');
     details.textContent = data.boxProof || (data.boxState==='no' ? row.cells[2].childNodes[0].textContent : '');

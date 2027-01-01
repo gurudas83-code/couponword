@@ -91,8 +91,11 @@ def check_controls(page, path):
 
 def check_room_tools(page, url, width):
     for path, section in PAGES.items():
-        # The 42- and 75-inch pages keep the tool in a box; its direct link opens that box.
-        page.goto(url + path + (section if "-inch/" in path else ""), wait_until="domcontentloaded", timeout=30000)
+        page.goto(url + path, wait_until="domcontentloaded", timeout=30000)
+        if section == "#tv-desk":
+            page.locator('a.bx-tap[href="#bx-desk"]').click()
+        elif section == "#tv-lift":
+            page.locator('a.bx-tap[href="#bx-four"]').click()
         page.wait_for_selector(section, timeout=5000)
         assert page.locator("h1").count() == 1, path
         assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + path, path
@@ -114,7 +117,8 @@ def check_room_tools(page, url, width):
 
 def check_six_guides(page, url, width):
     for path in ("hi/tvs/42-inch/", "tvs/42-inch/"):
-        page.goto(url + path + "#cw-42-compare", wait_until="domcontentloaded")
+        page.goto(url + path, wait_until="domcontentloaded")
+        page.locator('a.bx-tap[href="#bx-cost"]').click()
         page.locator("#cw-42-compare details:has(#tv-bill-0) > summary").click()
         page.locator("#tv-bill-0").fill("33000")
         page.locator("#tv-bill-2").fill("500")
@@ -127,7 +131,8 @@ def check_six_guides(page, url, width):
         for name, hit in (("A56","A56"), ("A-56","A56"), ("A 56","A56"), ("F05", "F05"), ("F16 5G", "F16 5G"),
                           ("Lava Bold N2", "Bold N2"), ("Lava Yuva 5G", "Yuva 5G"), ("Infinix Hot 50 5G", "Hot 50 5G"),
                           ("Lava Bold N2 Lite", "N2 Lite"), ("रेडमी A3x","A3x"),
-                          ("POCO M7 5G","POCO M7 5G"), ("Pixel 9a", "Pixel 9a"), ("Nothing Phone (3a)", "Phone (3a)")):
+                          ("POCO M7 5G","POCO M7 5G"), ("OPPO K13 5G", "OPPO K13 5G"),
+                          ("vivo T4x 5G", "vivo T4x 5G"), ("Pixel 9a", "Pixel 9a"), ("Nothing Phone (3a)", "Phone (3a)")):
             q.fill(name)
             assert hit in page.locator("#box-match h3").inner_text(timeout=4000), (path,name)
             if hit == "A3x" and page.locator("#box-redmi-a3x").get_attribute("data-box-notice"):
@@ -138,8 +143,20 @@ def check_six_guides(page, url, width):
                 assert "Lite" not in page.locator("#box-match h3").inner_text()
             if name == "Infinix Hot 50 5G":
                 assert "Sleek Black" in page.locator("#box-match").inner_text()
-                assert "MOBH45GFYZV4QKF7" in page.locator("#box-match .cb-src").get_attribute("href")
+                sources = page.locator("#box-match .cb-src")
+                assert sources.count() == 2
+                assert "MOBH45GFYZV4QKF7" in sources.first.get_attribute("href")
+                assert "infinix-hot-50-5g-review" in sources.last.get_attribute("href")
+                assert "10 W" in page.locator("#box-match p").first.inner_text().split("•")[0]
                 assert page.locator("#cb-extra").input_value() == "0"
+            if name in ("POCO M7 5G", "OPPO K13 5G", "vivo T4x 5G"):
+                adapter, limit = page.locator("#box-match p").first.inner_text().split("•", 1)
+                if name == "POCO M7 5G":
+                    assert "33 W" in adapter and "18 W" in limit
+                elif name == "OPPO K13 5G":
+                    assert "80 W" in adapter and page.locator("#box-match .cb-src").count() == 2
+                else:
+                    assert "44 W" in limit and "44 W" not in adapter
             if name == "F16 5G":
                 assert "Bling Black" in page.locator("#box-match").inner_text()
                 assert not page.locator("#cb-extra").input_value()
@@ -160,7 +177,9 @@ def check_six_guides(page, url, width):
         page.locator("#cb-phone").fill("9499")
         page.locator("#cb-extra").fill("599")
         assert "10,098" in page.locator("#cb-total").inner_text()
-    page.goto(url + "hi/seo/phones-under-10000.html#phone-total", wait_until="domcontentloaded")
+    page.goto(url + "hi/seo/phones-under-10000.html", wait_until="domcontentloaded")
+    page.locator('a.bx-tap[href="#bx-prices"]').click()
+    page.wait_for_selector("#bp-model", timeout=5000)
     if "PIN 110001" in page.locator("#bp-proof").inner_text():
         assert page.locator("#bp-phone").input_value() == page.locator("#bp-model option:checked").get_attribute("data-amount")
     for model in ("samsung-galaxy-f05", "redmi-a3x", "lava-bold-n2-lite"):

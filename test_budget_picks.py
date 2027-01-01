@@ -18,6 +18,20 @@ def page(route, hi):
 
 
 class Data(unittest.TestCase):
+    def test_under_ten_questions_respect_stock_and_adapter_costs(self):
+        from python.search_questions import load
+        questions = load()["pages"]["/seo/phones-under-10000.html"]
+        faq = {q: (a, link) for q, a, link in questions}
+        five_g, comparison = faq["Which 5G phone can I buy under ₹10,000?"]
+        self.assertIn("sold out", five_g)
+        self.assertTrue(comparison.endswith("#five-g-under-ten"))
+        samsung, pack = faq["Which is the best Samsung phone under ₹10,000?"]
+        self.assertIn("Notify Me", samsung)
+        self.assertIn("adapter", samsung)
+        self.assertTrue(pack.endswith("#box-samsung-galaxy-f05"))
+        self.assertNotIn("₹2,500", samsung)
+        self.assertNotIn("₹12,499", five_g)
+
     def test_f16_is_a_dated_comparison_outside_the_three_picks(self):
         from unittest.mock import patch
         from python.buyer_tools import guide_phone
@@ -41,6 +55,21 @@ class Data(unittest.TestCase):
                 self.assertNotIn("data-pick", text)
             with patch("scripts.guide_daily.local_phones", return_value={name: ("", "PIN 110001", "other")}):
                 self.assertNotIn("PIN 110001", f16_comparison(hi, checked))
+
+    def test_over_budget_listing_keeps_the_price_and_fee_separate_from_pin(self):
+        from unittest.mock import patch
+        from python.hindi_under_ten import quick_table, listing
+        name = "Lava Bold N2 Lite"
+        checked = date(2027, 1, 1)
+        old = picks.seen(picks.PHONES[name])
+        observed = (11499, *old[1:4], str(checked), old[5], listing(old[6]))
+        with patch("scripts.guide_daily.local_phones", return_value={name: (9299, "PIN 110001", "MOBHNSAGMSGG9AN2")}):
+            text = quick_table({name: observed}, {name: "/phones/all/"}, checked)
+        self.assertIn("PIN 110001", text)
+        self.assertIn("बजट से बाहर", text)
+        self.assertIn("₹11,628", text)
+        self.assertIn("₹129", text)
+        self.assertNotIn("₹9,428", text)
 
     def test_no_stale_5g_offer(self):
         from unittest.mock import patch
