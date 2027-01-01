@@ -599,7 +599,7 @@ PAGES.update({
         ("Three phones under ₹20,000 whose main camera has OIS, how to check OIS in the shop, and three photos to take before you pay.",
          "₹20,000 से कम के तीन फ़ोन जिनके मुख्य कैमरे में OIS है, दुकान पर OIS कैसे जाँचें, और पैसे देने से पहले कौन सी तीन फ़ोटो लें।"),
         ("Which phone under ₹20,000 takes good photos?", "₹20,000 से कम में अच्छी फ़ोटो किस फ़ोन से आती है?"),
-        ("Look for OIS, not megapixels. The POCO M7 Pro costs least with it and suits daylight photos. The Samsung Galaxy F70 costs more and is promised updates until September 2031.", "मेगापिक्सल नहीं, OIS देखें। सबसे कम दाम में यह POCO M7 Pro में मिलता है। Samsung Galaxy F70 महँगा है, पर उसमें सितंबर 2031 तक अपडेट बताए गए हैं।")),
+        ("Among these picks, start with the POCO M7 Pro for a lower price or the Galaxy F70 for longer updates. Both have OIS to reduce blur from hand shake. Compare photos of the same scene before choosing.", "मेगापिक्सल नहीं, OIS देखें। सबसे कम दाम में यह POCO M7 Pro में मिलता है। Samsung Galaxy F70 महँगा है, पर उसमें सितंबर 2031 तक अपडेट बताए गए हैं।")),
     "/answers/camera-sabse-acha-under-30k/": (30000, (N3C, A36C, X7V), cam30,
         ("Best camera phones under ₹30,000: 3 picks for zoom, groups, video", "₹30,000 से कम के अच्छे कैमरा फ़ोन: ज़ूम, ग्रुप, वीडियो की 3 पसंद"),
         ("Three camera phones under ₹30,000 for zoom, group photos and video, what reviewers found, and three photos to take in the shop.",
@@ -809,7 +809,7 @@ def apple(root: Path) -> tuple:
 def samsung(root: Path) -> tuple:
     return ("Samsung 25W charger EP-T2510: phones, price, original or fake", "Which Galaxy phones suit the Samsung EP-T2510 25W charger, 25W against 45W, the price we saw, how long a full charge takes and how to spot a fake.",
             "Samsung 25W charger (EP-T2510): is it right for your Galaxy?",
-            "the right buy if your Galaxy charges at up to 25 W. If yours takes 45 W, this one works but charges slower. No cable comes in the box.",
+            "a good fit for a Galaxy that supports 25 W. A 45 W phone can use this adapter at up to 25 W. Check the model code. EP-T2510N comes without a cable. EP-T2510X includes a USB-C to USB-C cable.",
             f'<h2>Galaxy phones that top out at 25 W</h2><p>A 45 W adapter will not make these faster, so 25 W is all you need.</p>{phone_links(root, 25)}'
             f'<h2>Galaxy phones that take 45 W</h2><p>These charge on 25 W too, only slower at the start.</p>{phone_links(root, 45)}<p>The Galaxy S26 Ultra takes up to 60 W. This charger works with it, but well below its top speed.</p>'
             f'<p>How much slower? {LINK("https://www.sammobile.com/news/samsung-galaxy-a56-a36-45w-charging/", "Samsung’s figure for the A56 and A36")}, reported by SamMobile, is 68 minutes to full with 45 W. '

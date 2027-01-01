@@ -116,6 +116,8 @@ for (const card of affordable.cards) {
   const row = knowledge.phones.find(p => p.n === card.name);
   assert(row.budgetOk && !row.o && row.p[0] < 20000 && /^5G/i.test(row.s.net), card.name);
 }
+assert.match(words(ask("EP-T2510N में केबल मिलती है?")), /EP-T2510N.*नहीं.*EP-T2510X.*USB-C/);
+assert.match(words(ask("Does the EP-T2510X come with a cable?")), /EP-T2510N without.*EP-T2510X with/);
 // The assistant must return the exact published answer and source, including new FAQs.
 for (const [q, a, url] of [...knowledge.general.qh, ...knowledge.general.qe]) {
   const reply = ask(q);

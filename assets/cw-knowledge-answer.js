@@ -733,6 +733,13 @@
 
       // Exact FAQ answers take precedence over category, site and keyword matches.
       var key = guideKey(raw), published = guideIndex[key];
+      if (!published && /\b(?:ep[ -]?)?t2510[nx]?(?:\b|[bw][a-z]{4}\b)/.test(fold(raw)) &&
+          /cable|केबल|तार/.test(fold(raw))) {
+        var cable = guideIndex[guideKey("EP-T2510N or EP-T2510X: which one comes with a cable?")];
+        if (cable) return done({kind: "guide", paragraphs: [hi ?
+          "Samsung India के अनुसार EP-T2510N में केबल नहीं मिलती। EP-T2510X में USB-C से USB-C केबल मिलती है। खरीदने से पहले डिब्बे का पूरा कोड देखें।" : cable[1]],
+          cards: [], links: [{label: hi ? "दोनों पैक की जानकारी" : cable[0], url: cable[2] + "#cwq-models"}], products: []});
+      }
       if (!published && / (?:bgmi|बीजीएमआई) /.test(text) && / (?:college|कॉलेज|कालेज) /.test(text) &&
           !/\d/.test(text) && !named(q, phones).length && !budWord && !tvWord &&
           !/ (?:fps|charging|charger|heat|heating|lag|network|battery) /.test(text)) {

@@ -218,6 +218,25 @@ def _news() -> list[dict]:
     return sorted(rows, key=lambda row: row["d"], reverse=True)
 
 
+def guide_rows(markup: str) -> list:
+    """Some buyer pages answer the heading in a lead paragraph instead of an FAQ."""
+    rows = questions(markup, full=True)
+    if not rows:
+        heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", markup, re.S)
+        lead = re.search(r'<p class="(?:cr-answer|answer-lead)">(.*?)</p>', markup, re.S)
+        if not lead:
+            lead = re.search(r'<section id="answer-quick"[^>]*>\s*<h2>[^<]*</h2>\s*<p>(.*?)</p>', markup, re.S)
+        if heading and lead and QUESTION.search(text(heading[1])):
+            rows.append([text(heading[1]), text(lead[1])])
+    # Only the explanatory paragraph belongs in a spoken answer. Skip the table.
+    for section in re.findall(r'<section id="(?:cwq-new|cwq-models)">(.*?)</section>', markup, re.S):
+        heading = re.search(r"<h2>(.*?)</h2>", section, re.S)
+        paragraph = re.search(r"<p>(.*?)</p>", section, re.S)
+        if heading and paragraph and QUESTION.search(text(heading[1])):
+            rows.append([text(heading[1]), text(paragraph[1])])
+    return rows
+
+
 def guide_questions(output: Path, conflicts: list | None = None) -> dict:
     """Read only current, public answers. A question that needs page context
     (e.g. 'Do these phones come with a charger?') cannot pick an arbitrary page.
@@ -236,7 +255,7 @@ def guide_questions(output: Path, conflicts: list | None = None) -> dict:
                 if NOINDEX.search(markup) or re.search(r'http-equiv=["\x27]refresh', markup, re.I):
                     continue
                 url = "/" + path.relative_to(output).as_posix().removesuffix("index.html")
-                for q, a in questions(markup, full=True):
+                for q, a in guide_rows(markup):
                     key = q.casefold().rstrip("?？").strip()
                     if key in by_question and by_question[key][1] != a:
                         ambiguous.add(key)
