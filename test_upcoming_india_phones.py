@@ -77,6 +77,18 @@ class UpcomingIndiaPhonesTest(unittest.TestCase):
         self.assertIn("(January 2027)", watch.upcoming_title(two, datetime(2026, 12, 28).date()))
         self.assertNotIn("(", watch.upcoming_title(self.data, datetime(2027, 6, 1).date()))
 
+    def test_launched_and_overseas_price_are_not_india_offer(self):
+        page = self.render("2027-01-01")
+        nothing = page.split('id="details-nothing-phone-4c"', 1)[1].split("</dialog>", 1)[0]
+        self.assertIn("8 January 2027", nothing)
+        self.assertIn("See dated launch sources below", nothing)
+        self.assertNotIn("Announced at launch", nothing)
+        malaysia = page.split('id="details-iqoo-16s"', 1)[1].split("</dialog>", 1)[0]
+        self.assertIn("MYR 2,999", malaysia)
+        self.assertIn("Not an India price", malaysia)
+        self.assertIn("Announced at launch", malaysia)
+        self.assertNotIn("MYR", json.dumps(watch.render_upcoming_schema(self.data, datetime(2027, 1, 1).date())))
+
     def test_model_moves_to_launched_after_its_date(self):
         before = self.render("2026-12-08")
         after = self.render("2026-12-09")
