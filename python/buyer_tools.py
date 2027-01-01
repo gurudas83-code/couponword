@@ -92,6 +92,8 @@ def history(topic, hi):
         status = series.get("availability", {}).get(str(checks[-1][0]))
         if status == "notify_only":
             name += " · सिर्फ़ Notify Me दिखा" if hi else " · Notify Me only"
+        if status == "stock_alert":
+            name += " · सिर्फ़ स्टॉक अलर्ट" if hi else " · stock alert only"
         if status == "offline_only":
             name += " · ऑनलाइन उपलब्ध नहीं था" if hi else " · unavailable online"
         url = escape(series["url"])
