@@ -313,10 +313,12 @@
       "url": "https://www.flipkart.com/samsung-mini-led-138-cm-55-inch-ultra-hd-4k-neo-qled-smart-tizen-tv/p/itm83db97b9bf172?pid=TVSHBWJEFDJGFYAC",
       "seen": {
         "2026-12-28": 120690,
-        "2026-12-31": 120690
+        "2026-12-31": 120690,
+        "2027-01-01": 120690
       },
       "sellers": {
-        "2026-12-31": "MANGALOREDIGITAL"
+        "2026-12-31": "MANGALOREDIGITAL",
+        "2027-01-01": "MANGALOREDIGITAL"
       }
     },
     {
@@ -366,6 +368,9 @@
       "sellers": {
         "2026-12-31": "OmniTechRetail",
         "2027-01-01": "OmniTechRetail"
+      },
+      "protect_fees": {
+        "2027-01-01": 236
       }
     },
     {
@@ -402,6 +407,204 @@
       },
       "protect_fees": {
         "2027-01-01": 126
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Samsung UA32H4500FUXXL",
+      "size": 32,
+      "store": "Flipkart",
+      "id": "TVSHBCHTKTHN5GSM",
+      "url": "https://www.flipkart.com/samsung-80-cm-32-inch-hd-ready-led-smart-tizen-tv-voice-assistance-remote-control-100-free-channels-hdr-10-support-purcolor-knox-security-digital-tuner-object-tracking-sound-lite-adaptive-q-symphony/p/itm46f9a52992ace?pid=TVSHBCHTKTHN5GSM",
+      "seen": {
+        "2026-12-28": 16490,
+        "2027-01-01": 16990
+      },
+      "sellers": {
+        "2027-01-01": "IWQNBecommerce"
+      },
+      "protect_fees": {
+        "2027-01-01": 156
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Samsung UA55M2EHAULXL",
+      "size": 55,
+      "store": "Flipkart",
+      "id": "TVSHMH5GTEE83U68",
+      "url": "https://www.flipkart.com/samsung-vision-ai-138-cm-55-inch-ultra-hd-4k-mini-led-smart-tizen-tv-2026-companion-30w-powerful-speakers-hdr-pure-spectrum-color-4k-upscaling-booster-knox-security-150-free-channels-dynamic-sound-pack/p/itm17d71c7ea19ba?pid=TVSHMH5GTEE83U68",
+      "seen": {
+        "2026-12-28": 49250,
+        "2027-01-01": 49250
+      },
+      "sellers": {
+        "2027-01-01": "IWQNBecommerce"
+      },
+      "protect_fees": {
+        "2027-01-01": 306
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Xiaomi L43MB-AFIN",
+      "size": 43,
+      "store": "Flipkart",
+      "id": "TVSHBPGHNUMXKUXZ",
+      "url": "https://www.flipkart.com/xiaomi-series-108-cm-43-inch-full-hd-led-smart-google-tv-200-free-channels-hdr-10-dolby-audio-premium-metal-bezel-less-design-dts-x-virtual-mi/p/itmbde9e461b0bcb?pid=TVSHBPGHNUMXKUXZ",
+      "seen": {
+        "2026-12-28": 23499,
+        "2027-01-01": 23499
+      },
+      "sellers": {
+        "2027-01-01": "RetailNet"
+      },
+      "protect_fees": {
+        "2027-01-01": 156
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "TCL 55C6K",
+      "size": 55,
+      "store": "Flipkart",
+      "id": "TVSHCHSGGB8Q5YVW",
+      "url": "https://www.flipkart.com/tcl-c6k-139-cm-55-inch-ultra-hd-4k-mini-led-smart-google-tv-512-local-dimming-zones-high-hdr-brightness-144-hz-native-refresh-rate-dolby-vision-iq-46-w-onkyo-2-1-ch-hi-fi-system-imax-enhanced/p/itmea0d7d4394a70?pid=TVSHCHSGGB8Q5YVW",
+      "seen": {
+        "2026-12-28": 61990,
+        "2027-01-01": 61990
+      },
+      "sellers": {
+        "2027-01-01": "RetailNet"
+      },
+      "protect_fees": {
+        "2027-01-01": 356
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "LG OLED55C6PLA",
+      "size": 55,
+      "store": "Flipkart",
+      "id": "TVSHRC6FGFAU4HZB",
+      "url": "https://www.flipkart.com/lg-139-cm-55-inch-oled-ultra-hd-4k-smart-webos-tv-2026/p/itm9c0e38fb14d1b?pid=TVSHRC6FGFAU4HZB",
+      "seen": {
+        "2026-12-28": 119990,
+        "2027-01-01": 119990
+      },
+      "sellers": {
+        "2027-01-01": "SameDayDelivery"
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Xiaomi L55MC-IN",
+      "size": 55,
+      "store": "Flipkart",
+      "id": "TVSHHNMYKPZEPHSF",
+      "url": "https://www.flipkart.com/xiaomi-s-series-138-68-cm-55-inch-ultra-hd-4k-mini-led-smart-google-tv-2026-flagship-backlight-technology-high-1200-nits-brightness-upto-512-local-dimming-zones-34w-quad-dolby-audio-quantum-dot-magiq-visionmi/p/itm994c1bd6357d4?pid=TVSHHNMYKPZEPHSF",
+      "seen": {
+        "2026-12-28": 54991,
+        "2027-01-01": 54991
+      },
+      "sellers": {
+        "2027-01-01": "Electronicsmart01"
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Xiaomi L55MC-FSMIN",
+      "size": 55,
+      "store": "Flipkart",
+      "id": "TVSHNKCNFXBZQMCJ",
+      "url": "https://www.flipkart.com/xiaomi-fx-series-138-4-cm-55-inch-ultra-hd-4k-mini-led-smart-fire-tv-2026-qled-technology-alexa-built-in-quantum-dot-filter-dlg-120hz-hdr-10-32-gb-storage-dolby-audio-premium-metallic-finish-design-film-maker-mode-mi/p/itmfbcf48455d0b2?pid=TVSHNKCNFXBZQMCJ",
+      "seen": {
+        "2026-12-28": 43999,
+        "2027-01-01": 43999
+      },
+      "sellers": {
+        "2027-01-01": "OmniTechRetail"
+      },
+      "protect_fees": {
+        "2027-01-01": 306
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Samsung QA55QN80HAULXL",
+      "size": 55,
+      "store": "Flipkart",
+      "id": "TVSHZHFPGMZM3SWC",
+      "url": "https://www.flipkart.com/samsung-qn80h-138-cm-55-inch-ultra-hd-4k-neo-qled-smart-tizen-tv-2026-vision-ai/p/itm6d385dce5f90e?pid=TVSHZHFPGMZM3SWC",
+      "seen": {
+        "2026-12-28": 84781,
+        "2027-01-01": 84781
+      },
+      "sellers": {
+        "2027-01-01": "DigitalChoice"
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Sony K-55XR80M2",
+      "size": 55,
+      "store": "Flipkart",
+      "id": "TVSHBYPVBZYRE9ZU",
+      "url": "https://www.flipkart.com/sony-bravia-8-ii-138-8-cm-55-inch-oled-ultra-hd-4k-smart-google-tv/p/itm57c5b4b592475?pid=TVSHBYPVBZYRE9ZU",
+      "seen": {
+        "2026-12-28": 219991,
+        "2027-01-01": 219991
+      },
+      "sellers": {
+        "2027-01-01": "SameDayDelivery"
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Samsung QA55QEF6AULXL",
+      "size": 55,
+      "store": "Flipkart",
+      "id": "TVSHECAJ2HVHBMYH",
+      "url": "https://www.flipkart.com/samsung-138-cm-55-inch-qled-ultra-hd-4k-smart-tizen-tv-vision-ai-100-color-volume-quantum-dot-real-sheet-hdr-pantone-validated-4k-upscaling-knox-security-100-free-channels/p/itm3580d1a4d06ec?pid=TVSHECAJ2HVHBMYH",
+      "seen": {
+        "2026-12-28": 44990,
+        "2027-01-01": 44990
+      },
+      "sellers": {
+        "2027-01-01": "IWQNBecommerce"
+      },
+      "protect_fees": {
+        "2027-01-01": 306
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Xiaomi L55MB-APIN",
+      "size": 55,
+      "store": "Flipkart",
+      "id": "TVSHA75EDRTTY8QR",
+      "url": "https://www.flipkart.com/xiaomi-x-pro-cinemagiqled-138-cm-55-inch-qled-ultra-hd-4k-smart-google-tv-dolby-vision-hdr-10-32-gb-storage-34w-audio-sound-film-maker-mode-120-hz-game-booster-mi/p/itm89eea231e000a?pid=TVSHA75EDRTTY8QR",
+      "seen": {
+        "2026-12-28": 44599,
+        "2027-01-01": 44599
+      },
+      "sellers": {
+        "2027-01-01": "FAIRPRICESHOPPE"
+      }
+    },
+    {
+      "topic": "TV",
+      "item": "LG OLED42C6PLA",
+      "size": 42,
+      "store": "LG India",
+      "id": "OLED42C6PLA",
+      "url": "https://www.lg.com/in/tv-soundbars/oled-evo/oled42c6pla/",
+      "seen": {
+        "2026-12-19": 125990,
+        "2027-01-01": 125990
+      },
+      "availability": {
+        "2027-01-01": "stock_alert"
       }
     }
   ]
