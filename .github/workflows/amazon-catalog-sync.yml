@@ -1,10 +1,7 @@
 name: Amazon and Flipkart Retailer Source Monitor
 
 on:
-  # Every six hours: 05:47, 11:47, 17:47, 23:47 IST (UTC+05:30).
-  # GitHub Actions scheduled starts may be delayed; this is not a real-time SLA.
-  schedule:
-    - cron: "17 0,6,12,18 * * *"
+  # By hand only since 31 Dec 2026: the timed runs produced nothing the site used.
   workflow_dispatch:
 
 permissions:

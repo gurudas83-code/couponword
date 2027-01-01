@@ -58,11 +58,11 @@ def samsung_faq(hi):
     return questions((
         ("Galaxy A36 और A56 में मुख्य फर्क क्या है?", "A36 में Snapdragon 6 Gen 3 और 8 MP अल्ट्रावाइड है। A56 में Exynos 1580 और 12 MP अल्ट्रावाइड है। केवल मेगापिक्सल से फोटो क्वालिटी तय नहीं होती।"),
         ("क्या दोनों 45 W चार्जिंग और OIS सपोर्ट करते हैं?", "हाँ। दोनों में मुख्य कैमरे पर OIS और अधिकतम 45 W वायर्ड चार्जिंग है। उपयुक्त अडैप्टर और केबल अलग से जाँचें।"),
-        ("किसे ज़्यादा अपडेट मिलते हैं?", "Samsung ने दोनों के लिए छह OS पीढ़ियों और छह साल के सुरक्षा अपडेट का वादा किया है। बाकी बचा समय जानने के लिए अपडेट पॉलिसी देखें।"),
+        ("किसे ज़्यादा अपडेट मिलते हैं?", "A56 को, एक साल ज़्यादा। Samsung India के मुताबिक सुरक्षा अपडेट A36 में 31 मार्च 2031 तक और A56 में 31 मार्च 2032 तक हैं।"),
     ) if hi else (
         ("What is the main difference between the Galaxy A36 and A56?", "The A36 uses a Snapdragon 6 Gen 3 and an 8 MP ultrawide. The A56 uses an Exynos 1580 and a 12 MP ultrawide. Megapixels alone do not determine photo quality."),
         ("Do both support 45 W charging and OIS?", "Yes. Both have OIS on the main camera and support up to 45 W wired charging. Check the compatible adapter and cable separately."),
-        ("Which model gets longer software support?", "Samsung promised six OS generations and six years of security updates for both. Check Samsung’s update policy to see how much coverage is left."),
+        ("Which model gets longer software support?", "The A56, by a year. Samsung India lists security updates until 31 March 2031 for the A36 and 31 March 2032 for the A56."),
     ), "आम खरीद सवाल" if hi else "Buyer questions")
 
 

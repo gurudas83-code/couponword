@@ -327,7 +327,7 @@ F70C = ("Samsung Galaxy F70 5G", ("Steady shots and long updates", "हाथ �
 INF40 = ("Infinix Note 40 5G", ("Cropping in, and room for photos", "बाद में काटना, और फ़ोटो रखने की जगह"),
          ("A 108 MP main camera with OIS and a 32 MP front camera. The version we checked has 256 GB of storage.",
           "OIS वाला 108 MP मुख्य कैमरा और 32 MP सेल्फ़ी कैमरा। हमारे देखे वेरिएंट में 256 GB जगह है।"),
-         ("you want an ultrawide camera or long support; Infinix promised only 36 months of security patches.", "आपको अल्ट्रावाइड कैमरा या लंबा सपोर्ट चाहिए; Infinix ने सिर्फ़ 36 महीने के security patch बताए हैं।"))
+         ("you want an ultrawide camera or long support; its 36 months of security patches, counted from the June 2024 launch, end around June 2027.", "आपको अल्ट्रावाइड कैमरा या लंबा सपोर्ट चाहिए; जून 2024 के लॉन्च से गिनें तो इसके 36 महीने के सुरक्षा अपडेट करीब जून 2027 में ख़त्म होंगे।"))
 CE4C = ("OnePlus Nord CE4", ("Steady shots and group photos", "हाथ हिले तब भी साफ़, और ग्रुप फ़ोटो"),
         ("A 50 MP camera with OIS and an 8 MP ultrawide, so a whole family fits in a small room.", "OIS वाला 50 MP कैमरा और 8 MP अल्ट्रावाइड, यानी छोटे कमरे में पूरा परिवार आ जाए।"),
         ("you want years of updates; it is a 2024 phone, so ask how long support still runs.", "आपको कई साल अपडेट चाहिए; यह 2024 का फ़ोन है, पूछ लें कि अपडेट कब तक हैं।"))
@@ -811,7 +811,7 @@ def samsung(root: Path) -> tuple:
             "Samsung 25W charger (EP-T2510): is it right for your Galaxy?",
             "the right buy if your Galaxy charges at up to 25 W. If yours takes 45 W, this one works but charges slower. No cable comes in the box.",
             f'<h2>Galaxy phones that top out at 25 W</h2><p>A 45 W adapter will not make these faster, so 25 W is all you need.</p>{phone_links(root, 25)}'
-            f'<h2>Galaxy phones that take 45 W</h2><p>These charge on 25 W too, only slower at the start.</p>{phone_links(root, 45)}'
+            f'<h2>Galaxy phones that take 45 W</h2><p>These charge on 25 W too, only slower at the start.</p>{phone_links(root, 45)}<p>The Galaxy S26 Ultra takes up to 60 W. This charger works with it, but well below its top speed.</p>'
             f'<p>How much slower? {LINK("https://www.sammobile.com/news/samsung-galaxy-a56-a36-45w-charging/", "Samsung’s figure for the A56 and A36")}, reported by SamMobile, is 68 minutes to full with 45 W. '
             f'{LINK("https://www.gsmarena.com/samsung_galaxy_a56-review-2812p3.php", "GSMArena")} timed the A56 at 73 minutes on a 45 W charger. We found no lab time for the A56 on this 25 W adapter. If you charge overnight, save the money.</p>'
             '<h2>Before you order</h2><ul><li>Add a USB-C to USB-C cable if you do not have one.</li><li>Not a Samsung owner? It uses the USB PD and PPS standards, so many other phones charge on it, but OnePlus, realme, OPPO, vivo and Xiaomi phones may not reach their own advertised speed.</li>'
@@ -865,7 +865,7 @@ def buds3(root: Path) -> tuple:
     instead = f" The newer Nord Buds 4 was ₹{newer['price_inr']:,} on {day(newer['checked_on'], False)} and claims stronger noise cancelling, 52 dB against 49 dB." if newer["price_inr"] < last else ""
     return ("OnePlus Buds 3 in India: still worth buying? Price, iPhone use", "Should you still buy the OnePlus Buds 3? Last price seen, newer options, use with an iPhone or any Android, battery, call quality and gaming delay.",
             "OnePlus Buds 3: still worth buying, and do you need a OnePlus phone?",
-            f"you do not need a OnePlus phone; noise cancelling and the app work on any Android phone or iPhone. But this is a January 2024 model.{sold}{instead}",
+            f"not for most people now. This is a January 2024 model.{sold}{instead} You do not need a OnePlus phone: noise cancelling and the app work on any Android phone or iPhone.",
             '<h2>Find your phone</h2>' + table(("Your phone", "What you get"), rows, f'From {LINK(BUDS3, "OnePlus India")} and {LINK(toms, "Tom’s Guide’s review")}.')
             + '<h2>How long will they play?</h2>' + table(("Use", "Earbuds", "With the case"), (("Noise cancelling off", "10 h", "44 h"), ("Noise cancelling on", "6.5 h", "28 h")), "Rated by OnePlus, not measured by us.")
             + f'<p>Turning on noise cancelling, LHDC and spatial audio together cuts playing time by about 2.5 hours, {LINK("https://www.tomsguide.com/reviews/oneplus-buds-3", "Tom’s Guide found")}. So plan on the noise-cancelling figure, not on 44 hours.</p>'

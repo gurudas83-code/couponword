@@ -120,8 +120,8 @@ def adapter_example(hi):
         return ""
     url = "https://www.croma.com/samsung-25w-type-c-fast-charger-adapter-only-support-pd-3-pps-black-/p/306615"
     link = f'<a href="{url}" rel="nofollow noopener noreferrer">Croma · Samsung 25 W · 306615</a>'
-    return (f'<p class="cw-small">{link} • 31 दिसंबर 2026 को PIN 110001 पर USB-C PD PPS अडैप्टर ₹999 का दिखा। Croma का मॉडल नंबर EP-T251NBNGIN है। केबल साथ नहीं है। 2 जनवरी 2027 की डिलीवरी दिखी। शुल्क जाँचें। ₹10,000 से ऊपर के कार्ट की EMI छूट इसमें नहीं घटाई है।</p>' if hi else
-            f'<p class="cw-small">{link} • Croma listed the USB-C PD PPS adapter as EP-T251NBNGIN at ₹999 for PIN 110001 on 31 Dec 2026. No cable included. Delivery was shown for 2 January 2027. Check the fee. The EMI offer above ₹10,000 is excluded.</p>')
+    return (f'<p class="cw-small">{link} • 31 दिसंबर 2026 को PIN 110001 पर USB-C PD PPS अडैप्टर ₹999 का दिखा। केबल साथ नहीं है। पैसे देने से पहले डिब्बे का मॉडल नंबर EP-T2510 मिलाएँ; Croma की लिस्टिंग में EP-T251NBNGIN लिखा है।</p>' if hi else
+            f'<p class="cw-small">{link} • ₹999 for PIN 110001 on 31 Dec 2026, no cable included. Match the model number EP-T2510 before paying; Croma’s listing writes it as EP-T251NBNGIN.</p>')
 
 
 def box_panel(hi, phones, confirmed):

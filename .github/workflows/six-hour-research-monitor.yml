@@ -1,11 +1,7 @@
 name: Coupon World six-hour bounded API research agent
 
 on:
-  # Scheduled runs are OFFLINE ONLY: no paid API calls or spending.
-  # UTC 02:23/08:23/14:23/20:23 = IST 07:53/13:53/19:53/01:53.
-  # GitHub Actions cron can be delayed; this does not guarantee real-time stock.
-  schedule:
-    - cron: "23 2,8,14,20 * * *"
+  # By hand only since 31 Dec 2026: the timed runs produced nothing the site used.
   workflow_dispatch:
     inputs:
       live:

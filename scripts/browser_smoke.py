@@ -230,6 +230,43 @@ def check_indexed_buyer_boxes(browser, url, width):
     print(f"PASS {width}px, four indexed buyer pages: all five anchors and answer boxes visible without JS")
 
 
+BOX_PAGES = ("tvs/42-inch/", "hi/tvs/55-inch/", "tvs/65-inch/", "tvs/43-inch/", "hi/tvs/32-inch/", "tvs/75-inch/", "answers/5g-mobile-under-25000/", "hi/answers/5g-mobile-under-30000/",
+             "answers/gaming-phone-under-30000/", "hi/answers/phone-under-20k-camera-achha-but-battery-more-important/",
+             "seo/phones-under-10000.html", "hi/guides/smartphone-buying-guide/")
+
+
+def check_box_pages(page, url, width):
+    """Guide pages: the answer first, closed boxes, one open at a time, Back and a direct link."""
+    for route in BOX_PAGES:
+        page.goto("about:blank")
+        page.goto(url + route, wait_until="domcontentloaded")
+        page.wait_for_selector(".bx-tap[aria-expanded=false]")
+        assert page.locator(".bx-short").is_visible(), (route, width)
+        assert not page.locator(".bx-panel:visible").count(), (route, width)
+        assert page.locator("main h1:visible").count() == 1, (route, width)
+        taps = page.locator(".bx-tap").all()
+        assert len(taps) >= 4, (route, width)
+        for tap in taps:
+            key = tap.get_attribute("aria-controls")
+            tap.click()
+            page.locator("#" + key).wait_for(state="visible")
+            assert page.locator(".bx-panel:visible").count() == 1, (route, key, width)
+            assert tap.get_attribute("aria-expanded") == "true", (route, key, width)
+            assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (route, key, width)
+            # The menu bar stays on top of the page and must not cover the box heading.
+            bar = page.locator(".cwg-bar").bounding_box()
+            assert page.locator(f"#{key} .bx-head").bounding_box()["y"] >= bar["y"] + bar["height"] - 1, (route, key, width)
+        page.locator(f"#{key} .bx-close").click()
+        page.locator("#" + key).wait_for(state="hidden")
+        page.go_back()
+        page.locator("#" + key).wait_for(state="visible")
+    page.goto("about:blank")
+    page.goto(url + "answers/5g-mobile-under-30000/#answer-checks", wait_until="domcontentloaded")
+    page.locator("#answer-checks").wait_for(state="visible")
+    assert page.locator(".bx-panel:visible").count() == 1, width
+    print(f"PASS {width}px guide pages in boxes: answer first, each box, Back and an old direct link")
+
+
 def run(root: Path):
     root = root.resolve()
     if not (root / "index.html").is_file():
@@ -330,6 +367,7 @@ def run(root: Path):
                     check_home_boxes(page, url, width)
                     check_home_boxes(page, url + "hi/", width, last="box-video", search=".cwh-find input")
                     check_indexed_buyer_boxes(browser, url, width)
+                    check_box_pages(page, url, width)
                     visit = page.goto
 
                     def goto_with_open_panels(*args, visit=visit, page=page, **kwargs):
@@ -931,7 +969,7 @@ def run(root: Path):
                     pro_choice.click()
                     assert not output.is_visible(), width
                     # The 42-inch shelf opening and desk support are different tests.
-                    page.goto(url + "hi/tvs/42-inch/", wait_until="domcontentloaded", timeout=30000)
+                    page.goto(url + "hi/tvs/42-inch/#tv-42-desk", wait_until="domcontentloaded", timeout=30000)
                     desk = page.locator("#tv-42-desk")
                     assert desk.is_visible(), width
                     form = desk.locator("#tv42-form")
@@ -1634,6 +1672,7 @@ def run(root: Path):
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + ranking_route
                     page.locator('#answer-quick a[href="#answer-compare"]').click()
                     assert page.evaluate("location.hash") == "#answer-compare"
+                    page.locator("#answer-compare").wait_for(state="visible")
                     assert page.locator("#quality-ranking tbody tr:visible").count() == 5
                     more = page.locator("#ranking-more-phones summary")
                     more.press("Enter")
@@ -1662,11 +1701,15 @@ def run(root: Path):
                     quick_test = page.locator('#answer-quick a[href="#answer-tests"]')
                     quick_test.press("Enter")
                     assert page.url.endswith("#answer-tests")
+                    page.locator("#answer-tests").wait_for(state="visible")
                     assert page.locator("#gaming-comparable-test").is_visible()
                     page.locator('#gaming-first-picks a[href="#gaming-poco-x7-pro"]').click()
                     assert page.url.endswith("#gaming-poco-x7-pro")
+                    page.locator("#gaming-poco-x7-pro").wait_for(state="visible")
                     assert page.locator("#gaming-poco-x7-pro").is_visible()
                     assert page.locator("#gaming-poco-x7-pro").get_by_text("90 W charger listed in box", exact=True).is_visible()
+                    page.locator('.bx-tap[href="#bx-questions"]').click()
+                    page.locator("#answer-faq").wait_for(state="visible")
                     first_faq = page.locator("#answer-faq details").first
                     first_faq.locator("summary").press("Enter")
                     assert first_faq.get_attribute("open") is not None

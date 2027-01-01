@@ -1054,6 +1054,13 @@
     "source": "https://www.fonearena.com/blog/?p=492333",
     "checked": "2026-12-31"
    }
+  },
+  "Apple iPhone SE 2022 (iPhone SE 3)": {
+   "mah": {
+    "value": 2018,
+    "source": "https://9to5mac.com/2022/12/29/iphone-battery-mah-capacity-list/",
+    "checked": "2026-12-31"
+   }
   }
  },
  "tried": {

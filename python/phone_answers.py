@@ -84,7 +84,7 @@ def verdict(row: dict, phones: list[dict], hi: bool) -> str:
         if weak:
             parts.append(f"Skip it if {weak[0]}.")
         if not good:
-            parts.insert(0, f"The {name} covers everyday use, but we found nothing on record that beats most phones {f'near its {at}' if row.get('p') else 'on our list'}.")
+            parts.insert(0, f"The {name} covers everyday use, but nothing in its specifications beats most phones {f'near its {at}' if row.get('p') else 'on our list'}.")
     return " ".join(parts)
 
 
@@ -224,6 +224,10 @@ def launches() -> dict:
 BANDS = {"/seo/phones-under-10000.html": (0, 10000), "/answers/5g-mobile-under-20000/": (10000, 20000), "/answers/5g-mobile-under-25000/": (20000, 25000),
          "/answers/5g-mobile-under-30000/": (25000, 30000), "/seo/gaming-phone-buying-guide.html": (30000, 50000), "/compare/": (50000, 10 ** 9)}
 
+# These two pages are not about one budget, so the heading says which phones follow.
+MORE = {"/compare/": ("Phones above ₹50,000: buy or skip?", "₹50,000 से ऊपर के फ़ोन: लें या नहीं?"),
+        "/seo/gaming-phone-buying-guide.html": ("Phones from ₹30,000 to ₹50,000: buy or skip?", "₹30,000 से ₹50,000 तक के फ़ोन: लें या नहीं?")}
+
 
 def lead_in(root: Path, phones: list[dict], listed: set[str], today: date) -> int:
     """Links from pages Google opens to phone pages that no such page mentions yet."""
@@ -240,7 +244,8 @@ def lead_in(root: Path, phones: list[dict], listed: set[str], today: date) -> in
         markup = path.read_text("utf-8")
         if 'http-equiv="refresh"' in markup:
             return
-        found = re.search(r'<section[^>]*id="(?:browse-more|cw-asked)"', markup)
+        # On the guides hub the guides come first; twelve launches used to fill its first screen.
+        found = None if (route, ident) == ("/guides/", "new-phones") else re.search(r'<section[^>]*id="(?:browse-more|cw-asked)"', markup)
         at = found.start() if found else markup.rindex("</main>")
         box = "container cw-faqs cw-new" if route in ("/", "/hi/") else "cw-faqs cw-new"
         path.write_text((markup[:at] + f'<section class="{box}" id="{ident}"><h2>{title}</h2>{body}</section>' + markup[at:]).replace("</head>", CSS + "</head>", 1), "utf-8")
@@ -269,7 +274,7 @@ def lead_in(root: Path, phones: list[dict], listed: set[str], today: date) -> in
             chosen.sort(key=lambda p: (dates.get(p["u"], {}).get("announced", ""), p["p"][2]), reverse=True)
             if chosen:
                 body = "<p>" + " · ".join(link(p, hi, root) for p in chosen[:24]) + "</p>"
-                put(where, "more-phones", "इस बजट के और फ़ोन: लें या नहीं?" if hi else "More phones at this price: buy or skip?", body)
+                put(where, "more-phones", (MORE.get(route) or ("More phones at this price: buy or skip?", "इस बजट के और फ़ोन: लें या नहीं?"))[hi], body)
     return added
 
 

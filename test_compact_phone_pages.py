@@ -1,11 +1,13 @@
 """Contracts for the short, tap-to-open phone layout. Run after the public build."""
 import re
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
+from unittest.mock import patch
 from pathlib import Path
 
 from python import compact_phone_pages as compact
 from python.phone_offer_box import box
+from python.product_store_offer_notes import IST
 
 PUBLIC = Path(__file__).resolve().parent / "public"
 ROW = {"n": "Test Phone 5G", "b": "Test", "u": "/phones/test/", "s": {"main": 50, "mah": 5000, "inch": 6.7},
@@ -56,6 +58,15 @@ class OfferBox(unittest.TestCase):
         self.assertIn("Year End Sale", box(plain, False, date(2026, 12, 30)))
         self.assertNotIn("Year End Sale", box(plain, False, date(2026, 12, 31)))
 
+    def test_default_offer_clock_expires_at_midnight_in_india(self):
+        for minute, second, visible in ((29, 59, True), (30, 0, False)):
+            instant = datetime(2026, 12, 31, 18, minute, second, tzinfo=timezone.utc)
+            with self.subTest(utc=instant), patch("python.phone_offer_box.datetime", wraps=datetime) as clock:
+                clock.now.side_effect = lambda tz: instant.astimezone(tz)
+                for hi in (False, True):
+                    self.assertEqual("pc-offers pc-saves" in box(self.N6, hi), visible)
+                clock.now.assert_called_with(IST)
+
     def test_no_amount_is_made_up_and_no_empty_copy_button(self):
         shown = box({"n": "Test Phone", "p": [20999, "Flipkart", "2026-12-21", ""]}, False, date(2026, 12, 25))
         self.assertNotIn("₹", shown)
@@ -104,7 +115,7 @@ class Published(unittest.TestCase):
         saving = [p for p, m in self.pages.items() if 'pc-offers pc-saves' in m]
         for path, markup in self.pages.items():
             self.assertEqual(markup.count('class="pc-offers'), 1, path)
-        if date.today() <= date(2026, 12, 31):
+        if datetime.now(IST).date() <= date(2026, 12, 31):
             self.assertGreater(len(saving), 9)
 
     def test_only_real_photos_lead_the_page(self):

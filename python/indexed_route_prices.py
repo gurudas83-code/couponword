@@ -83,7 +83,6 @@ def block(models, hindi):
             cells.append('<li><a href="https://www.croma.com/samsung-galaxy-a56-5g-8gb-ram-128gb-awesome-midnight-blue-/p/325048">Croma · Awesome Midnight Blue</a> · ₹42,999 · '
                          '<time datetime="2026-12-21">21 Dec 2026</time> · PIN 400049. '
                          + l("Different colour from the Flipkart listing; confirm delivery.", "Flipkart की लिस्टिंग से रंग अलग है; डिलीवरी की पुष्टि करें।") + '</li>')
-            cells.append(f'<li><a href="https://www.croma.com/samsung-galaxy-a56-5g-8gb-ram-128gb-awesome-lightgray-/p/314442">Croma · 8/128 Lightgray</a> · {l("listing discontinued; no price shown (21 Dec 2026)", "इस लिस्टिंग पर बिक्री बंद और कीमत नहीं दिखी (21 दिसंबर 2026)")}</li>')
         if _slug == "vivo-t4x-5g":
             cells.append('<li><a href="https://www.croma.com/vivo-t4x-5g-8gb-ram-128gb-pronto-purple-/p/314879">Croma · Pronto Purple</a> · '
                          + l("retailer marked this listing discontinued; no visible price (21 Dec 2026).", "इस लिस्टिंग पर बिक्री बंद दिखी; कीमत नहीं दिखी (21 दिसंबर 2026)।") + '</li>')

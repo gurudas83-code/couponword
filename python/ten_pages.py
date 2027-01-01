@@ -24,15 +24,15 @@ STYLE = ("<style>.ten-pick{width:100%;border-collapse:collapse;table-layout:fixe
 
 # route: title without the month, opening line, the four questions. {Name} becomes "Name (₹price)".
 E20 = ("5G phones under ₹20,000: 5 picks",
-       "Most people should buy the {realme P3}. For steadier photos take the {POCO M7 Pro 5G}; for the longest battery, the {vivo T4x 5G}. For the longest updates at the least cost, look at the {Samsung Galaxy F16 5G}.",
+       "Most people should buy the {realme P3}. For steadier photos take the {POCO M7 Pro 5G}; for a quick chip and a long battery, the {vivo T4x 5G}. For six years of updates, look at the {Samsung Galaxy F16 5G}.",
        (("Which is the best 5G phone under ₹20,000?", "The {realme P3}, for most people: 8 GB of RAM, an AMOLED screen and a 6,000 mAh battery in one phone. The others on this page beat it at one thing each."),
-        ("Do these phones come with a charger?", "The realme P3, POCO M7 Pro and vivo T4x do. For the Samsung Galaxy F16 the box list does not say, so ask the seller."),
+        ("Do these phones come with a charger?", "The realme P3, POCO M7 Pro and vivo T4x do. The Samsung Galaxy F16 box lists a USB-C cable but no wall charger, so add its cost."),
         ("How many years will a phone under ₹20,000 last?", "Plan on three to four. Security updates for the realme P3 end around March 2029 and for the vivo T4x around March 2028. The Samsung F16 is promised six years from launch."),
         ("What if I want to spend less?", "The {POCO M7 Pro 5G} is the cheapest of our five. For less than that, see <a href=\"/seo/phones-under-10000.html\">phones under ₹10,000</a>, which are mostly 4G.")))
 H20 = ("₹20,000 तक के 5G फ़ोन: 5 पसंद",
-       "ज़्यादातर लोग {realme P3} लें। कम रोशनी की फ़ोटो के लिए {POCO M7 Pro 5G} और लंबी बैटरी के लिए {vivo T4x 5G} देखें। कम पैसे में सबसे लंबे अपडेट चाहिए तो {Samsung Galaxy F16 5G}।",
+       "ज़्यादातर लोग {realme P3} लें। कम रोशनी की फ़ोटो के लिए {POCO M7 Pro 5G} और लंबी बैटरी के लिए {vivo T4x 5G} देखें। छह साल के अपडेट चाहिए तो {Samsung Galaxy F16 5G}।",
        (("₹20,000 तक का सबसे बढ़िया 5G फ़ोन कौन सा है?", "ज़्यादातर लोगों के लिए {realme P3}: 8 GB RAM, AMOLED स्क्रीन और 6,000 mAh बैटरी एक साथ। बाकी चार फ़ोन किसी एक बात में इससे आगे हैं।"),
-        ("क्या इनके डिब्बे में चार्जर मिलता है?", "realme P3, POCO M7 Pro और vivo T4x में मिलता है। Samsung Galaxy F16 की बॉक्स सूची में साफ़ नहीं लिखा, इसलिए विक्रेता से पूछ लें।"),
+        ("क्या इनके डिब्बे में चार्जर मिलता है?", "realme P3, POCO M7 Pro और vivo T4x में मिलता है। Samsung Galaxy F16 के डिब्बे में USB-C केबल लिखी है, वॉल चार्जर नहीं; उसका खर्च जोड़ें।"),
         ("₹20,000 का फ़ोन कितने साल चलेगा?", "तीन से चार साल मानकर चलें। realme P3 के security update करीब मार्च 2029 तक और vivo T4x के करीब मार्च 2028 तक हैं। Samsung F16 में लॉन्च से छह साल का वादा है।"),
         ("इससे सस्ता कौन सा लें?", "हमारे पाँच में सबसे सस्ता {POCO M7 Pro 5G} है। उससे भी कम बजट है तो <a href=\"/hi/seo/phones-under-10000.html\">₹10,000 तक के फ़ोन</a> देखें, वे ज़्यादातर 4G हैं।")))
 PAGES = {
@@ -46,7 +46,7 @@ PAGES = {
         "Take the {POCO X7 Pro 5G} for speed and games. Take the {Samsung Galaxy M47 5G} for six years of updates, or the {vivo T5x 5G} for rough use and water. To spend much less, the {realme P3 5G} has an AMOLED screen.",
         (("Which is the best 5G phone under ₹30,000?", "The {POCO X7 Pro 5G} leads our ranking on its chip, battery and charging. It costs well under the limit too."),
          ("How many years will a phone under ₹30,000 last?", "It depends on the updates. The Samsung Galaxy M47 is promised six years; the POCO X7 Pro stops around January 2029."),
-         ("What if I want to spend less?", "See <a href=\"/answers/5g-mobile-under-25000/\">5G phones under ₹25,000</a>. Two of the phones on this page already cost less than that."))),
+         ("What if I want to spend less?", "See <a href=\"/answers/5g-mobile-under-25000/\">5G phones under ₹25,000</a>. Three of our five picks here already cost less than that."))),
     "/answers/camera-sabse-acha-under-30k/": ("Best camera phones under ₹30,000: 3 picks", "",
         (("Which phone has the best camera under ₹30,000?", "The {Nothing Phone (3a)}, for most people, because of its separate 2× zoom camera. For groups and rain, the {Samsung Galaxy A36 5G}."),
          ("Do these camera phones come with a charger?", "Only the POCO X7 Pro. The Nothing Phone (3a) and Galaxy A36 have none in the box."),
@@ -59,7 +59,7 @@ PAGES = {
          ("इससे ज़्यादा बजट हो तो?", "<a href=\"/hi/answers/camera-sabse-acha-under-30k/\">₹30,000 तक के कैमरा फ़ोन</a> देखें, वहाँ अलग ज़ूम कैमरा भी मिलता है।"))),
     "/answers/25000-tak-8gb-ram-mobile-college-use/": ("Best 8 GB RAM phones for college under ₹25,000", "", ()),
     "/seo/phones-under-10000.html": ("Phones under ₹10,000 in India: what is left",
-        "The {Samsung Galaxy F05} costs least, if your PIN has stock. The {Lava Bold N2 Lite} was listed too; the {Redmi A3x} has more storage. All three are 4G. We found no 5G phone in stock under ₹10,000.",
+        "Start with the {Lava Bold N2 Lite}: of our three picks, only this one was not marked Notify Me at our last check. The {Samsung Galaxy F05} costs less and the {Redmi A3x} has more storage, but the last listings we saw for both were Notify Me only. All three are 4G. We found no 5G phone in stock under ₹10,000.",
         (("Which is the best phone under ₹10,000?", "The {Samsung Galaxy F05}, if you can find it in stock: 25 W charging and four years of security updates from launch. The last listing we saw was Notify Me only."),
          ("Do these phones come with a charger?", "The Lava Bold N2 Lite and Redmi A3x list one. The Samsung Galaxy F05 does not, so add its cost."),
          ("How many years will a phone under ₹10,000 last?", "About two to three for calls, WhatsApp and UPI. With 3 or 4 GB of RAM it will feel slow sooner if you keep many apps open."))),
@@ -67,7 +67,7 @@ PAGES = {
         (("Do the Galaxy A36 and A56 come with a charger?", "No. Neither has one in the box. Both take up to 45 W."),
          ("Is there a cheaper choice than the Galaxy A36?", "The <a href=\"/phones/nothing-phone-3a/\">Nothing Phone (3a)</a>. It adds a 2× zoom camera, but it is rated only for splashes, while the A36 is IP67."))),
     "/tvs/42-inch/": ("42-inch TV in India: prices, size and desk fit",
-        "Every 42-inch TV on our list is an LG OLED, and the C6 is the one to look at. It suits a desk or a 4 to 6 ft seat. For a normal bedroom or DTH, a 43-inch LED costs far less.",
+        "Every 42-inch TV on our list is an LG OLED. The newest, the C6, costs over a lakh, and Reliance Digital showed it as unavailable online on 31 December 2026, so check stock first. If 107 cm of width fits, compare the 48-inch C6 too: Croma listed it for less that day. A 42-inch suits a desk or a 4 to 6 ft seat. For a normal bedroom or DTH, a 43-inch LED costs far less.",
         (("Which is the best 42-inch TV in India?", "The LG OLED evo C6 42 (OLED42C6PLA) is the newest one we could price. Check stock and the India warranty first."),
          ("How many years will a 42-inch OLED last?", "No maker gives a figure in years. Ask how long the panel is covered, and avoid leaving a still picture on it for hours."),
          ("What is cheaper than a 42-inch OLED?", "A <a href=\"/tvs/43-inch/\">43-inch LED TV</a>. It is almost the same width and costs far less."))),

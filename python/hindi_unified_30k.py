@@ -298,10 +298,7 @@ def quick_answer(ranked, name_for, *, hi=True):
         result += f' कम बजट में हमारी पसंद {brief(budget)} है।' if hi else f' Our lower-budget pick is {brief(budget)}.'
     if hi:
         result = (
-            "भारी गेम खेलते हैं तो गेम वाले विकल्प से शुरू करें; कॉल, WhatsApp और YouTube के लिए "
-            "सबसे तेज़ चिप ज़रूरी नहीं। कई साल चलाना है तो लॉन्च से बचे सुरक्षा अपडेट देखें। "
-            "कैमरा पहले है तो दुकान में उसी रोशनी में फ़ोटो और चलता हुआ वीडियो मिलाएँ; सिर्फ़ MP देखकर न चुनें। "
-            + result
+            result + " छह साल के अपडेट के लिए Samsung Galaxy M47 5G और पानी-धूल से बचाव के लिए vivo T5x 5G देखें।"
         )
         away = picks.load()["not_at_pin"]
         candidates = [ranked[0], budget] if budget and budget is not ranked[0] else [ranked[0]]

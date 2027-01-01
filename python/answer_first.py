@@ -32,6 +32,12 @@ WRITTEN = {
                                                   "इसलिए खरीदने से पहले उसी फ़ोन की असली फ़ोटो देखें।", AFTER_H1),
     "/hi/seo/phones-under-50000.html": ("₹50,000 तक के फ़ोन में पहले तय करें कि आपको कैमरा, गेमिंग या बैटरी में से क्या सबसे ज़्यादा चाहिए। फिर उसी RAM और स्टोरेज वाले दो-तीन फ़ोन मिलाएँ। "
                                          "नीचे के दाम पुरानी तारीख के हैं, इसलिए आज का दाम दुकान पर देखें।", AFTER_H1),
+    "/seo/camera-megapixels-vs-quality.html": ("No, more megapixels do not mean better photos. They only count the dots in a picture. For photos indoors or at night, "
+                                               "look for OIS on the main camera first, then check real sample photos from that exact phone.", AFTER_H1),
+    "/seo/phone-charging-watts-vs-time.html": ("No, a bigger watt number does not tell you how many minutes a full charge takes. Phones slow down as the battery fills, "
+                                               "and you get the top speed only with the right charger and cable. Compare tested full-charge times instead.", AFTER_H1),
+    "/seo/128gb-vs-256gb-phone-storage.html": ("Take 256 GB if you shoot a lot of video, play large games or plan to keep the phone for years, because most phones cannot add storage later. "
+                                               "128 GB is enough if you mostly stream and move photos to a computer or the cloud.", AFTER_H1),
     "/answers/phone-for-office-use-under-20000/": ("For office work under ₹20,000, look at the Samsung Galaxy F16 5G first: it has a sharp AMOLED screen and a six-year security promise from launch. "
                                                    "Choose the vivo T4x 5G instead if you travel and want the larger battery.", AFTER_H1),
     "/hi/answers/phone-under-25000-with-amoled-ois-and-8gb-ram/": ("₹25,000 से कम में AMOLED, OIS और 8 GB असली RAM तीनों चाहिए तो realme P3 Pro 5G, POCO X7 Pro और Nothing Phone (3a) देखें। "

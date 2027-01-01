@@ -341,7 +341,7 @@ def earbud_table(items):
                     '</td><td>' + cell("Buds+case ANC on (h)") + '</td><td>' + cell("Buds+case ANC off (h)") +
                     '</td><td>' + cell("IP rating") + '</td></tr>')
     return ('<div class="cw-table-wrap" role="region" tabindex="0" aria-label="Scrollable comparison table"><table class="cw-earbud-table">'
-            '<caption>Maker maximums, not lab results. Compare mode and fit; see the individual cards for the test conditions. — means the maker’s page we read does not say.</caption>'
+            '<caption>Maker maximums, not lab results. Compare mode and fit; see the individual cards for the test conditions. — means we have no figure for that mode; see the model’s card.</caption>'
             '<thead><tr><th scope="col">Model</th><th scope="col">Listening ANC</th><th scope="col">Buds only · ANC on</th>'
             '<th scope="col">With case · ANC on</th><th scope="col">With case · ANC off</th><th scope="col">IP rating</th></tr></thead>'
             '<tbody>' + "".join(rows) + '</tbody></table></div>')
@@ -540,7 +540,7 @@ def hub(category, items):
     serialized = json.dumps({"category": category, "records":[item_payload(x) for x in items]},
                             ensure_ascii=False).replace("<", "\\u003c").replace("&","\\u0026")
     is_earbuds = category == "accessories"
-    eyebrow = ("India buying desk · source audit 5 Dec 2026" if is_earbuds
+    eyebrow = ("Earbuds buying guide · India" if is_earbuds
                else "India · 5 November 2026 · Dated research snapshot")
     listing = earbud_groups(items) if is_earbuds else '<div class="cr-grid" id="cr-grid">' + ''.join(card(x) for x in items) + '</div>'
     direct_answer = """<section class="cw-direct-answer"><h2>Compare like with like</h2>
@@ -557,7 +557,7 @@ def hub(category, items):
 <section class="{hero_class}"><div>
 <p class="cr-eyebrow">{eyebrow}</p>
 <h1>{esc(title)}</h1>
-<p>Compare fit, listening ANC, battery and codecs for 20 India-market earbuds. See every source and buy only after checking the exact listing.</p>
+<p>Pick by what you need: long battery with noise cancelling on, a case that survives dust, or the best match for your phone. Makers’ figures, not our tests.</p>
 {('<div class="cw-earbud-metrics"><span><strong>20</strong> model dossiers</span><span><strong>' + str(sum(len(public_specs(x)) for x in items)) + '</strong> linked specification fields</span><span><strong>3</strong> retailer paths per model</span></div>') if is_earbuds else ""}\n<p class="cw-buying-steps"><strong>How to use:</strong> Choose a model → check its specification and exact size/variant → open a verified listing or a labelled retailer search. Confirm today's price and stock at the retailer.</p>
 <p class="cw-research-disclosure">Manufacturer claims, not hands-on tests. Prices and stock are not live.</p>
 <div class="cr-actions"><a class="cr-primary" href="#research-list">Browse all 20</a><a href="/{esc(category)}/">Accessories buying guide</a></div></div>

@@ -51,7 +51,7 @@ GUIDE_COPY = {
   ("बड़ी कीमत, बड़ी अपेक्षा", "इस स्तर पर डिस्प्ले, कैमरा स्थिरीकरण, अपडेट नीति, नेटवर्क संगतता और दीर्घकालिक विश्वसनीयता के प्रमाण तलाशें। बड़े ब्रांड या ऊँची कीमत को अपने आप बेहतर प्रदर्शन का प्रमाण न मानें।"),
   ("परीक्षण के तरीके की तुलना", "अलग-अलग वेबसाइटों के बैटरी या कैमरा स्कोर बिना एक जैसी परीक्षण-पद्धति के सीधे तुलनीय नहीं होते। परीक्षण की तारीख, सॉफ़्टवेयर संस्करण और उपयोग की गई डिवाइस भी पढ़ें।"),
   ("खरीदने से पहले", "अंग्रेज़ी शॉर्टकट का संदर्भ ₹45,000 से ₹50,000 से कम है। मौजूदा कीमत, एक्सचेंज, वारंटी, अधिकृत विक्रेता और स्टॉक को भुगतान से पहले स्वतंत्र रूप से जाँचें।")]),
- "camera-phone-buying-guide": ("भारत में Best Camera Phones (2026): अपने लिए सही phone कैसे चुनें", [
+ "camera-phone-buying-guide": ("कैमरा फ़ोन कैसे चुनें", [
   ("पहले तय करें phone से क्या काम लेना है", "आपको family photos लेनी हैं, बच्चों की moving photos, रात में photos, portrait, landscape, selfie या video बनानी है—यह पहले तय करें। आपका main use पता होगा तो सही phones shortlist करना आसान रहेगा।"),
   ("Main camera, OIS और video को अलग-अलग देखें", "सिर्फ 50MP या 200MP देखकर phone को best मत मानिए। Sensor, lens, image processing, OIS (Optical Image Stabilization), ultrawide और telephoto भी देखिए। Video के लिए 4K, stabilization और moving subjects का actual result check करें।"),
   ("Camera specs को असली samples के साथ समझें", "Daylight, low-light, skin tones, portrait edges और zoom के original-size samples देखिए। Samples same conditions में compare करें। Manufacturer specs आपको hardware बताते हैं, लेकिन photo quality समझने के लिए independent camera tests भी ज़रूरी हैं।"),

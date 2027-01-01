@@ -116,7 +116,7 @@ def _feet(diagonal: float, hi: bool) -> list[str]:
 
 
 def _distance_table(hi: bool, sizes) -> str:
-    head = (["TV", "सिनेमा जैसा (40°)", "रोज़ का TV (32°)", "आराम से (26°)"] if hi else ["TV", "Cinema feel (40°)", "Everyday TV (32°)", "Relaxed (26°)"])
+    head = (["TV", "सिनेमा जैसा (40°)", "फ़िल्म और खेल (32°)", "रोज़ का TV, DTH (26°)"] if hi else ["TV", "Cinema feel (40°)", "Films and sport (32°)", "Everyday, DTH (26°)"])
     return _table(head, [_feet(s, hi) for s in sizes], "TV से दूरी" if hi else "Viewing distance by TV size")
 
 
@@ -126,11 +126,11 @@ def tv75(root: Path, hi: bool) -> None:
     markup = path.read_text("utf-8")
     if hi:
         title, h1 = "75 इंच TV कितनी दूरी से देखें? कमरे का साइज़ और मॉडल", "75 इंच TV के लिए कितनी दूरी चाहिए?"
-        description = "75 इंच TV के लिए 9 से 12 फ़ुट दूरी ज़्यादातर घरों में ठीक है। Samsung 7.5 और Bajaj 12–14 फ़ुट क्यों कहते हैं, और देखने लायक 4 मॉडल।"
-        body = (f"<p><strong>ज़्यादातर घरों में 9 से 12 फ़ुट।</strong> यह दूरी सोफ़े से स्क्रीन तक की है, दीवार से दीवार तक की नहीं। 8 फ़ुट से कम जगह हो तो 55 या 65 इंच देखें।</p>"
+        description = "75 इंच TV के लिए रोज़ 10 से 12 फ़ुट और फ़िल्मों के लिए 8 से 10 फ़ुट दूरी रखें। Samsung 7.5 और Bajaj 12–14 फ़ुट क्यों कहते हैं, और देखने लायक 4 मॉडल।"
+        body = (f"<p><strong>रोज़ के TV के लिए 10 से 12 फ़ुट, 4K फ़िल्मों के लिए 8 से 10 फ़ुट।</strong> सोफ़े से स्क्रीन तक नापें, दीवार से दीवार तक नहीं। 10 फ़ुट पर आम तौर पर 65 इंच काफ़ी है; बड़ी तस्वीर चाहिए तो 75 लें। 8 फ़ुट से कम हो तो 55 या 65 इंच देखें।</p>"
                 f"<h3>हर कंपनी अलग दूरी क्यों बताती है?</h3><p>{LINK(SAMSUNG, 'Samsung UK')} 7.5 फ़ुट कहता है, {LINK(LG, 'LG India')} 2.8 से 3.5 मीटर (करीब 9 से 11.5 फ़ुट), और {LINK(BAJAJ, 'Bajaj Finserv')} 12 से 14 फ़ुट। "
                 f"तीनों अलग एहसास की बात कर रहे हैं। 7.5 फ़ुट पर 75 इंच की स्क्रीन आपकी नज़र का {angle(75, 7.5)}° घेरती है, जैसे सिनेमा में। 12 फ़ुट पर वही स्क्रीन {angle(75, 12)}° घेरती है, जो समाचार और सीरियल के लिए आरामदेह है।</p>"
-                "<ul><li><strong>ज़्यादातर 4K फ़िल्में और गेम:</strong> 8 से 9 फ़ुट भी चलेगा।</li><li><strong>DTH, केबल और पुराने वीडियो:</strong> 10 फ़ुट या ज़्यादा रखें। पास से कम क्वालिटी वाला वीडियो धुंधला दिखता है।</li></ul>"
+                "<ul><li><strong>ज़्यादातर 4K फ़िल्में और गेम:</strong> 8 से 10 फ़ुट ठीक है।</li><li><strong>DTH, केबल और पुराने वीडियो:</strong> 10 फ़ुट या ज़्यादा रखें। पास से कम क्वालिटी वाला वीडियो धुंधला दिखता है।</li></ul>"
                 + _distance_table(True, (55, 65, 75)) + "<p>टेबल का हिसाब हमारा है: स्क्रीन की चौड़ाई और नज़र के कोण से निकाला गया। अपनी पसंद से थोड़ा आगे-पीछे कर सकते हैं।</p>"
                 )
         markup = swap(markup, "करीब 12 फ़ुट या उससे ज़्यादा दूरी पर 75 इंच से शुरुआत करें। नीचे 4 मॉडल हैं; हर जानकारी कंपनी या दुकान के स्रोत से ली गई है, जो पक्की नहीं है वह नहीं दिखाई गई।",
@@ -139,11 +139,11 @@ def tv75(root: Path, hi: bool) -> None:
         landmark, heading = r"<h2>75 इंच के मॉडल</h2>", "सीधा जवाब"
     else:
         title, h1 = "75-inch TV viewing distance in feet, and models in India", "How far should you sit from a 75-inch TV?"
-        description = "Sit 9 to 12 ft from a 75-inch TV in most Indian homes. Why Samsung says 7.5 ft and Bajaj 12–14 ft, a distance table, and 4 models to look at."
-        body = (f"<p><strong>About 9 to 12 ft suits most homes.</strong> Measure from the sofa to the screen, not wall to wall. With less than 8 ft, look at 55 or 65 inches.</p>"
+        description = "Sit 10 to 12 ft from a 75-inch TV for everyday viewing, 8 to 10 ft for 4K films. Why Samsung says 7.5 ft and Bajaj 12–14 ft, a distance table, and 4 models to look at."
+        body = (f"<p><strong>About 10 to 12 ft for everyday TV, 8 to 10 ft for 4K films.</strong> Measure from the sofa to the screen, not wall to wall. At 10 ft, 65 inches is the usual choice; take 75 if you want a bigger picture. With less than 8 ft, look at 55 or 65 inches.</p>"
                 f"<h3>Why does every site give a different number?</h3><p>{LINK(SAMSUNG, 'Samsung UK')} says 7.5 ft, {LINK(LG, 'LG India')} says 2.8 to 3.5 m (about 9 to 11.5 ft) and {LINK(BAJAJ, 'Bajaj Finserv')} says 12 to 14 ft. "
                 f"They are describing different feelings. At 7.5 ft a 75-inch screen fills {angle(75, 7.5)}° of your view, like a cinema seat. At 12 ft it fills {angle(75, 12)}°, which is easier for news and serials.</p>"
-                "<ul><li><strong>Mostly 4K films and games:</strong> 8 to 9 ft works.</li><li><strong>DTH, cable and older videos:</strong> keep 10 ft or more. Low-quality video looks soft up close.</li></ul>"
+                "<ul><li><strong>Mostly 4K films and games:</strong> 8 to 10 ft works.</li><li><strong>DTH, cable and older videos:</strong> keep 10 ft or more. Low-quality video looks soft up close.</li></ul>"
                 + _distance_table(False, (55, 65, 75)) + "<p>The table is our own arithmetic from screen width and viewing angle. Move a little either way to taste.</p>"
                 )
         markup = swap(markup, "Start with 75 inch at about 12 ft or more. Below are 4 models; every spec comes from a maker or retailer source, and unconfirmed fields are left out.",
@@ -158,7 +158,7 @@ def tv_choose(root: Path) -> None:
     markup = path.read_text("utf-8")
     title, h1 = "What size TV for my room? Distance in feet, LED vs QLED", "What size TV should you buy for your room?"
     description = "6 ft away: 43 inch. 8 ft: 50–55. 10 ft: 65. 12 ft: 75 or 85. Then match the panel to your room’s light. A TV size table in feet for Indian homes."
-    body = ("<p><strong>Measure from your eyes at the sofa to the front of the screen.</strong> Then find your distance in the table. The sizes in the banner above sit near the relaxed column. If you watch mostly 4K films, use the cinema column.</p>"
+    body = ("<p><strong>Measure from your eyes at the sofa to the front of the screen.</strong> Then find your distance in the table. The sizes in the banner match the everyday column. If you mostly watch 4K films or sport, use the middle column.</p>"
             + _distance_table(False, (43, 50, 55, 65, 75))
             + f"<p>Brands disagree because they assume different viewing. {LINK(SAMSUNG, 'Samsung UK')} uses a cinema-like 40° view, so it puts a 55-inch TV at 5.5 ft. {LINK(LG, 'LG India')} says 1.8 to 2.3 m for 55 inches, about 6 to 7.5 ft. The table is our own arithmetic from screen width and angle.</p>"
             "<ul><li><strong>Sun on the screen, lights on:</strong> QLED or Mini LED, and check reflections in the shop.</li><li><strong>Films at night, lights off:</strong> OLED has the deepest black.</li>"
@@ -267,9 +267,9 @@ def a36_a56(root: Path, hi: bool) -> None:
                 + "<p><strong>शादी या घर के अंदर ग्रुप वीडियो बनाते हैं?</strong> 1× मुख्य कैमरे से दोनों 4K/30 fps रिकॉर्ड करते हैं। फ़्रेम में सबको लेने के लिए अल्ट्रावाइड पर जाएँ, तो A56 4K/30 fps रिकॉर्ड करता है; A36 का अल्ट्रावाइड 1080p तक है। अगर आप ज़्यादातर 1× पर शूट करते हैं, तो केवल 4K के लिए A56 पर ज़्यादा देने की ज़रूरत नहीं।</p>"
                 + f"<p>वीडियो मोड की तुलना: {LINK(india_review, 'Gadgets 360 की जाँच')}। कम रोशनी में इनमें से कोई रिज़ॉल्यूशन अपने आप बेहतर वीडियो की गारंटी नहीं देता।</p>"
                 + _table(["क्या देखा", "Galaxy A36", "Galaxy A56"], [["Wi-Fi पर लगातार ब्राउज़िंग", clock(t["a36"]["run"]), f'<strong>{clock(t["a56"]["run"])}</strong>'], ["Genshin Impact, सबसे ऊँची ग्राफ़िक्स", f'{fps("a36")} fps', f'<strong>{fps("a56")} fps</strong>'],
-                                                                      ["Gadgets 360: PCMark Work 3.0", "12 घंटे 2 मिनट", "12 घंटे 13 मिनट"], ["अल्ट्रावाइड कैमरा", "8 MP", "<strong>12 MP</strong>"], ["सिक्योरिटी अपडेट", "6 साल", "6 साल"], ["चार्जिंग", "45 W तक", "45 W तक"]], "A36 और A56 का फ़र्क")
+                                                                      ["Gadgets 360: PCMark Work 3.0", "12 घंटे 2 मिनट", "12 घंटे 13 मिनट"], ["अल्ट्रावाइड कैमरा", "8 MP", "<strong>12 MP</strong>"], ["सुरक्षा अपडेट", "31 मार्च 2031 तक", "<strong>31 मार्च 2032 तक</strong>"], ["चार्जिंग", "45 W तक", "45 W तक"]], "A36 और A56 का फ़र्क")
                 + f"<p>बैटरी और गेम के नतीजे Notebookcheck के टेस्ट से हैं ({LINK(t['a36']['url'], 'A36')}, {LINK(t['a56']['url'], 'A56')})। उन्होंने यूरोप वाले यूनिट जाँचे और A36 का वेरिएंट 6 GB RAM वाला था, इसलिए इसे भारत के यूनिट का नतीजा न मानें। {LINK(india_review, 'Gadgets 360')} के PCMark टेस्ट में सिर्फ़ 11 मिनट का अंतर था। काम और टेस्ट अलग हैं, इसलिए इन नतीजों से अपने फ़ोन का बैकअप तय न करें।</p>"
-                "<ul><li><strong>A56 लें अगर:</strong> भारी गेम खेलते हैं या अक्सर वाइड ग्रुप फ़ोटो लेते हैं।</li><li><strong>A36 लें अगर:</strong> बचे पैसे से चार्जर और कवर लेना है। "
+                "<ul><li><strong>A56 लें अगर:</strong> भारी गेम खेलते हैं, अक्सर वाइड ग्रुप फ़ोटो लेते हैं या एक साल ज़्यादा सुरक्षा अपडेट चाहिए।</li><li><strong>A36 लें अगर:</strong> बचे पैसे से चार्जर और कवर लेना है। "
                 '<a href="/hi/guides/charger-in-box/">दोनों के डिब्बे में चार्जर नहीं आता</a>।</li></ul>')
         landmark, heading = r'<section[^>]*>\s*<h2>पैसे देने से पहले</h2>', "सीधी बात"
     else:
@@ -277,10 +277,11 @@ def a36_a56(root: Path, hi: bool) -> None:
         description = "Galaxy A36 vs A56 on gaming, heating, ultrawide photos and battery tests, with dated India prices. See when the A56 is worth paying extra for."
         price = (f"<p>For the same 8 GB / 128 GB version we saw the A36 ({low[2]}) at {rupees(low[0])} and the A56 ({high[2]}) at {rupees(high[0])}, so the A56 cost {more} more (Flipkart, {day(max(low[1], high[1]))}). Colours and dates can change the price. These are recorded listing prices, not today’s checkout total.</p>" if known else "")
         body = (f"<p><strong>Pay extra for the A56 if demanding games or its ultrawide camera matter to you.</strong> Start with the A36 for calls, messaging and video. If battery life alone matters, compare a test that matches your usage before paying more.</p>{price}"
+                + f"<p><strong>Filming groups?</strong> Both record 4K at 30 fps on the main camera. On the ultrawide, the A56 records 4K at 30 fps and the A36 stops at 1080p ({LINK(india_review, 'Gadgets 360')}).</p>"
                 + _table(["What was checked", "Galaxy A36", "Galaxy A56"], [["Non-stop Wi-Fi browsing", clock(t["a36"]["run"]), f'<strong>{clock(t["a56"]["run"])}</strong>'], ["Genshin Impact, highest graphics", f'{fps("a36")} fps', f'<strong>{fps("a56")} fps</strong>'],
-                                                                          ["Gadgets 360: PCMark Work 3.0", "12 h 2 min", "12 h 13 min"], ["Ultrawide camera", "8 MP", "<strong>12 MP</strong>"], ["Security updates", "6 years", "6 years"], ["Charging", "up to 45 W", "up to 45 W"]], "Galaxy A36 and A56 compared")
+                                                                          ["Gadgets 360: PCMark Work 3.0", "12 h 2 min", "12 h 13 min"], ["Ultrawide camera", "8 MP", "<strong>12 MP</strong>"], ["Security updates", "until 31 March 2031", "<strong>until 31 March 2032</strong>"], ["Charging", "up to 45 W", "up to 45 W"]], "Galaxy A36 and A56 compared")
                 + f"<p>Battery and game results are from Notebookcheck’s tests ({LINK(t['a36']['url'], 'A36')}, {LINK(t['a56']['url'], 'A56')}). They used European units, and their A36 had 6 GB of RAM, so do not treat those numbers as India-unit results. In {LINK(india_review, 'Gadgets 360')}’s PCMark workload the gap was only 11 minutes. Different tests are not a prediction of your battery life.</p>"
-                "<ul><li><strong>Choose the A56 if</strong> you play demanding games or often take wide group photos.</li><li><strong>Choose the A36 if</strong> you would rather spend the difference on a charger and case. "
+                "<ul><li><strong>Choose the A56 if</strong> you play demanding games, often take wide group photos, or want one more year of security updates.</li><li><strong>Choose the A36 if</strong> you would rather spend the difference on a charger and case. "
                 '<a href="/guides/charger-in-box/">Neither has a charger in the box</a>.</li></ul>')
         landmark, heading = r"<section[^>]*>\s*<h2>Before paying</h2>", "The short version"
     markup = after_h1(lower_prices(retitle(markup, title, description, h1), landmark), _block(heading, body) + heat_and_quick_answers(hi))

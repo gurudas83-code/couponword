@@ -1000,6 +1000,9 @@ def build(output: Path) -> Path:
     print("Ten pages to lift first:", publish_ten_pages(output))
     from python.unread_answers_design import publish_indexed_boxes
     print("New indexed buyer pages in boxes:", publish_indexed_boxes(output))
+    # The guide pages in the same tap-to-open boxes as the TV pages.
+    from python.box_pages import publish as publish_box_pages
+    print("Guide pages in boxes:", publish_box_pages(output))
     _write_discovery_release_manifest(output)
     _validate_public_content(output)
     return output

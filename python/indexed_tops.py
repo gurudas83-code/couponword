@@ -20,7 +20,7 @@ from python.phone_fact_pages import rupees
 NAMES = {"samsung|galaxy a36 5g": "Samsung Galaxy A36", "samsung|galaxy a56 5g": "Samsung Galaxy A56", "nothing|phone 3a": "Nothing Phone (3a)",
          "poco|x7 pro": "POCO X7 Pro", "oneplus|nord 4": "OnePlus Nord 4", "google|pixel 9a": "Google Pixel 9a"}
 # Distance from the sofa to the screen -> size, as on /tvs/how-to-choose/.
-DISTANCE = ((5, (32,)), (6, (43,)), (8, (50, 55)), (10, (65,)), (12, (75,)))
+DISTANCE = ((5, (32,)), (6, (43,)), (8, (50, 55)), (10, (65,)), (12, (75, 85)))
 
 
 def lab() -> list[dict]:
@@ -96,6 +96,8 @@ def gaming(root: Path) -> None:
                      "Measured Genshin Impact frame rates for five phones, from 24 to 59.5 fps, and why a 120 Hz screen does not mean 120 fps in games.",
                      "Which phone is good for gaming? Look at measured fps")
     markup = price_heading(lower_prices(markup, r'<section class="decision-support"'), False)
+    # A list of recently seen prices reads like gaming picks, and most of those phones are not.
+    markup = re.sub(r'<section class="budget-lanes".*?</section>', "", markup, count=1, flags=re.S)
     path.write_text(after_h1(markup, _block("The short version", body)), "utf-8")
 
 
@@ -179,7 +181,7 @@ def guides(root: Path) -> None:
     rows = (("/tvs/how-to-choose/", "What size TV for my room?", "6 ft: 43 inch. 8 ft: 50 to 55. 10 ft: 65. 12 ft: 75 or 85."),
             ("/guides/charger-in-box/", "Which phones come with a charger?", "A sourced list, phone by phone."),
             ("/answers/galaxy-a36-vs-galaxy-a56/", "Galaxy A36 or A56?", "A56 for heavy games or ultrawide photos; A36 for calls and video."),
-            ("/seo/phones-under-10000.html", "Is any good phone left under ₹10,000?", "Little is; see what is in stock and when to stretch."),
+            ("/seo/phones-under-10000.html", "Is any good phone left under ₹10,000?", "Very few, and all of ours are 4G. See what was in stock."),
             ("/accessories/earbuds-20/eb12/", "Do the OnePlus Buds Pro 3 work fully with my phone?", "Not Hi-Res on an iPhone, or on Android without LHDC."))
     items = "".join(f'<li><a href="{u}"><strong>{esc(q)}</strong></a> {esc(a)}</li>' for u, q, a in rows)
     path.write_text(after_h1(markup, _block("Quick answers", f"<ul>{items}</ul>")), "utf-8")

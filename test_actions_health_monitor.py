@@ -70,7 +70,8 @@ class ActionsHealthTests(unittest.TestCase):
         self.assertNotIn("GITHUB_TOKEN", body)
 
     def test_only_expected_workflows_are_monitored(self):
-        self.assertEqual(len(WORKFLOWS), 6)
+        # The retailer and research monitors run by hand only, so their age is no alarm.
+        self.assertEqual(set(WORKFLOWS), {"public-pages-artifact.yml", "static-seo-quality.yml", "research-quality.yml", "mobile-integrity-6h.yml"})
         self.assertNotIn("quickcommerce-comparison.yml", WORKFLOWS)
         self.assertNotIn("quickcommerce-private-smoke.yml", WORKFLOWS)
 

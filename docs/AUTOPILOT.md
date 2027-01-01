@@ -3,10 +3,16 @@
 ## The daily round (IST)
 | Time | What happens | Who |
 |---|---|---|
-| 14:13 | New phones, upcoming phones, missing phone specifications | scheduled task "new phones and missing specs" |
+| 08:50 | Data and tests, live pages, and the Render backend | GitHub, `research-quality.yml` |
+| 09:45, 21:45 | Reports a failed main job in one issue | GitHub, `actions-health.yml` |
+| 13:09 | Phone sources, links and answers | GitHub, `mobile-integrity-6h.yml` |
+| 14:13 | Health and repairs, new and upcoming phones, missing specifications, 10 old product pages, questions buyers ask | scheduled task "Coupon World daily work" |
 | 15:10 | Master check, including the live site | GitHub, `master-check.yml` |
-| 16:19 | Repairs a failed release, adds new TVs, earbuds, chargers and power banks, reads 10 old product pages again | scheduled task "Coupon World autopilot" |
 | 17:00 | The site is rebuilt, so prices past their age limit are hidden | GitHub, `public-pages-artifact.yml` |
+
+Sunday 09:51: every page Google has indexed and 20 phone pages are read and corrected, with research (scheduled task "Coupon World weekly page audit and research").
+
+The retailer source monitor, the research monitor and the coupon bot run by hand only since 31 December 2026.
 
 GitHub can start its jobs late.
 
@@ -19,6 +25,8 @@ The page, the hub link and the sitemap entry are made from the entry.
 
 ## TV pages
 Every TV in the catalogue has the same page in English and Hindi: six boxes, a list of buyer needs, questions, and links to every other TV. The words are made by `python/tv_facts_page.py` from `data/tv_facts.json`; dated prices come from the price files. To correct a specification, change that TV's entry in `data/tv_facts.json`. A new catalogue TV needs an entry there, or the build stops. TV model pages are kept out of Google (`HIDDEN` in `python/retired_pages.py`).
+
+Twelve guide pages, in English and Hindi, use the same tap-to-open boxes (`PAGES` in `python/box_pages.py`). It runs last, moves finished parts into boxes and stops the build if a word would be lost. A new section on such a page goes into the last box until it is named in one of the lists there.
 
 ## How old pages stay fresh
 `python scripts/refresh_queue.py --limit 10` lists the product pages that have waited longest. Each is compared with the maker's India page, and the result goes into `data/page_rechecks.json`. At 10 a day, all 338 products are covered in about 34 days.

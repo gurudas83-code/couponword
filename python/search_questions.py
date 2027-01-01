@@ -171,14 +171,14 @@ def _section(items, seen: str, hi: bool, phone: bool, links: str = "", home: str
             f'<p class="cw-asked-from">{note.format(day(seen, hi)) if rows else "Pick a phone to see what people ask about it."}</p>{"".join(rows)}{links}</section>')
 
 
-def _place(markup: str, block: str, phone: bool) -> str:
+def _place(markup: str, block: str, phone: bool, last: bool = False) -> str:
     """Phone answers join the questions panel. Elsewhere: ahead of the page's own FAQ, else near the end."""
     main = markup.find("<main")
     end = markup.rfind("</main>")
     if end < 0:
         raise ValueError("no main element")
     at = end
-    if not phone:
+    if not phone and not last:
         for pattern in (r'<section\b[^>]*>\s*<h2[^>]*>[^<]*(?:FAQ|Frequently asked|Quick answers|सवाल)', r'<section[^>]*\bid="browse-more"', r'<section[^>]*(?:feedback|useful)'):
             if found := re.search(pattern, markup[main:end], re.I):
                 at = main + found.start()
@@ -200,7 +200,7 @@ def publish(root: Path, today: date | None = None) -> dict:
         page = path.read_text("utf-8")
         if 'id="cw-asked"' in page or not (items or links):
             return
-        path.write_text(_place(page, _section(items, data["seen"], hi, phone, links, 'class="container"' if route == "/" else ""), phone), "utf-8")
+        path.write_text(_place(page, _section(items, data["seen"], hi, phone, links, 'class="container"' if route == "/" else ""), phone, last=route == "/guides/"), "utf-8")
         done["phones" if phone else "pages"] += 1
         done["answers"] += len(items)
 
