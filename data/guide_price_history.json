@@ -98,15 +98,18 @@
         "2026-12-28": 29990,
         "2026-12-29": 29990,
         "2026-12-30": 29990,
-        "2026-12-31": 29990
+        "2026-12-31": 29990,
+        "2027-01-01": 29990
       },
       "sellers": {
         "2026-12-30": "IWQNBecommerce",
-        "2026-12-31": "IWQNBecommerce"
+        "2026-12-31": "IWQNBecommerce",
+        "2027-01-01": "IWQNBecommerce"
       },
       "protect_fees": {
         "2026-12-30": 186,
-        "2026-12-31": 186
+        "2026-12-31": 186,
+        "2027-01-01": 186
       },
       "size": 43
     },
@@ -178,7 +181,8 @@
         "2027-01-01": "GRAHGOODS RETAIL"
       },
       "protect_fees": {
-        "2026-12-31": 129
+        "2026-12-31": 129,
+        "2027-01-01": 129
       }
     },
     {
@@ -206,7 +210,8 @@
         "2027-01-01": "OfficalMobileStore"
       },
       "protect_fees": {
-        "2026-12-31": 129
+        "2026-12-31": 129,
+        "2027-01-01": 129
       }
     },
     {
@@ -253,7 +258,8 @@
       },
       "protect_fees": {
         "2026-12-30": 129,
-        "2026-12-31": 129
+        "2026-12-31": 129,
+        "2027-01-01": 129
       }
     },
     {
@@ -278,20 +284,24 @@
       "seen": {
         "2026-12-28": 9999,
         "2026-12-30": 9999,
-        "2026-12-31": 9999
+        "2026-12-31": 9999,
+        "2027-01-01": 9999
       },
       "availability": {
         "2026-12-28": "sold_out",
         "2026-12-30": "sold_out",
-        "2026-12-31": "sold_out"
+        "2026-12-31": "sold_out",
+        "2027-01-01": "sold_out"
       },
       "protect_fees": {
         "2026-12-30": 49,
-        "2026-12-31": 49
+        "2026-12-31": 49,
+        "2027-01-01": 49
       },
       "sellers": {
         "2026-12-30": "mmkekin",
-        "2026-12-31": "BTPLD"
+        "2026-12-31": "BTPLD",
+        "2027-01-01": "BTPLD"
       }
     },
     {
@@ -333,10 +343,12 @@
       "url": "https://www.flipkart.com/sony-bravia-2-ii-108-cm-43-inch-ultra-hd-4k-led-smart-google-tv/p/itmfcc0fa647a566?pid=TVSHBYPVUQVUZHPT",
       "seen": {
         "2026-12-28": 52990,
-        "2026-12-31": 47981
+        "2026-12-31": 47981,
+        "2027-01-01": 47981
       },
       "sellers": {
-        "2026-12-31": "24HOURSEXPRESSDELIVERY"
+        "2026-12-31": "24HOURSEXPRESSDELIVERY",
+        "2027-01-01": "24HOURSEXPRESSDELIVERY"
       }
     },
     {
@@ -354,6 +366,42 @@
       "sellers": {
         "2026-12-31": "OmniTechRetail",
         "2027-01-01": "OmniTechRetail"
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "TCL 55P6L",
+      "size": 55,
+      "store": "Flipkart",
+      "id": "TVSHM58EHYTMJ5QZ",
+      "url": "https://www.flipkart.com/tcl-p6l-138-cm-55-inch-ultra-hd-4k-led-smart-google-tv-2026-memc-dolby-vision-atmos-aipq-processor-game-master-hva-panel-metallic-bezel-less/p/itmce6cdbb288f2d?pid=TVSHM58EHYTMJ5QZ",
+      "seen": {
+        "2026-12-28": 32999,
+        "2027-01-01": 29999
+      },
+      "sellers": {
+        "2027-01-01": "KLPLWORLDRetail"
+      },
+      "protect_fees": {
+        "2027-01-01": 186
+      }
+    },
+    {
+      "topic": "calculator",
+      "item": "Motorola 32HDGQMDDAQ",
+      "size": 32,
+      "store": "Flipkart",
+      "id": "TVSHC5F6TMNNUVXM",
+      "url": "https://www.flipkart.com/motorola-80-cm-32-inch-qled-hd-ready-smart-google-tv/p/itm247d6554b407b?pid=TVSHC5F6TMNNUVXM",
+      "seen": {
+        "2026-12-28": 12399,
+        "2027-01-01": 13999
+      },
+      "sellers": {
+        "2027-01-01": "IWQNBecommerce"
+      },
+      "protect_fees": {
+        "2027-01-01": 126
       }
     }
   ]

@@ -222,7 +222,7 @@ def tv_cost(hi):
             subtotal = q["flipkart_price"] + fee
             notes = t(f"Flipkart showed a separate ₹{fee} Protect Promise Fee, bringing the subtotal to ₹{subtotal:,} before delivery. ",
                       f"Flipkart की ₹{fee} Protect Promise फ़ीस जोड़कर ₹{subtotal:,} बनते हैं। डिलीवरी अलग जाँचें। ")
-        if fee is not None and q["date"] in ("2026-12-30", "2026-12-31"):
+        if fee is not None and q["date"] in ("2026-12-30", "2026-12-31", "2027-01-01"):
             notes += t("The installer offers one wall mount or one table stand at no extra charge. Confirm with the seller. ",
                        "इंस्टॉलेशन में वॉल माउंट या टेबल स्टैंड में से एक मुफ़्त लिखा है। विक्रेता से पुष्टि करें। ")
     if q.get("flipkart_price") and q.get("available_at_check") is not False and timedelta(0) <= date.today() - date.fromisoformat(q["date"]) <= timedelta(days=7):

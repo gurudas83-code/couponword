@@ -94,6 +94,8 @@ def check_room_tools(page, url, width):
         page.goto(url + path, wait_until="domcontentloaded", timeout=30000)
         if section == "#tv-desk":
             page.locator('a.bx-tap[href="#bx-desk"]').click()
+        elif section == "#tv-lift":
+            page.locator('a.bx-tap[href="#bx-four"]').click()
         page.wait_for_selector(section, timeout=5000)
         assert page.locator("h1").count() == 1, path
         assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + path, path
