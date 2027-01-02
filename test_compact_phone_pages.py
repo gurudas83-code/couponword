@@ -1,4 +1,5 @@
 """Contracts for the short, tap-to-open phone layout. Run after the public build."""
+import json
 import re
 import unittest
 from datetime import date, datetime, timezone
@@ -19,6 +20,48 @@ PAGE = ('<main id="main"><h1 id="t">Test Phone specs</h1><p class="cw-launch-pri
 
 
 class Layout(unittest.TestCase):
+    def test_guide_store_card_and_header_use_the_same_exact_listing(self):
+        for name, old, size, pid, base, total, colour, notify in (
+            ("Samsung Galaxy F05", 6499, 64, "MOBH4GTXZ9ZRQ3SU", "₹9,999", "₹10,048", "Twilight Blue", False),
+            ("Redmi A3x", 8995, 128, "MOBH22XZ9EXWYTKQ", "₹8,999", "₹9,048", "Starry White", True),
+        ):
+            price = [old, "Flipkart", "2026-12-28", f"4 GB RAM / {size} GB"]
+            row = ROW | {"n": name, "p": price.copy()}
+            extra = {"listing": (old, "https://www.flipkart.com/-/p/-?pid=" + pid)}
+            with patch("python.buyer_tools.date", wraps=date) as clock:
+                clock.today.return_value = date(2027, 1, 2)
+                for hi in (False, True):
+                    page = compact.render(PAGE, row, "phones/test/", hi, extra)
+                    card = page.split('class="pc-tap pc-cost"', 1)[1].split("</a>", 1)[0]
+                    stores = page.split('class="pc-prices">', 1)[1].split("</li>", 1)[0]
+                    for part in (card, stores):
+                        for term in (base, total, colour, "₹49", "2027-01-02", "PIN"):
+                            self.assertIn(term, part)
+                        self.assertEqual("Notify Me" in part, notify)
+                    self.assertIn("?pid=" + pid, stores)
+                    self.assertNotIn("Buy at Flipkart", page)
+                    self.assertIn(("/hi" if hi else "") + "/seo/phones-under-10000.html#top-picks", page)
+                    self.assertEqual(row["p"], price)
+
+    def test_guide_prices_never_replace_other_packs_or_fresher_observations(self):
+        price = [6499, "Flipkart", "2026-12-28", "4 GB RAM / 64 GB"]
+        row = ROW | {"n": "Samsung Galaxy F05", "p": price}
+        extra = {"listing": (6499, "https://www.flipkart.com/-/p/-?pid=MOBH4GTXZ9ZRQ3SU")}
+        today = date(2027, 1, 2)
+        for other in (None, {"listing": (6499, "https://www.flipkart.com/-/p/-?pid=another")}):
+            self.assertIs(compact.guide_detail_price(row, other, today), row)
+        for patch_row in ({"p": price[:3] + ["4 GB RAM / 128 GB"]}, {"p": [6999, "Croma", *price[2:]]},
+                          {"p": [6799, "Flipkart", "2027-01-03", price[3]]}, {"o": [["PIN data"]]}):
+            other = row | patch_row
+            self.assertIs(compact.guide_detail_price(other, extra, today), other)
+        self.assertIs(compact.guide_detail_price(row, extra, date(2026, 11, 1)), row)
+        frozen = {"series": [{"store": "Flipkart", "id": "MOBH4GTXZ9ZRQ3SU",
+                              "item": "Samsung Galaxy F05 · 4/64 GB · Twilight Blue",
+                              "url": extra["listing"][1], "seen": {"2027-01-02": 9999}}]}
+        with patch.object(Path, "read_text", return_value=json.dumps(frozen)):
+            self.assertEqual(compact.guide_detail_price(row, extra, date(2027, 1, 9))["p"][0], 9999)
+            self.assertIs(compact.guide_detail_price(row, extra, date(2027, 1, 10)), row)
+
     def test_launch_price_is_compared_only_with_the_same_memory(self):
         page = compact.render(PAGE, ROW, "phones/test/", False)
         self.assertIn("₹19,999", page.split("pc-cost")[0])
