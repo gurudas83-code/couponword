@@ -60,3 +60,4 @@ body[data-bx] main .bx-panel :is(.buy .primary,.cw-buy,.budget-lane-cta,#tv32-fi
 body[data-bx] main .bx-panel .cw-pick{border-color:var(--line)!important;border-inline-start:4px solid var(--blue)!important;border-radius:12px}
 body[data-bx] main .bx-panel .cw-role{color:#103f81!important}
 @media(max-width:760px){body[data-bx] main .bg .bx-panel tbody th{width:auto!important}}
+.bx-size{margin:14px 0;max-width:560px}.bx-size img{display:block;width:100%;height:auto;border-radius:12px}
