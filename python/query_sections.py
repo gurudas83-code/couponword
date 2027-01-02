@@ -192,6 +192,11 @@ def budget(cap: int, floor: int = 0):
             from python.buyer_tools import guide_phone
             pg = copy(pg)
             pg.phones = {k: guide_phone(p, pg.today, max_age=MAX_AGE) for k, p in pg.phones.items()}
+            # A base price below the cap can still fail after a separate mandatory store fee.
+            for key, phone in list(pg.phones.items()):
+                listing = phone.get("guide_listing")
+                if listing and listing["amount"] < cap <= listing["amount"] + (listing["fee"] or 0):
+                    del pg.phones[key]
         return by_brand(pg, cap, floor=floor), by_need(pg, cap, floor=floor)
     return sections
 

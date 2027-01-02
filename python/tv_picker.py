@@ -975,11 +975,11 @@ def compare_42_prices(matches, lang):
     croma42c5 = "https://www.croma.com/lg-evo-ai-c5-106-cm-42-inch-oled-4k-ultra-hd-smart-webos-tv-with-dolby-vision-dolby-atmos-2025-model-/p/316884"
     from python.phone_fact_pages import day
     rows = (
-        ("LG OLED evo C6 42 · OLED42C6PLA", "LG India", lg42, "₹1,25,990", "2027-01-01", "MRP ₹1,39,990. Only a stock alert was offered for the 42-inch model.", "MRP ₹1,39,990। 42 इंच के लिए सिर्फ़ स्टॉक अलर्ट का विकल्प दिखा।"),
-        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", "2027-01-01", "Unavailable online for PIN 110001. Check store stock, mounting and installation fees separately.", "PIN 110001 पर ऑनलाइन उपलब्ध नहीं था। स्टोर में स्टॉक, माउंट और इंस्टॉलेशन का खर्च अलग जाँचें।"),
+        ("LG OLED evo C6 42 · OLED42C6PLA", "LG India", lg42, "₹1,25,990", "2027-01-02", "MRP ₹1,39,990. Only a stock alert was offered for the 42-inch model.", "MRP ₹1,39,990। 42 इंच के लिए सिर्फ़ स्टॉक अलर्ट का विकल्प दिखा।"),
+        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", "2027-01-02", "Unavailable online for PIN 110001. Check store stock, mounting and installation fees separately.", "PIN 110001 पर ऑनलाइन उपलब्ध नहीं था। स्टोर में स्टॉक, माउंट और इंस्टॉलेशन का खर्च अलग जाँचें।"),
         ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", "2026-12-22", "Not available for PIN 110001 then", "PIN 110001 पर तब उपलब्ध नहीं था"),
-        ("LG OLED evo C5 42 · OLED42C54LA", "Croma", croma42c5, "—", "2027-01-01", "Marked discontinued", "बिक्री बंद दिखाई"),
-        ("LG OLED evo C6 48 · OLED48C6PLA", "Croma", croma48, "₹1,07,990", "2027-01-01", "Not available for PIN 110001. Display price before bank or cart offers.", "PIN 110001 पर उपलब्ध नहीं था। यह बैंक और कार्ट ऑफ़र से पहले का दाम है।"),
+        ("LG OLED evo C5 42 · OLED42C54LA", "Croma", croma42c5, "—", "2027-01-02", "Marked discontinued", "बिक्री बंद दिखाई"),
+        ("LG OLED evo C6 48 · OLED48C6PLA", "Croma", croma48, "₹1,07,990", "2027-01-02", "Not available for PIN 110001. Display price before bank or cart offers.", "PIN 110001 पर उपलब्ध नहीं था। यह बैंक और कार्ट ऑफ़र से पहले का दाम है।"),
     )
     when = lambda d: f'<time datetime="{d}">{day(d, lang == "hi")}</time>'
     heads = T(lang, ("Model", "Store", "Price", "Note"), ("मॉडल", "दुकान", "दाम", "नोट"))

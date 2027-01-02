@@ -59,15 +59,15 @@ PAGES = {
          ("इससे ज़्यादा बजट हो तो?", "<a href=\"/hi/answers/camera-sabse-acha-under-30k/\">₹30,000 तक के कैमरा फ़ोन</a> देखें, वहाँ अलग ज़ूम कैमरा भी मिलता है।"))),
     "/answers/25000-tak-8gb-ram-mobile-college-use/": ("Best 8 GB RAM phones for college under ₹25,000", "", ()),
     "/seo/phones-under-10000.html": ("Phones under ₹10,000 in India: what is left",
-        "Start with the {Lava Bold N2 Lite}: of our three picks, only this one was not marked Notify Me at our last check. The {Samsung Galaxy F05} costs less and the {Redmi A3x} has more storage, but the last listings we saw for both were Notify Me only. All three are 4G. We found no 5G phone in stock under ₹10,000.",
-        (("Which is the best phone under ₹10,000?", "The {Samsung Galaxy F05}, if you can find it in stock: 25 W charging and four years of security updates from launch. The last listing we saw was Notify Me only."),
+        "Check the total for your PIN first. The {Samsung Galaxy F05} needs a separate adapter. The {Redmi A3x} has 128 GB of storage. The {Lava Bold N2 Lite} here is the 3/64 GB Nilgiri Blue pack. Kolar Gold has a separate listing. All three are 4G.",
+        (("Which is the best phone under ₹10,000?", "For storage, check the {Redmi A3x} 4/128 GB. Only buy if the exact pack is available and the total after fees, delivery and any adapter is below ₹10,000. A Notify Me button does not confirm stock."),
          ("Do these phones come with a charger?", "The Lava Bold N2 Lite and Redmi A3x list one. The Samsung Galaxy F05 does not, so add its cost."),
          ("How many years will a phone under ₹10,000 last?", "About two to three for calls, WhatsApp and UPI. With 3 or 4 GB of RAM it will feel slow sooner if you keep many apps open."))),
     "/answers/galaxy-a36-vs-galaxy-a56/": ("Samsung Galaxy A36 vs A56: which to buy", "",
         (("Do the Galaxy A36 and A56 come with a charger?", "No. Neither has one in the box. Both take up to 45 W."),
          ("Is there a cheaper choice than the Galaxy A36?", "The <a href=\"/phones/nothing-phone-3a/\">Nothing Phone (3a)</a>. It adds a 2× zoom camera, but it is rated only for splashes, while the A36 is IP67."))),
     "/tvs/42-inch/": ("42-inch TV in India: prices, size and desk fit",
-        "Every 42-inch TV on our list is an LG OLED. The newest, the C6, costs over a lakh, and Reliance Digital showed it as unavailable online on 31 December 2026, so check stock first. If 107 cm of width fits, compare the 48-inch C6 too: Croma listed it for less that day. A 42-inch suits a desk or a 4 to 6 ft seat. For a normal bedroom or DTH, a 43-inch LED costs far less.",
+        "The LG C6 is 93.2 cm wide at 42 inches and 107.1 cm at 48 inches. A 107 cm opening is too narrow for the 48 even before allowing for ventilation. Check the model and delivery PIN in the store table. For DTH, compare the 43-inch LED too.",
         (("Which is the best 42-inch TV in India?", "The LG OLED evo C6 42 (OLED42C6PLA) is the newest one we could price. Check stock and the India warranty first."),
          ("How many years will a 42-inch OLED last?", "No maker gives a figure in years. Ask how long the panel is covered, and avoid leaving a still picture on it for hours."),
          ("What is cheaper than a 42-inch OLED?", "A <a href=\"/tvs/43-inch/\">43-inch LED TV</a>. It is almost the same width and costs far less."))),
@@ -103,7 +103,7 @@ def picks(markup: str) -> list[dict]:
         price = re.search(r"₹([\d,]+)", text)
         if head:
             out.append({"n": plain(head[2]), "u": head[1], "role": role[1] if role else "", "price": price[0] if price else "", "date": when(text) if price else None,
-                        "notify": "Notify Me" in text})
+                        "notify": "Notify Me" in text, "over": 'data-over-budget="true"' in card})
     return out
 
 
@@ -130,6 +130,8 @@ def month(found: list[dict], markup: str, hi: bool) -> str:
 def lift(markup: str, route: str) -> str:
     title, lead, asked = PAGES[route]
     hi, found = route.startswith("/hi/"), picks(markup)
+    if route == "/seo/phones-under-10000.html" and len(found) == 3 and all(p["over"] or p["notify"] for p in found):
+        lead = "None of these three general listings confirmed a purchase under ₹10,000. " + lead
     stamp = month(found, markup, hi)
     if stamp:
         title = f"{title} ({stamp})"
@@ -140,7 +142,7 @@ def lift(markup: str, route: str) -> str:
     shown = [p for p in found if p["price"] and p["date"]]
     if route not in NO_TABLE and len(shown) > 1:
         rows = "".join(f'<tr><th scope="row"><a href="{p["u"]}">{escape(p["n"])}</a></th><td>{p["role"]}</td><td>{p["price"]}<br><small>{"जाँचा" if hi else "Checked"}: {p["date"].day} {HINDI[p["date"].month] if hi else p["date"].strftime("%b")}'
-                       f'{" · Notify Me" if p["notify"] else ""}</small></td></tr>' for p in shown)
+                       f'{" · Notify Me" if p["notify"] else ""}{" · Over budget" if p["over"] else ""}</small></td></tr>' for p in shown)
         heads = ("फ़ोन", "किसके लिए", "दाम") if hi else ("Phone", "Best for", "Price seen")
         body += f'<table class="ten-pick"><thead><tr>{"".join(f"<th scope=col>{h}</th>" for h in heads)}</tr></thead><tbody>{rows}</tbody></table>'
     if body:
