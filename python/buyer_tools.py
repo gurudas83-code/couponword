@@ -79,6 +79,9 @@ def history(topic, hi):
     for series in doc["series"]:
         if series["topic"] != topic:
             continue
+        if topic == "budget" and hi and series["id"] == "MOBHNSAGKCHVH7ST":
+            # The Hindi comparison covers Nilgiri Blue only. Gold is a separate English store card.
+            continue
         checks = sorted((date.fromisoformat(d), v) for d, v in series["seen"].items())
         checks = [(d, v) for d, v in checks if 0 <= (today-d).days < 90]
         if not checks:

@@ -15,7 +15,7 @@ def out(url: str, words: str) -> str:
 
 
 BHP = "https://www.team-bhp.com/forum/gadgets-computers-software/19585-tv-thread-models-tips-advice-703.html"
-SONY = "https://www.sony.ca/en/electronics/support/televisions-projectors-oled-tvs-android-/xr-55a90j/articles/00026355"
+PICTURE = "https://www.lg.com/in/support/product-support/troubleshoot/help-library/cs-CT52006584-20155614838399/"
 EYES = "https://aao.org/eye-health/ask-ophthalmologist-q/can-close-tv-viewing-damage-eyes"
 NEW = "https://www.samsung.com/in/support/mobile-devices/what-to-do-when-your-samsung-galaxy-device-battery-drains-faster/"
 N4A, N3A = "https://nothing.community/d/54488-phone-4a-battery-life-discussion", "https://nothing.community/d/29103-phone-3a-series-battery-life-discussion?page=42"
@@ -31,8 +31,8 @@ TV = (
      ("बिस्तर से 7–8 फ़ुट दूर देखते हैं, 55 लें या 65?", "7 फ़ुट पर 50 इंच, 8 फ़ुट पर 55 इंच। 65 तभी लें जब अँधेरे में फ़िल्में देखनी हों, और इतना ऊँचा न लगाएँ कि गर्दन उठानी पड़े।")),
     (("How do I avoid regretting the size?", "Cut newspaper or cardboard to the screen size and tape it to the wall for a day: 122 × 68 cm for 55 inches, 144 × 81 cm for 65. Sit in your usual place and look. It costs nothing."),
      ("साइज़ लेकर बाद में पछताना न पड़े, इसके लिए क्या करें?", "अख़बार या गत्ता TV के नाप का काटकर एक दिन दीवार पर चिपकाएँ: 55 इंच के लिए 122 × 68 सेमी, 65 के लिए 144 × 81 सेमी। अपनी जगह बैठकर देखें। इसमें कोई ख़र्च नहीं है।")),
-    (("Why do DTH channels look blurred on my new 4K TV?", f"The channel is the cause more often than the TV. A low-quality picture has to be stretched to fill a 4K screen, {out(SONY, 'Sony explains')}. If YouTube or Netflix looks sharp, the TV is fine. Take the HD version of the channel, set the box to 1080p or 1080i, and use an HDMI cable. Mostly SD channels? Buy one size smaller."),
-     ("नए 4K TV पर DTH के चैनल धुँधले क्यों दिखते हैं?", f"अक्सर वजह TV नहीं, चैनल होता है। कम क्वालिटी की तस्वीर को 4K स्क्रीन पर खींचकर बड़ा करना पड़ता है, {out(SONY, 'Sony बताता है')}। YouTube या Netflix साफ़ दिखे तो TV ठीक है। चैनल का HD पैक लें, सेट-टॉप बॉक्स में 1080p या 1080i चुनें और HDMI केबल लगाएँ। ज़्यादातर SD चैनल देखते हैं तो एक साइज़ छोटा लें।")),
+    (("Why do DTH channels look blurred on my new 4K TV?", f"Open the TV menu and compare two channels. If the menu looks clear and only one channel looks soft, check the broadcast quality first. If all set-top box channels look soft, check its output settings and HDMI connection before replacing the TV. {out(PICTURE, 'LG India picture checks')}"),
+     ("नए 4K TV पर DTH के चैनल धुँधले क्यों दिखते हैं?", f"TV का मेन्यू खोलें और दो चैनल मिलाएँ। मेन्यू साफ़ हो और एक ही चैनल धुँधला दिखे तो पहले प्रसारण की क्वालिटी जाँचें। सेट-टॉप बॉक्स के सभी चैनल धुँधले हों तो TV बदलने से पहले बॉक्स की आउटपुट सेटिंग और HDMI कनेक्शन जाँचें। {out(PICTURE, 'LG India के जाँच के तरीके')}")),
     (("Does a big TV up close harm the eyes?", f"No. It does not damage them, says the {out(EYES, 'American Academy of Ophthalmology')}, but it can tire them. Sit further back, keep a light on, and take breaks. If a child always goes close, have their eyes checked."),
      ("पास से बड़ा TV देखने से आँखें ख़राब होती हैं?", f"नहीं। {out(EYES, 'American Academy of Ophthalmology')} के मुताबिक इससे नुक़सान नहीं होता, पर आँखें थक सकती हैं। थोड़ा पीछे बैठें, कमरे में हल्की रोशनी रखें और बीच में आराम दें। बच्चा हमेशा पास जाकर देखता है तो आँखें जँचवा लें।")),
     (("What if the panel fails after the warranty?", f"Repair can cost nearly as much as the TV; one owner on {out(BHP, 'Team-BHP')} was quoted about ₹30,000 for a 55-inch panel. Before paying, ask how many years the panel is covered, separately from the TV, and get it on the bill."),

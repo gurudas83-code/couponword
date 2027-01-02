@@ -19,7 +19,7 @@ from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from python.buyer_tools import PACKS, anchor, box_panel, adapter_example, guide_phone, manual_listing
+from python.buyer_tools import PACKS, anchor, box_panel, adapter_example, guide_phone, manual_listing, history
 from python.phone_box_protection import DATA, PRIORITY_BOXES, STANDALONE
 from python.phone_fact_pages import CSS, NS, SITE, _cards, _shell, day, host, num, rupees
 from python.phone_list_facts import _key
@@ -381,6 +381,7 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
                 f'<a href="{samsung_45w}">Samsung India का यह USB PD PPS अडैप्टर</a> 5 A केबल के साथ आता है। '
                 'Amazon के एफ़िलिएट लिंक खोज के नतीजे दिखाते हैं। हमने ये चार्जर ख़ुद नहीं आज़माए हैं।</p>'))
     out += adapter_example(hi)
+    out += history("adapter", hi)
     if unclear:
         title = t("Charger not mentioned in the box list", "बॉक्स की सूची में चार्जर का ज़िक्र नहीं")
         out += f'<h2>{title}</h2>' + _table(

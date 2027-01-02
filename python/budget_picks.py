@@ -221,10 +221,13 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
         links = {name: "/hi" + phones[name]["u"] if hi and "#" not in phones[name]["u"] and _file(root, "/hi" + phones[name]["u"]).is_file() else phones[name]["u"] for name in newest}
         head, note = "सीधा जवाब" if hi else "Short answer", five.note(newest, hi)
         quick, extra, wait = five.quick_table(newest, links, hi, today), five.specs(phones, newest, links, hi) + five.bands(links, hi), five.buy_or_wait(hi)
-    band = ' id="budget-band" tabindex="-1" data-budget-floor="0" data-budget-cap="10000"' if cap == 10000 and not hi else ""
-    if band:
-        head = f'<span id="budget-band-title">{head}</span>'
-    return CSS + MORE_CSS + f'<section id="top-picks"><h2{band}>{head}</h2><p>{note}</p>{quick}{"".join(cards)}{extra}{wait}</section>'
+    content = f'<h2>{head}</h2><p>{note}</p>{quick}{"".join(cards)}'
+    if cap == 10000 and not hi:
+        from python.buyer_tools import history
+        content = ('<section id="budget-band" tabindex="-1" data-budget-floor="0" data-budget-cap="10000" aria-labelledby="budget-band-title">'
+                   + content.replace("<h2>", '<h2 id="budget-band-title">', 1) + "</section>")
+        extra += history("budget", False)
+    return CSS + MORE_CSS + f'<section id="top-picks">{content}{extra}{wait}</section>'
 
 
 def _cut(markup: str, pattern: str) -> str:

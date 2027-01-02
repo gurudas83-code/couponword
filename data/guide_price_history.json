@@ -698,6 +698,16 @@
       "protect_fees": {
         "2027-01-02": 129
       }
+    },
+    {
+      "topic": "adapter",
+      "item": "Google GM18Y · 45 W · Snow · PIN 110001",
+      "store": "Croma",
+      "id": "310627",
+      "url": "https://www.croma.com/google-gm18y-45w-type-c-fast-charger-adapter-only-snow-/p/310627",
+      "seen": {
+        "2027-01-02": 3499
+      }
     }
   ]
 }
