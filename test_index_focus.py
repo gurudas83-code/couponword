@@ -35,6 +35,11 @@ class Built(unittest.TestCase):
                 if 'http-equiv="refresh"' in markup:
                     continue  # merged into another guide
                 self.assertNotIn('id="budget-lanes-title"', markup, slug)
+                if slug == "phone-price-stock-verification":
+                    # Its two-store table needed Amazon amounts, which we may not show.
+                    self.assertNotRegex(re.sub(r"<[^>]+>", " ", markup), r"₹[\d,]+ +Amazon")
+                    if 'class="cw-topic"' not in markup:
+                        continue
                 blocks.append(re.search(r'<section class="cw-topic".*?</section>', markup, re.S).group(0))
             for a, b in itertools.combinations(blocks, 2):
                 self.assertNotEqual(re.search(r"<h2>.*?</h2>", a).group(0), re.search(r"<h2>.*?</h2>", b).group(0))
