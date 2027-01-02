@@ -385,6 +385,29 @@ def _generate_research_catalogue(destination: Path) -> None:
     )
 
 
+def _drop_amazon_amounts(destination: Path) -> int:
+    """Keep Amazon links and remove their saved amounts.
+
+    Amazon prices may only be shown live from its own API, which we do not use.
+    Every page, list and data file reads this copy, so no old amount can return.
+    """
+    path = destination / "data" / "retailer_price_observations.json"
+    payload = json.loads(path.read_text(encoding="utf-8-sig"))
+    removed = 0
+    for configuration in (c for rows in payload["models"].values() for c in rows):
+        for offer in configuration.get("offers", []):
+            if str(offer.get("retailer") or "").casefold() != "amazon":
+                continue
+            removed += offer.get("price") is not None
+            offer["price"] = None
+            for point in offer.get("history") or []:
+                point["price"] = None
+        if str(configuration.get("lowest_observed_retailer") or "").casefold() == "amazon":
+            configuration["lowest_observed_retailer"] = None
+    path.write_text(json.dumps(payload, ensure_ascii=False) + "\n", encoding="utf-8")
+    return removed
+
+
 def _merge_one_time_phone_observations(destination: Path) -> None:
     path = os.environ.get("CW_OUTSIDE_TOP30_SNAPSHOT")
     if not path or not Path(path).is_file():
@@ -673,6 +696,7 @@ def build(output: Path) -> Path:
     graphics_catalogue.write_text(json.dumps(gpu_feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     _merge_authorized_offer_snapshot(output)
     _merge_one_time_phone_observations(output)
+    print("Saved Amazon amounts left out:", _drop_amazon_amounts(output))
     from scripts.brand_store_price_reviews import publish as publish_brand_store_reviews
     publish_brand_store_reviews(output)
     _generate_assistant_category_research(output)

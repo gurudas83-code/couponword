@@ -45,7 +45,8 @@
         offer.availability === "in_stock" ? "API observed in stock" :
         offer.availability === "out_of_stock" ? "API observed out of stock" : "Stock unknown";
       var price = typeof offer.price === "number" && Number.isFinite(offer.price) && offer.price > 0 ?
-        "₹" + offer.price.toLocaleString("en-IN", {maximumFractionDigits: 2}) : "No payable price observed";
+        "₹" + offer.price.toLocaleString("en-IN", {maximumFractionDigits: 2}) :
+        offer.retailer === "amazon" ? "See price on Amazon" : "No payable price observed";
       var budgetNote = budget !== null && Number.isFinite(budget) && budget > 0 &&
         isFresh && typeof offer.price === "number" && offer.price > 0 ?
         "<small class=\"api-budget-check\">" + (offer.price <= budget ? "Listed amount within your entered cap" : "Listed amount over your entered cap") + "</small>" : "";
@@ -55,7 +56,8 @@
         "<details><summary>Recorded checks (" + offer.history.length + ")</summary><ul>" +
         offer.history.map(function (point) {
           var amount = typeof point.price === "number" && Number.isFinite(point.price) && point.price > 0 ?
-            "₹" + point.price.toLocaleString("en-IN") : "No payable price observed";
+            "₹" + point.price.toLocaleString("en-IN") :
+              offer.retailer === "amazon" ? "See price on Amazon" : "No payable price observed";
           return "<li>" + escape(new Date(point.observed_at).toLocaleString("en-IN", {timeZone: "Asia/Kolkata"})) +
             " IST: " + escape(amount) + " · " + escape(point.availability) + "</li>";
         }).join("") + "</ul></details>" : "";

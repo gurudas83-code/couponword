@@ -283,6 +283,10 @@ def topic_tables(root: Path, phones: list[dict]) -> int:
             markup = path.read_text("utf-8")
             title, body = topic(slug, phones, offers, root, bool(prefix))
             old = LANES.search(markup)
+            if old and not title and slug == "phone-price-stock-verification":
+                # Too few pairs left without Amazon amounts, which we may not show.
+                path.write_text(markup[:old.start()] + markup[old.end():], "utf-8")
+                continue
             if not title or not old:
                 raise RuntimeError(f"Topic table could not be placed on {prefix}/seo/{slug}.html")
             block = f'<section class="cw-topic" id="site-data"><h2>{esc(title)}</h2>{body}</section>'
