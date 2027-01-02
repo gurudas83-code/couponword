@@ -13,7 +13,7 @@ from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = "20261231b"
+VERSION = "20270102a"
 RESOURCES = (f'<link rel="stylesheet" href="/assets/page-boxes.css?v={VERSION}">'
              "<script>document.documentElement.classList.add('bx-js')</script>"
              f'<script defer src="/assets/page-boxes.js?v={VERSION}"></script>')
@@ -217,6 +217,27 @@ def parts_of(body: str) -> list[Part]:
     return out
 
 
+TV_SIZES = (32, 42, 43, 55, 65, 75)
+
+
+def screen(inch: int) -> tuple[int, int]:
+    """Width and height of a 16:9 picture in whole centimetres."""
+    return round(inch * 2.54 * .87158), round(inch * 2.54 * .49026)
+
+
+def picture(route: str, hi: bool) -> str:
+    """Our own scale drawing of this TV size, made by scripts/draw_tv_sizes.py."""
+    size = re.search(r"/tvs/(\d+)-inch/", route)
+    if not size:
+        return ""
+    inch = int(size[1])
+    wide, tall = screen(inch)
+    alt = (f"{inch} इंच TV का नाप: स्क्रीन {wide} सेमी चौड़ी और {tall} सेमी ऊँची, 165 सेमी के इंसान के बगल में; {SEAT[inch]} फ़ुट दूर बैठें" if hi else
+           f"{inch}-inch TV size in cm: the picture is {wide} cm wide and {tall} cm tall, drawn beside a 165 cm adult; sit {SEAT[inch]} ft away")
+    return (f'<figure class="bx-size"><img src="/assets/tv-size/{inch}-inch-tv-size-in-cm{"-hindi" if hi else ""}.webp" width="1200" height="900" '
+            f'loading="lazy" decoding="async" alt="{alt}"></figure>')
+
+
 def facts(route: str, hi: bool, parts: list[Part]) -> str:
     size = re.search(r"/tvs/(\d+)-inch/", route)
     if not size:
@@ -224,7 +245,7 @@ def facts(route: str, hi: bool, parts: list[Part]) -> str:
     from python.tv_buyer_boxes import icon
     inch = int(size[1])
     count = sum(p.markup.count("<article") for p in parts if "tv-grid" in p.markup)
-    wide, tall = round(inch * 2.54 * .87158), round(inch * 2.54 * .49026)
+    wide, tall = screen(inch)
     cells = (("Screen", "स्क्रीन", f"{inch}″", "corner to corner", "कोने से कोने तक"),
              ("Distance", "दूरी", f"{SEAT[inch]} {'फ़ुट' if hi else 'ft'}", "usual seat", "बैठने की जगह"),
              ("Space", "नाप", f"{wide} × {tall}", "cm, picture only", "सेमी, सिर्फ़ स्क्रीन"),
@@ -288,7 +309,7 @@ def boxes(markup: str, route: str, hi: bool) -> str:
         f'<a class="bx-close" href="#bx-boxes">{close}</a></div>' + "".join(m for _, m in sorted(held[key], key=lambda x: x[0])) + "</section>"
         for key in used)
     page = ("".join(first) + f'<div class="bx-top">{head}</div>{strip}<div class="bx-short">{"".join(says)}</div>'
-            f'<div class="bx-share">{share}</div>{nav}{panels}<div class="bx-below">{"".join(b for b in below if not b.startswith("<footer"))}{dates}{"".join(b for b in below if b.startswith("<footer"))}</div>' + "".join(tail))
+            f'<div class="bx-share">{share}</div>{picture(route, hi)}{nav}{panels}<div class="bx-below">{"".join(b for b in below if not b.startswith("<footer"))}{dates}{"".join(b for b in below if b.startswith("<footer"))}</div>' + "".join(tail))
     if shell:
         page = shell + page + "</article>"
     return markup[:begin.end()] + page + markup[end:]
@@ -317,6 +338,8 @@ def publish(root: Path) -> int:
             if gone := lost(before, after):
                 raise RuntimeError(f"Words lost on {here}: {list(gone)[:12]}")
             after = after.replace("<body ", "<body data-bx ", 1).replace("</head>", RESOURCES + "</head>", 1)
+            if "/assets/tv-size/" in after:  # let Google show the drawing at full width
+                after = re.sub(r'(<meta name="robots" content="index, ?follow)(")', r"\1,max-image-preview:large\2", after, count=1)
             if "<body data-bx " not in after:
                 raise RuntimeError(f"Body tag changed: {here}")
             path.write_text(after, "utf-8")
