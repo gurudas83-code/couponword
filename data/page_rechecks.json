@@ -168,6 +168,66 @@
       "result": "same",
       "source": "https://www.oneplus.in/oneplus-nord-buds-4/specs",
       "note": "ANC, driver, 54 h, Bluetooth 6.1, IP55 and six microphones match. Codecs and hours on the buds alone were not on the page read."
+    },
+    "/phones/new-india-mobiles/realme-p4s-lite/": {
+      "checked": "2027-01-02",
+      "result": "fixed",
+      "source": "https://www.realme.com/in/realme-p4s-lite",
+      "note": "The page showed a '✓ 5G' mark for this 4G phone. Field network_bands changed from '2G GSM, 3G WCDMA, and 4G LTE; 5G NR unsupported' to '2G GSM, 3G WCDMA, and 4G LTE; no 5G (5G NR unsupported)' in data/india_recent_phone_sources.json, so the mark reads 'No 5G'. Screen size, 120 Hz, 7000 / 6820 mAh, 13 MP and IP64 match; the page read does not state the chip name or charging watts."
+    },
+    "/tvs/lg-32lb655bpla/": {
+      "checked": "2027-01-02",
+      "result": "same",
+      "source": "https://www.lg.com/in/tv-soundbars/smart-tvs/32lb655bpla/",
+      "note": "HD panel, 60 Hz, 10 W sound, webOS 26, ports, wireless, size and weight match."
+    },
+    "/phones/new-india-mobiles/redmi-17c-5g/": {
+      "checked": "2027-01-02",
+      "result": "same",
+      "source": "https://www.mi.com/in/product/redmi-17c-5g/",
+      "note": "Chip, 6.9-inch 120 Hz, 6000 mAh, 33 W, 50 MP, IP64 and update years match. The overview page's notes mention FHD+, while the specification sheet gives 1600 × 720; our value is kept."
+    },
+    "/accessories/earbuds-20/eb06/": {
+      "checked": "2027-01-02",
+      "result": "same",
+      "source": "https://www.oneplus.in/oneplus-nord-buds-4-pro",
+      "note": "ANC, driver, AAC and LHDC hours, Bluetooth 6.0 and IP55 match."
+    },
+    "/phones/new-india-mobiles/redmi-a5/": {
+      "checked": "2027-01-02",
+      "result": "unread",
+      "source": "https://www.mi.com/global/product/redmi-a5/specs",
+      "note": "No page for this phone on the maker's India site was found in search; the global page was not used for comparison."
+    },
+    "/phones/new-india-mobiles/samsung-galaxy-f70-5g/": {
+      "checked": "2027-01-02",
+      "result": "unread",
+      "source": "https://www.samsung.com/in/smartphones/galaxy-f/f70e",
+      "note": "Search showed only the F70e and F70 Pro on Samsung India, not a page for the exact F70 5G."
+    },
+    "/tvs/lg-43lb6500plb/": {
+      "checked": "2027-01-02",
+      "result": "unread",
+      "source": "https://www.lg.com/in/tv-soundbars/smart-tvs/32lb650bpla/",
+      "note": "Search showed only the 32-inch LB65 pages on LG India, not the exact 43-inch model."
+    },
+    "/phones/new-india-mobiles/vivo-s2-fe/": {
+      "checked": "2027-01-02",
+      "result": "same",
+      "source": "https://vivonewsroom.in/press-release/vivo-s2-fe-with-10000-mah-battery-powerhouse%C2%B9-and-guinness-world-record-title%E2%81%B8-going-on-sale-tomorrow/",
+      "note": "Read on vivo India's newsroom: chip, 6.83-inch 120 Hz AMOLED, 10000 / 9800 mAh, 50 MP, 32 MP, IP68 / IP69, versions and launch prices match. Charging watts are not stated there."
+    },
+    "/accessories/earbuds-20/eb07/": {
+      "checked": "2027-01-02",
+      "result": "same",
+      "source": "https://www.oppo.com/in/accessories/enco-air5-pro/specs/",
+      "note": "ANC, driver, AAC and LHDC hours, Bluetooth 6.0, codecs, IP55 and model ETEL1 match."
+    },
+    "/phones/new-india-mobiles/vivo-v70-fe/": {
+      "checked": "2027-01-02",
+      "result": "same",
+      "source": "https://www.vivo.com/in/products/param/v70-fe",
+      "note": "Chip, screen, 7000 mAh, 90 W, cameras, IP68 / IP69, software, size and box contents match."
     }
   }
 }
