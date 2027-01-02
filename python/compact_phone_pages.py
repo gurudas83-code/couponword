@@ -181,6 +181,30 @@ def short_day(value: str, hi: bool) -> str:
     return day(value, True) if hi else f"{date.fromisoformat(value):%-d %b %Y}"
 
 
+def guide_detail_price(row: dict, extra: dict | None, today=None) -> dict:
+    """Match the two dedicated ₹10k pick pages without changing the ranked catalogue."""
+    if row["n"] not in ("Samsung Galaxy F05", "Redmi A3x") or not (extra or {}).get("listing"):
+        return row
+    from python.buyer_tools import guide_phone
+    checked = guide_phone(row, today)
+    record = checked.get("guide_listing")
+    if not record or not extra["listing"][1].endswith("?pid=" + record["pid"]):
+        return row
+    return checked
+
+
+def listing_terms(record: dict, hi: bool) -> str:
+    terms = []
+    if record["notify"]:
+        terms.append("Notify Me · खरीद उपलब्ध नहीं थी" if hi else "Notify Me · unavailable to buy")
+    fee = record["fee"]
+    if fee is not None:
+        subtotal = rupees(record["amount"] + fee)
+        terms.append(f"{rupees(fee)} फ़ीस सहित {subtotal}" if hi else f"{subtotal} including the {rupees(fee)} fee")
+    terms.append("PIN और डिलीवरी अलग जाँचें" if hi else "Check PIN and delivery separately")
+    return " · ".join(terms)
+
+
 def money(row: dict, first, hi: bool, t: dict, extra: dict | None = None) -> str:
     """Launch price beside the newest dated price. Amazon amounts are never shown here."""
     extra, when = extra or {}, ""
@@ -206,6 +230,8 @@ def money(row: dict, first, hi: bool, t: dict, extra: dict | None = None) -> str
             diff = amount - first[0]
             gap = f'<small class="pc-gap">{t["above" if diff > 0 else "below" if diff < 0 else "same"].format(rupees(abs(diff)))}</small>'
         shown = re.sub(r"\s+RAM\s*/\s*", " + ", variant or "")
+        if entry := row.get("guide_listing"):
+            shown = entry["variant"] + " · " + listing_terms(entry, hi)
         parts.append(f'{opened}<span data-check-day="{seen}">{t["checked"]}</span><strong>{rupees(amount)}</strong>{gap}'
                      f'<small>{escape(store)} · <time datetime="{seen}">{short_day(seen, hi)}</time></small>'
                      + (f"<small>{escape(shown)}</small>" if shown else "") + "</a>")
@@ -254,6 +280,11 @@ def buttons(row: dict, nodes: list, hi: bool, extra: dict | None = None) -> str:
             seen = f'<time datetime="{price[2]}">{short_day(price[2], hi)}</time>'
             side = f"<strong>{rupees(price[0])}</strong>"
             note = (f"{seen} को देखा" if hi else f"Checked {seen}") + (f" · {escape(version)}" if version else "")
+            if store == "Flipkart" and (entry := row.get("guide_listing")):
+                url = entry["url"]
+                label = "Flipkart पर देखें ↗" if hi else "Check Flipkart ↗"
+                details = [entry["variant"], entry["seller"], listing_terms(entry, hi)]
+                note = seen + " · " + escape(" · ".join(filter(None, details)))
         else:
             side = f'<span class="pc-see">{"दाम देखें" if hi else "See price"}</span>'
             note = ""
@@ -290,6 +321,9 @@ def panel(key: str, title: str, body: str, t: dict) -> str:
 
 def render(old: str, row: dict, route: str, hi: bool, extra: dict | None = None) -> str:
     t, name = TEXT[hi], row["n"]
+    row = guide_detail_price(row, extra)
+    if row.get("guide_listing"):
+        t = dict(t, buy="दाम और स्टॉक" if hi else "Price & stock")
     main = MainTree(old).root
     parents = {child: parent for parent in main.iter() for child in parent}
     heading = main.find(".//h1")
@@ -317,7 +351,12 @@ def render(old: str, row: dict, route: str, hi: bool, extra: dict | None = None)
     first = launch([x for group in pieces.values() for x in group], (row.get("p") or ["", "", "", ""])[3] or "")
     bodies = {k: "".join(map(markup, v)) for k, v in pieces.items()}
     kept = bodies["prices"]
-    bodies["prices"] = buttons(row, pieces["prices"], hi, extra) + offer_box(row, hi)
+    bodies["prices"] = buttons(row, pieces["prices"], hi, extra)
+    if row.get("guide_listing"):
+        link = ("/hi" if hi else "") + "/seo/phones-under-10000.html#top-picks"
+        title = "चार्जर और डिलीवरी जोड़कर कुल खर्च देखें" if hi else "Check the total with adapter and delivery"
+        bodies["prices"] += f'<p><a href="{link}">{title}</a></p>'
+    bodies["prices"] += offer_box(row, hi)
     if kept:
         bodies["prices"] += f'<details class="pc-notes"><summary>{t["notes"]}</summary>{kept}</details>'
     order = ("advice", "specs", "questions", "choose") if hi else ("specs", "advice", "questions", "choose")
