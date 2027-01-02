@@ -609,7 +609,7 @@
         "dimensions": "About 166.5 × 78.2 × 9.0 mm",
         "weight": "About 215 g",
         "charging_description": "Up to 15 W; 15 W USB PD compatible",
-        "network_bands": "2G GSM, 3G WCDMA, and 4G LTE; 5G NR unsupported",
+        "network_bands": "2G GSM, 3G WCDMA, and 4G LTE; no 5G (5G NR unsupported)",
         "sim": "Dual nano-SIM; eSIM unsupported",
         "wireless_connectivity": "Wi-Fi 5 and Bluetooth 5.2",
         "nfc": "Unsupported on the India specifications",

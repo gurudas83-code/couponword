@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2027-01-01",
+  "reviewed_on": "2027-01-02",
   "rules": "List a phone only when its manufacturer has confirmed an India launch. 'confirmed' holds only details the manufacturer has confirmed for India. 'global_specs' holds the manufacturer's own published specs for the already-launched global or China model, always labelled as such, because the India model can differ. Price and stock stay 'To be provided soon' until the India launch and a matching in-stock listing are verified. Never add unannounced India prices, rumours or tipped dates. An explicitly dated exact-variant overseas OEM store observation may appear only under its separate market context; never use it as an India price or stock claim.",
   "news_rules": "Launch news and leaks, shown in their own section and always labelled 'not confirmed'. One short item per phone: phone, kind (Leak, Teaser or Report), text, source (outlet, page), published (the report's date). Only what a named outlet's page says, opened on the day it is added. No price, no buy link, no specification as a fact. Say so when reports disagree. An item leaves by itself after 45 days, or once the phone joins 'models' with a maker-confirmed India launch.",
   "news": [
@@ -311,20 +311,22 @@
       "launch_date": "2027-01-11",
       "launch_label": "India launch 11 Jan 2027",
       "launch_window": "11 Jan 2027",
-      "summary": "A new 5G phone in the Redmi A series. Xiaomi India's launch page gives 11 January and shows the phone in purple, green and black. Redmi India has also announced a Snapdragon chip and a 50 MP rear camera.",
+      "summary": "A new 5G phone in the Redmi A series with a Snapdragon 4 Gen 5 chip, a 7900 mAh battery and a 50 MP main camera. Xiaomi India's launch page gives 11 January and shows the phone in purple, green and black.",
       "confirmed": [
         ["Launch date", "11 Jan 2027"],
-        ["Processor", "Snapdragon (exact chip not named yet)"],
+        ["Processor", "Snapdragon 4 Gen 5"],
         ["Main camera", "50 MP"],
+        ["Battery", "7900 mAh"],
         ["Network", "5G"],
         ["Colours shown", "Purple, Green, Black"]
       ],
-      "pending": "Xiaomi India's launch page does not state the exact chip, display, battery size or memory options yet.",
-      "unknown": ["Exact processor", "Display and front camera", "Battery and charging", "India RAM / storage options", "India price"],
+      "pending": "Redmi has not announced the display, front camera, charging speed or memory options yet.",
+      "unknown": ["Display and front camera", "Charging speed", "India RAM / storage options", "India price"],
       "sources": [
         ["Xiaomi India Redmi A8 Pro 5G launch page (official)", "https://www.mi.com/in/event/redmi-a8-pro-5g/"],
         ["Xiaomi India phones page, launch date (official)", "https://www.mi.com/in/phone/"],
-        ["Redmi India post with the Snapdragon chip and 50 MP camera (report)", "https://www.mymobileindia.com/redmi-a8-pro-5g-india-launch-date-confirmed-for-january-11-design-and-camera-details-revealed/"]
+        ["Redmi India post with the Snapdragon chip and 50 MP camera (report)", "https://www.mymobileindia.com/redmi-a8-pro-5g-india-launch-date-confirmed-for-january-11-design-and-camera-details-revealed/"],
+        ["Redmi confirms the Snapdragon 4 Gen 5 chip and 7900 mAh battery (report)", "https://www.24newshd.tv/02-Jan-2027/redmi-a8-pro-5g-gets-chipset-battery-confirmed"]
       ]
     },
     {
