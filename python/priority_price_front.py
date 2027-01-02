@@ -17,7 +17,9 @@ DAY = '2026-12-21'
 RECHECK = '2026-12-28'
 STOCK = 'In stock when checked'
 OEM_OUT = 'OEM listing marked out of stock'
-HINDI = {STOCK: 'जाँच के समय स्टॉक में था',
+GOLD_FEE = "Above budget. BTPLD listed a ₹129 fee separately. Subtotal before delivery ₹11,628."
+HINDI = {GOLD_FEE: 'बजट से बाहर। BTPLD की ₹129 फ़ीस जोड़कर डिलीवरी से पहले ₹11,628।',
+         STOCK: 'जाँच के समय स्टॉक में था',
          OEM_OUT: 'कंपनी की लिस्टिंग पर स्टॉक नहीं था'}
 
 # Store label, exact colour/variant, amount, listing URL, check date.
@@ -59,8 +61,8 @@ M17E = ("Samsung Galaxy M17e 5G", "", [
     amazon("6 GB / 128 GB · Vibe Violet", "B0GN1NNYXF"),
 ])
 LAVA = ("Lava Bold N2 Lite", "", [
-    listing("Flipkart", "3 GB / 64 GB · Kolar Gold", 9299,
-            "https://www.flipkart.com/-/p/-?pid=MOBHNSAGKCHVH7ST", RECHECK),
+    listing("Flipkart", "3 GB / 64 GB · Kolar Gold", 11499,
+            "https://www.flipkart.com/-/p/-?pid=MOBHNSAGKCHVH7ST", "2027-01-02", GOLD_FEE),
     amazon("3 GB / 64 GB · Kolar Gold", "B0GPXTY8V5"),
 ])
 EB12 = ("OnePlus Buds Pro 3 · Midnight Opus", "", [

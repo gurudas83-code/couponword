@@ -13,7 +13,8 @@
         "2026-12-29": 6499,
         "2026-12-30": 6499,
         "2026-12-31": 6499,
-        "2027-01-01": 6499
+        "2027-01-01": 6499,
+        "2027-01-02": 9999
       },
       "availability": {
         "2026-12-30": "notify_only",
@@ -23,12 +24,14 @@
       "sellers": {
         "2026-12-30": "CORSECA",
         "2026-12-31": "CORSECA",
-        "2027-01-01": "CORSECA"
+        "2027-01-01": "CORSECA",
+        "2027-01-02": "mmkekin"
       },
       "protect_fees": {
         "2026-12-30": 49,
         "2026-12-31": 49,
-        "2027-01-01": 49
+        "2027-01-01": 49,
+        "2027-01-02": 49
       }
     },
     {
@@ -42,22 +45,26 @@
         "2026-12-28": 8995,
         "2026-12-30": 8995,
         "2026-12-31": 8995,
-        "2027-01-01": 8999
+        "2027-01-01": 8999,
+        "2027-01-02": 8999
       },
       "availability": {
         "2026-12-30": "notify_only",
         "2026-12-31": "notify_only",
-        "2027-01-01": "notify_only"
+        "2027-01-01": "notify_only",
+        "2027-01-02": "notify_only"
       },
       "sellers": {
         "2026-12-30": "MYTHANGLORYRetail",
         "2026-12-31": "MYTHANGLORYRetail",
-        "2027-01-01": "MYTHANGLORYRetail"
+        "2027-01-01": "MYTHANGLORYRetail",
+        "2027-01-02": "MYTHANGLORYRetail"
       },
       "protect_fees": {
         "2026-12-30": 49,
         "2026-12-31": 49,
-        "2027-01-01": 49
+        "2027-01-01": 49,
+        "2027-01-02": 49
       }
     },
     {
@@ -73,17 +80,20 @@
         "2026-12-29": 9299,
         "2026-12-30": 9299,
         "2026-12-31": 9299,
-        "2027-01-01": 11499
+        "2027-01-01": 11499,
+        "2027-01-02": 11499
       },
       "sellers": {
         "2026-12-30": "BTPLD",
         "2026-12-31": "BTPLD",
-        "2027-01-01": "BTPLD"
+        "2027-01-01": "BTPLD",
+        "2027-01-02": "BTPLD"
       },
       "protect_fees": {
         "2026-12-30": 49,
         "2026-12-31": 49,
-        "2027-01-01": 129
+        "2027-01-01": 129,
+        "2027-01-02": 129
       }
     },
     {
@@ -99,17 +109,20 @@
         "2026-12-29": 29990,
         "2026-12-30": 29990,
         "2026-12-31": 29990,
-        "2027-01-01": 29990
+        "2027-01-01": 29990,
+        "2027-01-02": 29990
       },
       "sellers": {
         "2026-12-30": "IWQNBecommerce",
         "2026-12-31": "IWQNBecommerce",
-        "2027-01-01": "IWQNBecommerce"
+        "2027-01-01": "IWQNBecommerce",
+        "2027-01-02": "IWQNBecommerce"
       },
       "protect_fees": {
         "2026-12-30": 186,
         "2026-12-31": 186,
-        "2027-01-01": 186
+        "2027-01-01": 186,
+        "2027-01-02": 186
       },
       "size": 43
     },
@@ -124,12 +137,14 @@
         "2026-12-29": 119990,
         "2026-12-30": 119990,
         "2026-12-31": 119990,
-        "2027-01-01": 119990
+        "2027-01-01": 119990,
+        "2027-01-02": 119990
       },
       "availability": {
         "2026-12-30": "offline_only",
         "2026-12-31": "offline_only",
-        "2027-01-01": "offline_only"
+        "2027-01-01": "offline_only",
+        "2027-01-02": "offline_only"
       }
     },
     {
@@ -153,13 +168,15 @@
         "2026-12-29": 107990,
         "2026-12-30": 107990,
         "2026-12-31": 107990,
-        "2027-01-01": 107990
+        "2027-01-01": 107990,
+        "2027-01-02": 107990
       },
       "availability": {
         "2026-12-29": "unavailable",
         "2026-12-30": "unavailable",
         "2026-12-31": "unavailable",
-        "2027-01-01": "unavailable"
+        "2027-01-01": "unavailable",
+        "2027-01-02": "unavailable"
       }
     },
     {
@@ -173,16 +190,19 @@
         "2026-12-29": 10999,
         "2026-12-30": 10999,
         "2026-12-31": 10999,
-        "2027-01-01": 10999
+        "2027-01-01": 10999,
+        "2027-01-02": 10999
       },
       "sellers": {
         "2026-12-30": "GRAHGOODS RETAIL",
         "2026-12-31": "GRAHGOODS RETAIL",
-        "2027-01-01": "GRAHGOODS RETAIL"
+        "2027-01-01": "GRAHGOODS RETAIL",
+        "2027-01-02": "GRAHGOODS RETAIL"
       },
       "protect_fees": {
         "2026-12-31": 129,
-        "2027-01-01": 129
+        "2027-01-01": 129,
+        "2027-01-02": 129
       }
     },
     {
@@ -196,22 +216,26 @@
         "2026-12-29": 10999,
         "2026-12-30": 10999,
         "2026-12-31": 10999,
-        "2027-01-01": 10999
+        "2027-01-01": 10999,
+        "2027-01-02": 10999
       },
       "availability": {
         "2026-12-29": "sold_out",
         "2026-12-30": "sold_out",
         "2026-12-31": "sold_out",
-        "2027-01-01": "sold_out"
+        "2027-01-01": "sold_out",
+        "2027-01-02": "sold_out"
       },
       "sellers": {
         "2026-12-30": "OfficalMobileStore",
         "2026-12-31": "OfficalMobileStore",
-        "2027-01-01": "OfficalMobileStore"
+        "2027-01-01": "OfficalMobileStore",
+        "2027-01-02": "OfficalMobileStore"
       },
       "protect_fees": {
         "2026-12-31": 129,
-        "2027-01-01": 129
+        "2027-01-01": 129,
+        "2027-01-02": 129
       }
     },
     {
@@ -225,17 +249,20 @@
         "2026-12-29": 8699,
         "2026-12-30": 8699,
         "2026-12-31": 8699,
-        "2027-01-01": 8699
+        "2027-01-01": 8699,
+        "2027-01-02": 8699
       },
       "availability": {
         "2026-12-29": "sold_out",
         "2026-12-30": "sold_out",
         "2026-12-31": "sold_out",
-        "2027-01-01": "sold_out"
+        "2027-01-01": "sold_out",
+        "2027-01-02": "sold_out"
       },
       "sellers": {
         "2026-12-31": "Prefertrend",
-        "2027-01-01": "Prefertrend"
+        "2027-01-01": "Prefertrend",
+        "2027-01-02": "Prefertrend"
       }
     },
     {
@@ -249,17 +276,20 @@
         "2026-12-29": 12499,
         "2026-12-30": 12499,
         "2026-12-31": 15999,
-        "2027-01-01": 15999
+        "2027-01-01": 15999,
+        "2027-01-02": 15999
       },
       "sellers": {
         "2026-12-30": "mmkekin",
         "2026-12-31": "mmkekin",
-        "2027-01-01": "mmkekin"
+        "2027-01-01": "mmkekin",
+        "2027-01-02": "mmkekin"
       },
       "protect_fees": {
         "2026-12-30": 129,
         "2026-12-31": 129,
-        "2027-01-01": 129
+        "2027-01-01": 129,
+        "2027-01-02": 129
       }
     },
     {
@@ -272,7 +302,8 @@
         "2026-12-29": 999,
         "2026-12-30": 999,
         "2026-12-31": 999,
-        "2027-01-01": 999
+        "2027-01-01": 999,
+        "2027-01-02": 999
       }
     },
     {
@@ -285,23 +316,27 @@
         "2026-12-28": 9999,
         "2026-12-30": 9999,
         "2026-12-31": 9999,
-        "2027-01-01": 9999
+        "2027-01-01": 9999,
+        "2027-01-02": 9999
       },
       "availability": {
         "2026-12-28": "sold_out",
         "2026-12-30": "sold_out",
         "2026-12-31": "sold_out",
-        "2027-01-01": "sold_out"
+        "2027-01-01": "sold_out",
+        "2027-01-02": "sold_out"
       },
       "protect_fees": {
         "2026-12-30": 49,
         "2026-12-31": 49,
-        "2027-01-01": 49
+        "2027-01-01": 49,
+        "2027-01-02": 49
       },
       "sellers": {
         "2026-12-30": "mmkekin",
         "2026-12-31": "BTPLD",
-        "2027-01-01": "BTPLD"
+        "2027-01-01": "BTPLD",
+        "2027-01-02": "BTPLD"
       }
     },
     {
@@ -314,11 +349,13 @@
       "seen": {
         "2026-12-28": 120690,
         "2026-12-31": 120690,
-        "2027-01-01": 120690
+        "2027-01-01": 120690,
+        "2027-01-02": 120690
       },
       "sellers": {
         "2026-12-31": "MANGALOREDIGITAL",
-        "2027-01-01": "MANGALOREDIGITAL"
+        "2027-01-01": "MANGALOREDIGITAL",
+        "2027-01-02": "MANGALOREDIGITAL"
       }
     },
     {
@@ -346,11 +383,13 @@
       "seen": {
         "2026-12-28": 52990,
         "2026-12-31": 47981,
-        "2027-01-01": 47981
+        "2027-01-01": 47981,
+        "2027-01-02": 47981
       },
       "sellers": {
         "2026-12-31": "24HOURSEXPRESSDELIVERY",
-        "2027-01-01": "24HOURSEXPRESSDELIVERY"
+        "2027-01-01": "24HOURSEXPRESSDELIVERY",
+        "2027-01-02": "24HOURSEXPRESSDELIVERY"
       }
     },
     {
@@ -363,14 +402,17 @@
       "seen": {
         "2026-12-28": 39990,
         "2026-12-31": 39990,
-        "2027-01-01": 39990
+        "2027-01-01": 39990,
+        "2027-01-02": 39990
       },
       "sellers": {
         "2026-12-31": "OmniTechRetail",
-        "2027-01-01": "OmniTechRetail"
+        "2027-01-01": "OmniTechRetail",
+        "2027-01-02": "OmniTechRetail"
       },
       "protect_fees": {
-        "2027-01-01": 236
+        "2027-01-01": 236,
+        "2027-01-02": 236
       }
     },
     {
@@ -382,13 +424,16 @@
       "url": "https://www.flipkart.com/tcl-p6l-138-cm-55-inch-ultra-hd-4k-led-smart-google-tv-2026-memc-dolby-vision-atmos-aipq-processor-game-master-hva-panel-metallic-bezel-less/p/itmce6cdbb288f2d?pid=TVSHM58EHYTMJ5QZ",
       "seen": {
         "2026-12-28": 32999,
-        "2027-01-01": 29999
+        "2027-01-01": 29999,
+        "2027-01-02": 32990
       },
       "sellers": {
-        "2027-01-01": "KLPLWORLDRetail"
+        "2027-01-01": "KLPLWORLDRetail",
+        "2027-01-02": "KLPLWORLDRetail"
       },
       "protect_fees": {
-        "2027-01-01": 186
+        "2027-01-01": 186,
+        "2027-01-02": 236
       }
     },
     {
@@ -400,13 +445,16 @@
       "url": "https://www.flipkart.com/motorola-80-cm-32-inch-qled-hd-ready-smart-google-tv/p/itm247d6554b407b?pid=TVSHC5F6TMNNUVXM",
       "seen": {
         "2026-12-28": 12399,
-        "2027-01-01": 13999
+        "2027-01-01": 13999,
+        "2027-01-02": 13999
       },
       "sellers": {
-        "2027-01-01": "IWQNBecommerce"
+        "2027-01-01": "IWQNBecommerce",
+        "2027-01-02": "IWQNBecommerce"
       },
       "protect_fees": {
-        "2027-01-01": 126
+        "2027-01-01": 126,
+        "2027-01-02": 126
       }
     },
     {
@@ -418,13 +466,16 @@
       "url": "https://www.flipkart.com/samsung-80-cm-32-inch-hd-ready-led-smart-tizen-tv-voice-assistance-remote-control-100-free-channels-hdr-10-support-purcolor-knox-security-digital-tuner-object-tracking-sound-lite-adaptive-q-symphony/p/itm46f9a52992ace?pid=TVSHBCHTKTHN5GSM",
       "seen": {
         "2026-12-28": 16490,
-        "2027-01-01": 16990
+        "2027-01-01": 16990,
+        "2027-01-02": 16990
       },
       "sellers": {
-        "2027-01-01": "IWQNBecommerce"
+        "2027-01-01": "IWQNBecommerce",
+        "2027-01-02": "IWQNBecommerce"
       },
       "protect_fees": {
-        "2027-01-01": 156
+        "2027-01-01": 156,
+        "2027-01-02": 156
       }
     },
     {
@@ -436,13 +487,16 @@
       "url": "https://www.flipkart.com/samsung-vision-ai-138-cm-55-inch-ultra-hd-4k-mini-led-smart-tizen-tv-2026-companion-30w-powerful-speakers-hdr-pure-spectrum-color-4k-upscaling-booster-knox-security-150-free-channels-dynamic-sound-pack/p/itm17d71c7ea19ba?pid=TVSHMH5GTEE83U68",
       "seen": {
         "2026-12-28": 49250,
-        "2027-01-01": 49250
+        "2027-01-01": 49250,
+        "2027-01-02": 49250
       },
       "sellers": {
-        "2027-01-01": "IWQNBecommerce"
+        "2027-01-01": "IWQNBecommerce",
+        "2027-01-02": "IWQNBecommerce"
       },
       "protect_fees": {
-        "2027-01-01": 306
+        "2027-01-01": 306,
+        "2027-01-02": 306
       }
     },
     {
@@ -472,13 +526,16 @@
       "url": "https://www.flipkart.com/tcl-c6k-139-cm-55-inch-ultra-hd-4k-mini-led-smart-google-tv-512-local-dimming-zones-high-hdr-brightness-144-hz-native-refresh-rate-dolby-vision-iq-46-w-onkyo-2-1-ch-hi-fi-system-imax-enhanced/p/itmea0d7d4394a70?pid=TVSHCHSGGB8Q5YVW",
       "seen": {
         "2026-12-28": 61990,
-        "2027-01-01": 61990
+        "2027-01-01": 61990,
+        "2027-01-02": 61990
       },
       "sellers": {
-        "2027-01-01": "RetailNet"
+        "2027-01-01": "RetailNet",
+        "2027-01-02": "RetailNet"
       },
       "protect_fees": {
-        "2027-01-01": 356
+        "2027-01-01": 356,
+        "2027-01-02": 356
       }
     },
     {
@@ -490,10 +547,12 @@
       "url": "https://www.flipkart.com/lg-139-cm-55-inch-oled-ultra-hd-4k-smart-webos-tv-2026/p/itm9c0e38fb14d1b?pid=TVSHRC6FGFAU4HZB",
       "seen": {
         "2026-12-28": 119990,
-        "2027-01-01": 119990
+        "2027-01-01": 119990,
+        "2027-01-02": 119990
       },
       "sellers": {
-        "2027-01-01": "SameDayDelivery"
+        "2027-01-01": "SameDayDelivery",
+        "2027-01-02": "SameDayDelivery"
       }
     },
     {
@@ -505,10 +564,12 @@
       "url": "https://www.flipkart.com/xiaomi-s-series-138-68-cm-55-inch-ultra-hd-4k-mini-led-smart-google-tv-2026-flagship-backlight-technology-high-1200-nits-brightness-upto-512-local-dimming-zones-34w-quad-dolby-audio-quantum-dot-magiq-visionmi/p/itm994c1bd6357d4?pid=TVSHHNMYKPZEPHSF",
       "seen": {
         "2026-12-28": 54991,
-        "2027-01-01": 54991
+        "2027-01-01": 54991,
+        "2027-01-02": 54991
       },
       "sellers": {
-        "2027-01-01": "Electronicsmart01"
+        "2027-01-01": "Electronicsmart01",
+        "2027-01-02": "Electronicsmart01"
       }
     },
     {
@@ -520,13 +581,16 @@
       "url": "https://www.flipkart.com/xiaomi-fx-series-138-4-cm-55-inch-ultra-hd-4k-mini-led-smart-fire-tv-2026-qled-technology-alexa-built-in-quantum-dot-filter-dlg-120hz-hdr-10-32-gb-storage-dolby-audio-premium-metallic-finish-design-film-maker-mode-mi/p/itmfbcf48455d0b2?pid=TVSHNKCNFXBZQMCJ",
       "seen": {
         "2026-12-28": 43999,
-        "2027-01-01": 43999
+        "2027-01-01": 43999,
+        "2027-01-02": 43990
       },
       "sellers": {
-        "2027-01-01": "OmniTechRetail"
+        "2027-01-01": "OmniTechRetail",
+        "2027-01-02": "OmniTechRetail"
       },
       "protect_fees": {
-        "2027-01-01": 306
+        "2027-01-01": 306,
+        "2027-01-02": 306
       }
     },
     {
@@ -538,10 +602,12 @@
       "url": "https://www.flipkart.com/samsung-qn80h-138-cm-55-inch-ultra-hd-4k-neo-qled-smart-tizen-tv-2026-vision-ai/p/itm6d385dce5f90e?pid=TVSHZHFPGMZM3SWC",
       "seen": {
         "2026-12-28": 84781,
-        "2027-01-01": 84781
+        "2027-01-01": 84781,
+        "2027-01-02": 84781
       },
       "sellers": {
-        "2027-01-01": "DigitalChoice"
+        "2027-01-01": "DigitalChoice",
+        "2027-01-02": "DigitalChoice"
       }
     },
     {
@@ -553,10 +619,12 @@
       "url": "https://www.flipkart.com/sony-bravia-8-ii-138-8-cm-55-inch-oled-ultra-hd-4k-smart-google-tv/p/itm57c5b4b592475?pid=TVSHBYPVBZYRE9ZU",
       "seen": {
         "2026-12-28": 219991,
-        "2027-01-01": 219991
+        "2027-01-01": 219991,
+        "2027-01-02": 219991
       },
       "sellers": {
-        "2027-01-01": "SameDayDelivery"
+        "2027-01-01": "SameDayDelivery",
+        "2027-01-02": "SameDayDelivery"
       }
     },
     {
@@ -568,13 +636,16 @@
       "url": "https://www.flipkart.com/samsung-138-cm-55-inch-qled-ultra-hd-4k-smart-tizen-tv-vision-ai-100-color-volume-quantum-dot-real-sheet-hdr-pantone-validated-4k-upscaling-knox-security-100-free-channels/p/itm3580d1a4d06ec?pid=TVSHECAJ2HVHBMYH",
       "seen": {
         "2026-12-28": 44990,
-        "2027-01-01": 44990
+        "2027-01-01": 44990,
+        "2027-01-02": 44990
       },
       "sellers": {
-        "2027-01-01": "IWQNBecommerce"
+        "2027-01-01": "IWQNBecommerce",
+        "2027-01-02": "IWQNBecommerce"
       },
       "protect_fees": {
-        "2027-01-01": 306
+        "2027-01-01": 306,
+        "2027-01-02": 306
       }
     },
     {
@@ -586,10 +657,12 @@
       "url": "https://www.flipkart.com/xiaomi-x-pro-cinemagiqled-138-cm-55-inch-qled-ultra-hd-4k-smart-google-tv-dolby-vision-hdr-10-32-gb-storage-34w-audio-sound-film-maker-mode-120-hz-game-booster-mi/p/itm89eea231e000a?pid=TVSHA75EDRTTY8QR",
       "seen": {
         "2026-12-28": 44599,
-        "2027-01-01": 44599
+        "2027-01-01": 44599,
+        "2027-01-02": 43999
       },
       "sellers": {
-        "2027-01-01": "FAIRPRICESHOPPE"
+        "2027-01-01": "FAIRPRICESHOPPE",
+        "2027-01-02": "FAIRPRICESHOPPE"
       }
     },
     {
@@ -601,10 +674,39 @@
       "url": "https://www.lg.com/in/tv-soundbars/oled-evo/oled42c6pla/",
       "seen": {
         "2026-12-19": 125990,
-        "2027-01-01": 125990
+        "2027-01-01": 125990,
+        "2027-01-02": 125990
       },
       "availability": {
-        "2027-01-01": "stock_alert"
+        "2027-01-01": "stock_alert",
+        "2027-01-02": "stock_alert"
+      }
+    },
+    {
+      "topic": "budget",
+      "item": "Lava Bold N2 Lite · 3/64 GB · Kolar Gold",
+      "store": "Flipkart",
+      "id": "MOBHNSAGKCHVH7ST",
+      "url": "https://www.flipkart.com/-/p/-?pid=MOBHNSAGKCHVH7ST",
+      "seen": {
+        "2026-12-28": 9299,
+        "2027-01-02": 11499
+      },
+      "sellers": {
+        "2027-01-02": "BTPLD"
+      },
+      "protect_fees": {
+        "2027-01-02": 129
+      }
+    },
+    {
+      "topic": "adapter",
+      "item": "Google GM18Y · 45 W · Snow · PIN 110001",
+      "store": "Croma",
+      "id": "310627",
+      "url": "https://www.croma.com/google-gm18y-45w-type-c-fast-charger-adapter-only-snow-/p/310627",
+      "seen": {
+        "2027-01-02": 3499
       }
     }
   ]

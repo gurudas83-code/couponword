@@ -49,9 +49,11 @@ class PriceRecheckDay(unittest.TestCase):
         self.assertIn("PANTONE Capri", price)
         self.assertIn('<time datetime="2027-01-01">1 Jan 2027</time>', price)
         self.assertNotIn("₹21,999", price)
-        for key in ("poco|m7 pro", "page|redmi-a7-pro-5g", "lava|bold n2 5g", "samsung|galaxy f16 5g"):
+        for key in ("poco|m7 pro", "page|redmi-a7-pro-5g", "lava|bold n2 5g"):
             with self.subTest(key=key):
                 self.assertIn('<time datetime="2027-01-01">1 Jan 2027</time>', listing_price(key, catalogue=True))
+
+        self.assertIn('<time datetime="2027-01-02">2 Jan 2027</time>', listing_price("samsung|galaxy f16 5g", catalogue=True))
 
     @unittest.skipUnless(KNOWN.is_file(), "build public/ first")
     def test_no_older_amount_survives_for_a_sold_out_phone(self):

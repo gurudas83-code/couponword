@@ -9,6 +9,26 @@ from python import ten_pages as ten
 PUBLIC = Path(__file__).resolve().parent / "public"
 
 
+class ShortAnswers(unittest.TestCase):
+    def test_fee_and_notify_only_prevent_an_under_ten_recommendation(self):
+        def render(over):
+            cards = ""
+            for name, price, status in (("Samsung Galaxy F05", "9,999", over),
+                                        ("Redmi A3x", "8,999", ""),
+                                        ("Lava Bold N2 Lite", "11,499", 'data-over-budget="true"')):
+                notice = "Notify Me" if name == "Redmi A3x" else ""
+                cards += (f'<article class="cw-pick"><h3><a href="/">{name}</a></h3>'
+                          f'<div {status}>{notice} ₹{price} · 2 Jan 2027</div></article>')
+            return ten.lift('<head><title>T</title></head><main><h1>H</h1>' + cards + '</main>',
+                            "/seo/phones-under-10000.html")
+        blocked = render('data-over-budget="true"')
+        self.assertIn("None of these three", blocked)
+        self.assertNotIn("Start with the", blocked)
+        self.assertEqual(blocked.count("Over budget"), 2)
+        self.assertNotIn("None of these three", render(""))
+        self.assertIn("107.1 cm", ten.PAGES["/tvs/42-inch/"][1])
+
+
 @unittest.skipUnless((PUBLIC / "index.html").is_file(), "build public/ first")
 class TenPages(unittest.TestCase):
     def setUp(self):

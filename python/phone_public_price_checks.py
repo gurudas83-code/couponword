@@ -51,6 +51,7 @@ RECHECKED |= dict.fromkeys((
 RECHECKED |= dict.fromkeys(("samsung|galaxy f16 5g", "poco|m7 pro", "page|moto-g37-power", "page|redmi-a7-pro-5g", "lava|bold n2 5g"), "2026-12-31")
 # Exact F16 guide receipt and four matching public listings opened on 1 Jan 2027.
 RECHECKED |= dict.fromkeys(("samsung|galaxy f16 5g", "poco|m7 pro", "page|moto-g37-power", "page|redmi-a7-pro-5g", "lava|bold n2 5g"), "2027-01-01")
+RECHECKED["samsung|galaxy f16 5g"] = "2027-01-02"  # Bling Black 4/128, no PIN
 # Galaxy A17 5G: Flipkart listed none on 25 Dec 2026, so its 21 Dec amount was removed.
 
 

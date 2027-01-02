@@ -79,6 +79,9 @@ def history(topic, hi):
     for series in doc["series"]:
         if series["topic"] != topic:
             continue
+        if topic == "budget" and hi and series["id"] == "MOBHNSAGKCHVH7ST":
+            # The Hindi comparison covers Nilgiri Blue only. Gold is a separate English store card.
+            continue
         checks = sorted((date.fromisoformat(d), v) for d, v in series["seen"].items())
         checks = [(d, v) for d, v in checks if 0 <= (today-d).days < 90]
         if not checks:
@@ -118,12 +121,12 @@ def history(topic, hi):
 
 
 def adapter_example(hi):
-    if not 0 <= (date.today() - date(2027, 1, 1)).days <= 7:
+    if not 0 <= (date.today() - date(2027, 1, 2)).days <= 7:
         return ""
     url = "https://www.croma.com/samsung-25w-type-c-fast-charger-adapter-only-support-pd-3-pps-black-/p/306615"
     link = f'<a href="{url}" rel="nofollow noopener noreferrer">Croma · Samsung 25 W · 306615</a>'
-    return (f'<p class="cw-small">{link} • 1 जनवरी 2027 को PIN 110001 पर USB-C PD PPS अडैप्टर ₹999 का दिखा। केबल साथ नहीं है। पैसे देने से पहले डिब्बे का मॉडल नंबर EP-T2510 मिलाएँ; Croma की लिस्टिंग में EP-T251NBNGIN लिखा है।</p>' if hi else
-            f'<p class="cw-small">{link} • ₹999 for PIN 110001 on 1 Jan 2027, no cable included. Match the model number EP-T2510 before paying; Croma’s listing writes it as EP-T251NBNGIN.</p>')
+    return (f'<p class="cw-small">{link} • 2 जनवरी 2027 को PIN 110001 पर Samsung EP-T251NBNGIN (USB-C PD PPS) ₹999 का दिखा। डिलीवरी का अनुमान 4 जनवरी था। केबल शामिल नहीं है। भुगतान से पहले पैक का कोड और डिलीवरी शुल्क मिलाएँ।</p>' if hi else
+            f'<p class="cw-small">{link} • Samsung EP-T251NBNGIN (USB-C PD PPS) was ₹999 for PIN 110001 on 2 Jan 2027. Croma estimated delivery on 4 Jan. No cable included. Check the pack code and shipping fee before paying.</p>')
 
 
 def box_panel(hi, phones, confirmed):
@@ -171,7 +174,7 @@ def budget_tools(observations):
 </div><output id="bp-total" aria-live="polite"></output>
 <p><a id="bp-link" href="/hi/guides/charger-in-box/">इस फ़ोन के डिब्बे की जानकारी देखें</a></p>
 <details id="4g-or-5g"><summary>माता-पिता, पढ़ाई या वीडियो के लिए कौन सा फ़ोन?</summary>
-<p>कॉल, WhatsApp और UPI के लिए घर पर अपने SIM का 4G नेटवर्क जाँचें। कम खर्च के लिए Galaxy F05 को चार्जर समेत मिलाएँ। पढ़ाई के वीडियो या बहुत फ़ोटो रखनी हों तो Redmi A3x के 128 GB काम आ सकते हैं, बशर्ते आपके PIN पर स्टॉक मिले। ज़्यादा स्टोरेज का मतलब बेहतर कैमरा नहीं है।</p>
+<p>कॉल, WhatsApp और UPI के लिए घर पर अपने SIM का 4G नेटवर्क जाँचें। Galaxy F05 में अलग अडैप्टर और स्टोर फ़ीस भी जोड़ें। पढ़ाई के वीडियो या बहुत फ़ोटो रखनी हों तो Redmi A3x के 128 GB काम आ सकते हैं, बशर्ते आपके PIN पर स्टॉक मिले। ज़्यादा स्टोरेज का मतलब बेहतर कैमरा नहीं है।</p>
 <p>5G ज़रूरी हो तो स्टॉक में मौजूद सही वेरिएंट का कुल दाम देखें। ऊपर दिया 5G विकल्प इस बजट से ऊपर है।</p></details>
 {history("budget", True)}
 </section>"""
@@ -224,7 +227,7 @@ def tv_cost(hi):
             subtotal = q["flipkart_price"] + fee
             notes = t(f"Flipkart showed a separate ₹{fee} Protect Promise Fee, bringing the subtotal to ₹{subtotal:,} before delivery. ",
                       f"Flipkart की ₹{fee} Protect Promise फ़ीस जोड़कर ₹{subtotal:,} बनते हैं। डिलीवरी अलग जाँचें। ")
-        if fee is not None and q["date"] in ("2026-12-30", "2026-12-31", "2027-01-01"):
+        if fee is not None and q["date"] in ("2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"):
             notes += t("The installer offers one wall mount or one table stand at no extra charge. Confirm with the seller. ",
                        "इंस्टॉलेशन में वॉल माउंट या टेबल स्टैंड में से एक मुफ़्त लिखा है। विक्रेता से पुष्टि करें। ")
     if q.get("flipkart_price") and q.get("available_at_check") is not False and timedelta(0) <= date.today() - date.fromisoformat(q["date"]) <= timedelta(days=7):

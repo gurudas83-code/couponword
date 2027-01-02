@@ -33,7 +33,7 @@ PHONES = {
 # A recorded store price can outlive the stock. Every pick was still listed for
 # sale on this day; check that again before adding a phone or moving the date.
 ON_SALE = "2026-12-23"
-TEN_DAY = "2026-12-28"  # the under-10,000 listings were all opened on this day
+TEN_DAY = "2027-01-02"  # the under-10,000 listings were all opened on this day
 
 # (phone, role, why, skip), each text as (English, Hindi).
 UNDER_20 = (
@@ -99,9 +99,9 @@ COLLEGE = (
      ("you do not play games; the realme P3 costs much less.", "आप गेम नहीं खेलते; realme P3 काफ़ी सस्ता है।")),
 )
 UNDER_10 = (
-    ("Samsung Galaxy F05", ("Least money, for most people", "सबसे कम पैसे में, ज़्यादातर लोगों के लिए"),
-     ("4 GB of RAM, a 5000 mAh battery and 25 W charging, the fastest of the three phones inside this budget. Launched with 4 years of security updates.",
-      "4 GB RAM, 5000 mAh बैटरी और 25 W चार्जिंग, जो बजट के अंदर वाले तीनों फ़ोन में सबसे तेज़ है। लॉन्च से 4 साल के security update।"),
+    ("Samsung Galaxy F05", ("Up to 25 W with a compatible adapter", "सही अडैप्टर से 25 W तक"),
+     ("4 GB of RAM and a 5000 mAh battery. The pack includes a USB-C cable. Add the cost of a wall adapter if you need one. Security updates run for 4 years from launch.",
+      "4 GB RAM और 5000 mAh बैटरी। पैक में USB-C केबल है। अडैप्टर चाहिए तो उसका खर्च जोड़ें। लॉन्च से 4 साल के security update।"),
      ("you need 5G or a lot of space; it is a 4G phone and the version we checked has 64 GB.", "आपको 5G या ज़्यादा जगह चाहिए; यह 4G फ़ोन है और हमारे देखे वेरिएंट में 64 GB है।")),
     ("Redmi A3x", ("More room for photos and videos", "फ़ोटो और वीडियो के लिए ज़्यादा जगह"),
      ("128 GB of storage and 4 GB of RAM in the version we checked, with a 5000 mAh battery.",
@@ -132,7 +132,7 @@ PAGES = {
         ("Which 8 GB RAM phone is right for college under ₹25,000?", "कॉलेज के लिए ₹25,000 तक कौन सा 8 GB RAM फ़ोन लें?"), r'<section id="answer-checks"'),
     "/seo/phones-under-10000.html": (10000, UNDER_10,
         ("Phones under ₹10,000 in India: what is left, and when to stretch", "₹10,000 से कम में बेस्ट फ़ोन: दाम, तुलना और 5G का सच"),
-        ("Compare three 4G phones listed under ₹10,000 in India. Check stock, charger and fees, plus the cost of moving to 5G.",
+        ("Can you buy the Galaxy F05, Redmi A3x or Lava Bold N2 Lite for less than ₹10,000 in India? Check stock, fees, charger and delivery for each pack.",
          "Samsung Galaxy F05, Redmi A3x और Lava Bold N2 Lite की तुलना: देखा गया दाम, RAM, चार्जर और किसे नहीं लेना चाहिए। साथ में ₹10,000 के आसपास के 5G फ़ोन।"),
         ("Which phone should you buy under ₹10,000?", "₹10,000 से कम में बेस्ट फ़ोन: कौन सा लें?"), r'<section class="decision-support"'),
 }
@@ -148,6 +148,7 @@ def seen(key: str) -> tuple:
 def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
     phones = {p["n"]: p for p in json.loads((root / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]}
     n, cards, newest, sold_on = int(hi), [], {}, []
+    excluded = 0
     for name, role, why, skip in picks:
         key, url = PHONES[name], phones[name]["u"]
         observed = seen(key)
@@ -164,7 +165,10 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
                                     '<p><strong>Notify Me only. The listed price does not confirm stock.</strong></p>')
         newest[name] = observed
         sold_on.append(observed[4])
-        if observed[0] >= cap and entry:
+        over = bool(entry and entry["amount"] + (entry["fee"] or 0) >= cap)
+        if entry and (over or entry["notify"]):
+            excluded += 1
+        if over:
             # Retain the dated comparison, but never call it an in-budget offer.
             listing_note += ('<p><strong>सामान्य लिस्टिंग बजट से बाहर है। अपने PIN का कुल खर्च अलग जाँचें।</strong></p>' if hi else
                              '<p><strong>General listing over budget. Check the full cost for your PIN separately.</strong></p>')
@@ -173,10 +177,15 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
         if hi and "#" not in url and _file(root, "/hi" + url).is_file():
             url = "/hi" + url
         pack_note = price_note(name, hi) if cap == 10000 and hi else ""
+        status = ' data-over-budget="true"' if over else ""
+        if entry and entry["fee"] is not None and not entry["notify"]:
+            fee, subtotal = entry["fee"], entry["amount"] + entry["fee"]
+            pack_note = (f'<p>फ़ोन और ₹{fee} फ़ीस का जोड़ <strong>₹{subtotal:,}</strong> है। डिलीवरी और ज़रूरी अडैप्टर अलग जोड़ें।</p>' if hi else
+                         f'<p>Phone plus ₹{fee} fee comes to <strong>₹{subtotal:,}</strong> before delivery and any separate adapter.</p>') + pack_note
         cards.append(
             f'<article class="cw-pick" data-pick="{escape(name, quote=True)}">{photo(key, name, hindi=hi, root=root)}<p class="cw-role">{escape(role[n])}</p>'
             f'<h3><a href="{escape(url, quote=True)}">{escape(name)}</a></h3>'
-            f'{listing_note}<div class="cw-pick-price">{store_cell(observed, hi=hi, key=key, today=today)}<small>{observed[1]}/{observed[2]} GB</small></div>'
+            f'{listing_note}<div class="cw-pick-price"{status}>{store_cell(observed, hi=hi, key=key, today=today)}<small>{observed[1]}/{observed[2]} GB</small></div>'
             f'<p>{escape(why[n])}</p>{pack_note}<p><strong>{"न लें अगर" if hi else "Skip it if"}</strong> {escape(skip[n])}</p></article>')
     limit, sale = f"₹{cap:,}", day(max(ON_SALE, min(sold_on)), hi)  # the oldest of these listing checks
     if cap == 10000:
@@ -188,6 +197,8 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
         head = f"हमारी {len(picks)} पसंद" if hi else f"Our {('four', 'five')[len(picks) - 4]} picks"
         note = (f"हर फ़ोन अलग ज़रूरत के लिए है, और {sale} को बिक्री की लिस्ट में था। हमने इन्हें ख़ुद चलाकर नहीं देखा; पसंद स्पेक्स से है। लिंक से आज का दाम, स्टॉक और विक्रेता देखें और {limit} से कम हो तभी लें।" if hi else
                 f"Each one suits a different need and was still listed for sale on {sale}. We have not used these phones ourselves; the picks come from specifications. Open the link for today’s price, stock and seller, and buy only if it is still under {limit}.")
+    if cap == 10000 and hi and excluded == len(picks):
+        note = "<strong>इन तीनों पैक में से किसी की भी सामान्य लिस्टिंग में ₹10,000 से कम की खरीद पक्की नहीं हुई।</strong> नीचे हर पैक का स्टॉक और फ़ीस देखें। अपने PIN पर डिलीवरी और ज़रूरी अडैप्टर जोड़ें। हमने फ़ोन ख़ुद चलाकर नहीं परखे।"
     if picks is COLLEGE:  # the answer itself comes first, then how we chose
         first, cheap = newest["Nothing Phone (3a)"], newest["realme P3"]
         sale, was = day(min(o[4] for o in newest.values()), hi), sale
@@ -210,7 +221,13 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
         links = {name: "/hi" + phones[name]["u"] if hi and "#" not in phones[name]["u"] and _file(root, "/hi" + phones[name]["u"]).is_file() else phones[name]["u"] for name in newest}
         head, note = "सीधा जवाब" if hi else "Short answer", five.note(newest, hi)
         quick, extra, wait = five.quick_table(newest, links, hi, today), five.specs(phones, newest, links, hi) + five.bands(links, hi), five.buy_or_wait(hi)
-    return CSS + MORE_CSS + f'<section id="top-picks"><h2>{head}</h2><p>{note}</p>{quick}{"".join(cards)}{extra}{wait}</section>'
+    content = f'<h2>{head}</h2><p>{note}</p>{quick}{"".join(cards)}'
+    if cap == 10000 and not hi:
+        from python.buyer_tools import history
+        content = ('<section id="budget-band" tabindex="-1" data-budget-floor="0" data-budget-cap="10000" aria-labelledby="budget-band-title">'
+                   + content.replace("<h2>", '<h2 id="budget-band-title">', 1) + "</section>")
+        extra += history("budget", False)
+    return CSS + MORE_CSS + f'<section id="top-picks">{content}{extra}{wait}</section>'
 
 
 def _cut(markup: str, pattern: str) -> str:
@@ -263,6 +280,10 @@ def publish(root: Path) -> int:
             shown = day(reviewed, hi)
             if "10000" in route and hi:
                 markup = plain_ten(markup, shown)
+            elif "10000" in route:
+                # The legacy one-card band still quotes Kolar Gold at its older price.
+                # Keep the jump target on the current comparison, as on the Hindi guide.
+                markup = _cut(markup, r'<section class="budget-lanes" id="budget-band".*?</section>')
             markup = re.sub(r'(<p class="byline">(?:(?!</p>).)*?)\d{1,2} [^\s<]+ 20\d\d', lambda m: m.group(1) + shown, markup, count=1, flags=re.S)
             markup = re.sub(r'(<p class="byline">(?:(?!</p>).)*?<time datetime=")[\d-]+', lambda m: m.group(1) + reviewed, markup, count=1, flags=re.S)
             markup = re.sub(r'("dateModified"\s*:\s*")[\d-]+', lambda m: m.group(1) + reviewed, markup)

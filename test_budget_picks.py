@@ -71,6 +71,31 @@ class Data(unittest.TestCase):
         self.assertIn("₹129", text)
         self.assertNotIn("₹9,428", text)
 
+    def test_store_fee_can_take_a_phone_out_of_budget_before_the_adapter(self):
+        from unittest.mock import patch
+        from python.hindi_under_ten import quick_table, listing
+        from python.buyer_tools import manual_listing
+        from python.priority_price_front import LAVA
+        checked = date(2027, 1, 2)
+        name = "Samsung Galaxy F05"
+        old = picks.seen(picks.PHONES[name])
+        seen = (9999, *old[1:4], str(checked), old[5], listing(old[6]))
+        entry = manual_listing(name, seen, checked)
+        self.assertEqual((entry["amount"], entry["seller"], entry["fee"], entry["notify"]),
+                         (9999, "mmkekin", 49, False))
+        with patch("scripts.guide_daily.local_phones", return_value={}):
+            text = quick_table({name: seen}, {name: "/phones/all/"}, checked)
+        self.assertIn("बजट से बाहर · ₹10,048", text)
+        self.assertNotIn("Notify Me", text)
+        self.assertNotIn("inside this budget", picks.UNDER_10[0][2][0])
+        self.assertNotIn("सबसे कम पैसे", picks.UNDER_10[0][1][1])
+        gold = LAVA[2][0]
+        series = json.loads((PUBLIC.parent / "data/guide_price_history.json").read_text())["series"]
+        row = next(r for r in series if r["id"] == "MOBHNSAGKCHVH7ST")
+        self.assertEqual((gold[2], gold[3]), (row["seen"][gold[4]], row["url"]))
+        self.assertIn("Kolar Gold", gold[1])
+        self.assertNotEqual(gold[3], manual_listing("Lava Bold N2 Lite", today=checked)["url"])
+
     def test_no_stale_5g_offer(self):
         from unittest.mock import patch
         from python.hindi_under_ten import f16_comparison

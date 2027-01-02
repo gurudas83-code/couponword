@@ -15,7 +15,7 @@ from python.under_30k_picks import fresh, store_cell
 
 HISTORY = Path(__file__).resolve().parents[1] / "data/guide_price_history.json"
 SEEN = "2026-12-28"
-FOR = {"Samsung Galaxy F05": ("सबसे कम दाम", "25 W तक चार्जिंग, 4 साल के security update", "अलग लेना होगा"),
+FOR = {"Samsung Galaxy F05": ("केबल के साथ 4G फ़ोन", "25 W तक चार्जिंग, 4 साल के security update", "अलग लेना होगा"),
        "Redmi A3x": ("फ़ोटो-वीडियो की जगह", "128 GB जगह, 10 W चार्जिंग", "डिब्बे में"),
        "Lava Bold N2 Lite": ("नया Android", "Android 15 Go, 3 GB RAM", "डिब्बे में (Nilgiri Blue)")}
 # Listings opened on 28 December 2026: name, page, (price, RAM, storage, colour, store page), main facts.
@@ -59,9 +59,9 @@ def quick_table(newest: dict, links: dict, today=None) -> str:
             if entry["fee"] is not None:
                 quote += (f'<br><small>{escape(entry["seller"])} · {escape(entry["variant"])}'
                           f' · ₹{entry["fee"]} Protect Promise फ़ीस अलग</small>')
-            if entry["amount"] >= 10000:
-                subtotal = entry["amount"] + (entry["fee"] or 0)
-                quote = (f'<strong>बजट से बाहर · {rupees(subtotal)} डिलीवरी से पहले</strong><br>' + quote)
+            subtotal = entry["amount"] + (entry["fee"] or 0)
+            if subtotal >= 10000:
+                quote = (f'<strong>बजट से बाहर · {rupees(subtotal)} डिलीवरी और अलग अडैप्टर से पहले</strong><br>' + quote)
         if name in pins and seen[-1].endswith("pid=" + pins[name][2]):
             quote = (f'<strong>{pins[name][1]}</strong><details><summary>सामान्य लिस्टिंग</summary>'
                      + quote + '</details>')
