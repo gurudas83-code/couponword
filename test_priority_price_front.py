@@ -117,7 +117,8 @@ class PriorityPriceFrontTests(unittest.TestCase):
                 self.assertIn(f"₹{observation[1]:,}", block)
                 if old:
                     self.assertIn('datetime="2026-12-21"', block)
-                    self.assertLess(block.index("₹18,999"), block.index("₹19,499"))
+                    self.assertLess(block.index(observation[3]), block.index('datetime="2026-12-21"'))
+                    self.assertLess(block.index(observation[2]), block.index(old[0][3]))
                 if slug == "samsung-galaxy-f16-5g":
                     self.assertIn("USB-C", block)
                     self.assertIn("samsung-launches-galaxy-f16-5g", block)

@@ -44,7 +44,9 @@ def newest(key):
 
 def seen_day(value, hi=False):
     year, month, day = value.split("-")
-    return f"{int(day)} {'दिसंबर' if hi else 'Dec'} {year}"
+    en = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+    hindi = ("जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर")
+    return f"{int(day)} {(hindi if hi else en)[int(month) - 1]} {year}"
 
 
 MAKER_EXACT = {

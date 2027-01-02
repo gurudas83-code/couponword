@@ -52,6 +52,17 @@ RECHECKED |= dict.fromkeys(("samsung|galaxy f16 5g", "poco|m7 pro", "page|moto-g
 # Exact F16 guide receipt and four matching public listings opened on 1 Jan 2027.
 RECHECKED |= dict.fromkeys(("samsung|galaxy f16 5g", "poco|m7 pro", "page|moto-g37-power", "page|redmi-a7-pro-5g", "lava|bold n2 5g"), "2027-01-01")
 RECHECKED["samsung|galaxy f16 5g"] = "2027-01-02"  # Bling Black 4/128, no PIN
+# 2 Jan 2027 ordinary Flipkart product pages: exact SKU, selected RAM/storage
+# and visible base amount matched structured listing. No delivery PIN checked.
+RECHECKED |= dict.fromkeys((
+    "oppo|a6x 5g", "samsung|galaxy f70e 5g", "poco|m7 pro",
+    "motorola|moto g45 5g", "page|moto-g37-power", "page|redmi-a7-pro-5g",
+    "realme|p4 lite 5g", "lava|bold n2 5g", "page|infinix-note-50x-5g",
+    "samsung|galaxy f36 5g", "vivo|t4x 5g", "realme|p3",
+    "poco|x7 pro 5g", "page|iqoo-z10-lite-5g",
+    "oneplus|nord ce 6 lite 5g", "realme|p4x",
+), "2027-01-02")
+
 # Galaxy A17 5G: Flipkart listed none on 25 Dec 2026, so its 21 Dec amount was removed.
 
 
@@ -80,6 +91,10 @@ CHECKS = {
 
 # Listings that are published on the exact catalogue card only.
 CATALOGUE_CHECKS = {
+    'oppo|a6x 5g': (18000, 4, 64, 'Olive Green', 'MOBHMCW9X8GGQYJM'),
+    'vivo|t4x 5g': (19499, 8, 128, 'Pronto Purple', 'MOBH9JUSZHCX3JRG'),
+    'realme|p3': (16999, 8, 128, 'Space Silver', 'MOBHAYN5SGFFG88U'),
+    'realme|p4x': (26999, 8, 128, 'Elegant Pink', 'MOBHN7A8XGT43KXX'),
     'realme|c83 5g': (24999, 4, 128, 'Sprouting Green · charger in box', 'MOBHZW33NMZZRBKG'),
     'motorola|signature 27': (134999, 12, 256, 'PANTONE Capulet Olive', 'MOBHTFFHAK7DAATQ'),
     'vivo|y11 5g': (22499, 4, 128, 'Mystic Blue', 'MOBHZF4T4JRVTHY4'),
@@ -95,7 +110,7 @@ CATALOGUE_CHECKS = {
     'samsung|galaxy m17e 5g': (16788, 4, 128, 'Blitz Blue', 'MOBHHTAUEZHBNGAQ'),
     'samsung|galaxy m17 5g': (25482, 8, 128, 'Moonlight Silver', 'MOBHGU9DZKPV3UDT'),
     'samsung|galaxy m06 5g': (14935, 4, 64, 'Blazing Black', 'MOBHDEYCZHZJWCNH'),
-    'samsung|galaxy f70e 5g': (17999, 4, 128, 'Limelight Green', 'MOBHQGZQZ7SXPAGZ'),
+    'samsung|galaxy f70e 5g': (20499, 4, 128, 'Limelight Green', 'MOBHQGZQZ7SXPAGZ'),
     'samsung|galaxy f70 pro 5g': (41999, 8, 128, 'Alpha Black', 'MOBHZ8YSUXXHYGBR'),
     'samsung|galaxy f36 5g': (24499, 8, 128, 'Black', 'MOBHMWFXHYJFFFWG'),
     'samsung|galaxy f06 5g': (15999, 6, 128, 'Lit Violet', 'MOBHMGHHQMGZKM5S'),
@@ -104,10 +119,9 @@ CATALOGUE_CHECKS = {
     'samsung|galaxy a36 5g': (29999, 8, 128, 'Awesome Lavender', 'MOBHRGKEMKNPSZ8N'),
     'samsung|galaxy a27 5g': (39999, 8, 128, 'Light Green', 'MOBHZB64RAJSFCSY'),
     'samsung|galaxy a06 5g': (15195, 4, 64, 'Light Gray', 'MOBH9YKVEHBDSPCF'),
-    'redmi|redmi note 15 5g': (31999, 8, 256, 'Mist Purple', 'MOBHJHPUYNVYZDZX'),
     'realme|p4s 5g': (32999, 8, 128, 'Titanium Gray', 'MOBHPBHATYTBGZXN'),
     'realme|p4r 5g': (20999, 4, 64, 'Lavender Glare', 'MOBHP2V8SRWKXMSF'),
-    'realme|p4 lite 5g': (21999, 6, 128, 'Mosaic Green', 'MOBHN7A8YFWPC9ZV'),
+    'realme|p4 lite 5g': (22999, 6, 128, 'Mosaic Green', 'MOBHN7A8YFWPC9ZV'),
     'realme|gt 7': (49999, 12, 512, 'Icesense Black', 'MOBHCZYZJ756E2YU'),
     'realme|16x 5g': (30999, 6, 128, 'Glory White', 'MOBHNVEDZQBZ4SNY'),
     'poco|x8 pro max': (48999, 12, 256, 'White', 'MOBHMGG5YF569YNY'),
@@ -217,7 +231,7 @@ CATALOGUE_CHECKS = {
     'apple|iphone 16 pro max': (134900, None, 256, 'Black Titanium', 'MOBH4DQFNXH8SZ9D'),
     'apple|iphone 16e 256gb': (69900, None, 256, 'Black', 'MOBH9JVHVW84WHJB'),
     'apple|iphone 17e 512gb': (79900, None, 256, 'Black', 'MOBHQV9YJXJ4BGD3'),
-    'page|infinix-note-50x-5g': (13499, 6, 128, 'Sea Breeze Green', 'MOBHAYMDEZH8RUM8'),
+    'page|infinix-note-50x-5g': (14999, 6, 128, 'Sea Breeze Green', 'MOBHAYMDEZH8RUM8'),
     'infinix|note 60 pro 5g': (35999, 8, 128, 'Solar Orange', 'MOBHHVE2RRGGD6H5'),
     'iqoo|15': (94990, 16, 512, 'Legend', 'MOBHGFAZNFZNF9XA'),
     'iqoo|15r': (59644, 8, 256, 'Triumph Silver', 'MOBHHY4ADUVBCEEY'),
@@ -225,13 +239,13 @@ CATALOGUE_CHECKS = {
     'oneplus|15r 16gb 512gb': (64899, 12, 256, 'Mint Breeze', 'MOBHGUTYS9R3NQRT'),
     'oneplus|n6x 5g': (18427, 4, 64, 'Ice Blue', 'MOBHPTHNMYMBZBGD'),
     'oneplus|nord ce 6 5g': (37950, 8, 128, 'Lunar Pearl', 'MOBHN82GBZSGMDE4'),
-    'oneplus|nord ce 6 lite 5g': (27978, 6, 128, 'Vivid Mint', 'MOBHN8CVXZNTVTKZ'),
+    'oneplus|nord ce 6 lite 5g': (27796, 6, 128, 'Vivid Mint', 'MOBHN8CVXZNTVTKZ'),
     'oppo|f31': (34999, 8, 128, 'Cloud Green', 'MOBHFKPTY5YHJ2UV'),
     'oppo|f31 pro plus': (32999, 8, 256, 'Gemstone Blue', 'MOBHFKPUGY2K9VH5'),
     'oppo|find x9 5g': (79999, 12, 256, 'Titanium Gray', 'MOBHKZVXT93DXHMP'),
     'oppo|k13 5g': (21999, 8, 128, 'Icy Purple', 'MOBHB392H7TZ4ZKJ'),
     'oppo|reno 11 pro': (44999, 12, 256, 'Rock Grey', 'MOBGWU4CKWXGZFWC'),
-    'page|iqoo-z10-lite-5g': (16330, 4, 64, 'Titanium Blue', 'MOBHJZJAT8ZUFYAG'),
+    'page|iqoo-z10-lite-5g': (16710, 4, 64, 'Titanium Blue', 'MOBHJZJAT8ZUFYAG'),
     'page|oppo-find-x9-ultra': (169999, 12, 512, 'Tundra Umber', 'MOBHN7ZWPSTMNWUR'),
     'page|poco-x8-pro': (39999, 8, 256, 'Black', 'MOBHMGG5WYZAECZY'),
     'page|redmi-note-17-pro-5g': (35999, 8, 128, 'Purple Vibe', 'MOBHRBYZRHJKRGSF'),
@@ -244,6 +258,7 @@ CATALOGUE_CHECKS = {
 # Listings that were sold out when seen. Their last listed amount is history, never a price to buy at.
 SOLD_OUT_ON = "2026-12-25"
 SOLD_OUT = {
+    'redmi|redmi note 15 5g': (22903, 8, 256, 'Mist Purple', 'MOBHJHPUYNVYZDZX'),
     'oppo|a5x': (9999, 4, 128, 'Laser White', 'MOBHEQNGPNBKGGQD'),
     'oppo|a3x 128gb': (8901, 4, 128, 'Nebula Red', 'MOBH5XVQYXQNPZZ9'),
     'lava|yuva 5g 128gb': (8699, 4, 128, 'Mystic Green', 'MOBHFHEZBRZQV34H'),
@@ -295,6 +310,11 @@ SOLD_OUT_LATER = dict.fromkeys((
     'iqoo|z9x 5g', 'page|ai-plus-nova-2-5g', 'redmi|13 5g', 'oppo|a5 5g', 'poco|f6 5g',
     'oppo|k13 turbo 5g', 'oneplus|nord 5',
 ), "2026-12-28")
+# Selected variants explicitly out of stock on the exact 2 Jan listings.
+SOLD_OUT_LATER |= dict.fromkeys((
+    "redmi|redmi note 15 5g", "oppo|k13 turbo 5g",
+    "motorola|moto g86 power", "realme|p4 pro",
+), "2027-01-02")
 
 
 # Other sizes and colours opened on 28 Dec 2026: exact Flipkart PID -> price INR. None means sold out.

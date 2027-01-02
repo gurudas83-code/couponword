@@ -64,6 +64,24 @@ class BuyerExtrasTests(unittest.TestCase):
                         self.assertNotIn("45 W चार्जर", pack["value"])
         self.assertEqual(_entries({"keys": ["realme|p4 lite"], "rows": {}}, {}, False), [])
 
+    def test_jan2_four_exact_box_notes(self):
+        from python.phone_box_protection import DATA
+        manifest = json.loads(DATA.read_text(encoding="utf-8"))
+        for lang in (0, 1):
+            for key, source, text in (
+                ("realme|p3", "realme-p3-5g/specs", "45 W"),
+                ("motorola|moto g86 power", "moto-g-86-power/p?idsku=562", "33 W"),
+                ("oneplus|nord ce 6 lite 5g", "sku=5011121838", "SUPERVOOC"),
+                ("oppo|k13 turbo 5g", "k13-turbo/specs/", "80 W"),
+            ):
+                with self.subTest(key=key, lang=lang):
+                    html = _block([], manifest[key], lang)
+                    self.assertIn(source, html)
+                    self.assertIn(text, html)
+                    if key in ("oneplus|nord ce 6 lite 5g", "oppo|k13 turbo 5g"):
+                        self.assertNotIn("45 W charger", html)
+                        self.assertNotIn("80 W charger", html)
+
     def test_scoped_build_works_in_both_languages_without_new_routes(self):
         with TemporaryDirectory() as d:
             root = Path(d)

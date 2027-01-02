@@ -2732,5 +2732,82 @@
         "सुरक्षा कवर, SIM पिन, क्विक गाइड और वारंटी कार्ड"
       ]
     ]
+  },
+  "realme|p3": {
+    "source": "https://www.realme.com/in/realme-p3-5g/specs",
+    "included": [
+      [
+        "45 W charging adapter and USB-C cable",
+        "45 W चार्जिंग अडैप्टर और USB-C केबल"
+      ],
+      [
+        "Protective case, screen film, SIM tool and quick guide",
+        "सुरक्षा कवर, स्क्रीन फ़िल्म, SIM पिन और क्विक गाइड"
+      ]
+    ]
+  },
+  "oneplus|nord ce 6 lite 5g": {
+    "source": "https://www.oneplus.in/oneplus-nord-ce6-lite?sku=5011121838",
+    "included": [
+      [
+        "SUPERVOOC power adapter and USB-A to C cable",
+        "SUPERVOOC पावर अडैप्टर और USB-A से C केबल"
+      ],
+      [
+        "Protective case, SIM tool and quick start guide",
+        "सुरक्षा कवर, SIM पिन और क्विक गाइड"
+      ]
+    ],
+    "fit_note": [
+      "The India box list names a SUPERVOOC adapter but does not specify its wattage; the phone supports up to 45 W.",
+      "भारत की बॉक्स सूची में SUPERVOOC अडैप्टर है, लेकिन उसके वॉट नहीं बताए गए। फ़ोन 45 W तक चार्जिंग सपोर्ट करता है।"
+    ]
+  },
+  "motorola|moto g86 power": {
+    "source": "https://www.motorola.in/smartphones-moto-g-86-power/p?idsku=562",
+    "included": [
+      [
+        "33 W charger and USB cable",
+        "33 W चार्जर और USB केबल"
+      ],
+      [
+        "Guides and SIM tool",
+        "गाइड और SIM पिन"
+      ]
+    ]
+  },
+  "oppo|k13 turbo 5g": {
+    "source": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/",
+    "included": [
+      [
+        "Charger and USB data cable",
+        "चार्जर और USB डेटा केबल"
+      ],
+      [
+        "Protective case, SIM tool and quick guide",
+        "सुरक्षा कवर, SIM पिन और क्विक गाइड"
+      ]
+    ],
+    "fit_note": [
+      "The CPH2761 India pack lists a charger; check its output label. The phone supports up to 80 W wired charging.",
+      "CPH2761 की भारतीय बॉक्स सूची में चार्जर है; अडैप्टर का आउटपुट लेबल देखें। फ़ोन 80 W तक वायर्ड चार्जिंग सपोर्ट करता है।"
+    ]
+  },
+  "oppo|k13 turbo": {
+    "source": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/",
+    "included": [
+      [
+        "Charger and USB data cable",
+        "चार्जर और USB डेटा केबल"
+      ],
+      [
+        "Protective case, SIM tool and quick guide",
+        "सुरक्षा कवर, SIM पिन और क्विक गाइड"
+      ]
+    ],
+    "fit_note": [
+      "The CPH2761 India pack lists a charger; check its output label. The phone supports up to 80 W wired charging.",
+      "CPH2761 की भारतीय बॉक्स सूची में चार्जर है; अडैप्टर का आउटपुट लेबल देखें। फ़ोन 80 W तक वायर्ड चार्जिंग सपोर्ट करता है।"
+    ]
   }
 }

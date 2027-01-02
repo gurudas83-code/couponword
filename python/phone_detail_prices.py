@@ -28,15 +28,18 @@ SECTION = 'id="cw-dated-phone-prices"'
 # Dated public product-page observations, not checkout, PIN or stock claims.
 # Keep the separate date of any older OEM row when adding a retailer check.
 DIRECT_RECHECKS = {
+    "under-15000/oppo-a6x-5g": (
+        "4 GB / 64 GB · Olive Green", 18000,
+        "https://www.flipkart.com/oppo-a6x-5g-olive-green-64-gb/p/itm1cc27519365bc?pid=MOBHMCW9X8GGQYJM", "2027-01-02"),
     "samsung-galaxy-f16-5g": (
         "4 GB / 128 GB · Bling Black", 15999,
         "https://www.flipkart.com/samsung-galaxy-f16-5g-bling-black-128-gb/p/itm98473f83de0f1", "2027-01-02"),
     "samsung-galaxy-f70e-5g": (
-        "4 GB / 128 GB · Spotlight Blue", 17999,
-        "https://1.www.flipkart.com/samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itmfe8b93b7695f6?ov_redirect=true", "2026-12-28"),
+        "4 GB / 128 GB · Limelight Green", 20499,
+        "https://www.flipkart.com/samsung-galaxy-f70e-5g-limelight-green-128-gb/p/itmf26a013c841a6?pid=MOBHQGZQZ7SXPAGZ", "2027-01-02"),
     "vivo-t4x-5g": (
-        "8 GB / 128 GB · Pronto Purple", 18999,
-        "https://www.flipkart.com/vivo-t4x-5g-pronto-purple-128-gb/p/itm017656bdd097b", "2026-12-28"),
+        "8 GB / 128 GB · Pronto Purple", 19499,
+        "https://www.flipkart.com/vivo-t4x-5g-pronto-purple-128-gb/p/itm017656bdd097b?pid=MOBH9JUSZHCX3JRG", "2027-01-02"),
 }
 
 F16_UPDATE = "https://news.samsung.com/in/samsung-launches-galaxy-f16-5g-with-segment-leading-features-in-india"
@@ -100,7 +103,7 @@ def render(rows, checked, hi, *, out_of_stock=False, a56_olive=False, recheck=No
         parsed = urlsplit(url)
         if (parsed.scheme != "https" or parsed.netloc not in {"www.flipkart.com", "1.www.flipkart.com"}
                 or not re.fullmatch(r"/(?:hi/)?[a-z0-9-]+/p/itm[a-f0-9]+", parsed.path)
-                or parsed.query not in {"", "ov_redirect=true"} or parsed.fragment
+                or (parsed.query not in {"", "ov_redirect=true"} and not re.fullmatch(r"pid=MOB[A-Z0-9]+", parsed.query)) or parsed.fragment
                 or not variant or type(amount) is not int or not 0 < amount < 600000):
             raise ValueError("Expected a reviewed Flipkart product detail listing")
         date.fromisoformat(cutoff)
@@ -153,7 +156,7 @@ def publish(output, css, unlicensed_links):
 
 
 def publish_direct_rechecks(output, css):
-    """Update the three exact detail pages without re-ranking related guides."""
+    """Update exact detail pages without re-ranking related guides."""
     data = load()
     touched = []
     old_section = re.compile(r'<div ' + SECTION + r'[^>]*>.*?</div>', re.S)

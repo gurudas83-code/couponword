@@ -111,7 +111,10 @@ class Data(unittest.TestCase):
         for route, (cap, rows, *_rest) in picks.PAGES.items():
             for name, *_ in rows:
                 price, _ram, _storage, _colour, seen, _store, url = picks.seen(picks.PHONES[name])
-                self.assertLess(price, cap, f"{name} on {route}")
+                if rows is picks.UNDER_25 and price >= cap:
+                    self.assertEqual(name, "realme P4x")  # Explicitly marked comparison, not a budget pick.
+                else:
+                    self.assertLess(price, cap, f"{name} on {route}")
                 self.assertTrue(url.startswith("https://www."), name)
                 self.assertLessEqual(date.fromisoformat(seen), date.today() + timedelta(1))
 
@@ -237,6 +240,9 @@ class Built(unittest.TestCase):
             for ident in ("picks-compared", "picks-bands", "picks-specs", "buy-or-wait", "more-research", "answer-requirements", "cw-asked"):
                 self.assertEqual(markup.count(f'id="{ident}"'), 1, ident)
             self.assertLess(markup.index('id="picks-compared"'), markup.index("data-pick="))
+            self.assertIn('data-pick="realme P4x" data-over-budget="true"', markup)
+            self.assertIn("बजट से बाहर" if hi else "Over budget", markup)
+            self.assertIn("₹26,999", markup)
             folded = markup.split('id="more-research"', 1)[1].split('id="cw-asked"', 1)[0]
             self.assertIn('id="answer-requirements"', folded)
             for gone in ("operator-band-check", "answer-compare", "cw-indexed-k14x-launch", "Full sourced specs", "Prepared with AI assistance"):

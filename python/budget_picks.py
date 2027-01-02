@@ -74,7 +74,7 @@ UNDER_25 = (
     ("realme P4x", ("Big battery with a quick chip", "बड़ी बैटरी, तेज़ चिप"),
      ("7000 mAh battery, 45 W charging and a Dimensity 7400 Ultra chip with a 144 Hz screen.",
       "7000 mAh बैटरी, 45 W चार्जिंग और Dimensity 7400 Ultra चिप, साथ में 144 Hz स्क्रीन।"),
-     ("you want an AMOLED screen, or more than the 6 GB of RAM in the version we checked.", "आपको AMOLED स्क्रीन चाहिए, या हमारे देखे वेरिएंट की 6 GB से ज़्यादा RAM।")),
+     ("you want an AMOLED screen; this one uses LCD.", "आपको AMOLED स्क्रीन चाहिए; इसमें LCD है।")),
     ("OnePlus N6 5G", ("Largest battery", "सबसे बड़ी बैटरी"),
      ("8000 mAh, the largest battery of these five, with 45 W charging and an IP65 rating.",
       "8000 mAh, इन पाँचों में सबसे बड़ी बैटरी, साथ में 45 W चार्जिंग और IP65 रेटिंग।"),
@@ -121,9 +121,9 @@ PAGES = {
          "पाँच ज़रूरतों के लिए पाँच 5G फ़ोन: AMOLED स्क्रीन, कम रोशनी की फ़ोटो, तेज़ चिप, बड़ी बैटरी और लंबे अपडेट। हर फ़ोन के साथ लिखा है कि किसे नहीं लेना चाहिए।"),
         ("Which 5G phone should you buy under ₹20,000?", "₹20,000 से कम में कौन सा 5G फ़ोन लें?"), r'<section id="answer-requirements"'),
     "/answers/5g-mobile-under-25000/": (25000, UNDER_25,
-        ("Best 5G mobile phones under ₹25,000 in India: 5 picks compared", "₹25,000 से कम के 5G फ़ोन: 5 पसंद, और किसे नहीं लेना चाहिए"),
-        ("Five 5G phones under ₹25,000: an all-rounder, one for games, one for water, one quick with a big battery, one with 8000 mAh. And who should skip each.",
-         "₹25,000 से कम के पाँच 5G फ़ोन: सबसे संतुलित, गेम के लिए, पानी से बचाव, तेज़ चिप के साथ बड़ी बैटरी और 8000 mAh बैटरी। साथ में किसे कौन सा नहीं लेना चाहिए।"),
+        ("Best 5G mobile phones under ₹25,000 in India: price check", "₹25,000 से कम के 5G फ़ोन: कीमत और तुलना"),
+        ("Compare 5G phones for ₹25,000: an all-rounder, gaming, water and big batteries. Check the actual variant, including any now above budget.",
+         "₹25,000 के बजट में 5G फ़ोन की तुलना: गेम, पानी से बचाव और बड़ी बैटरी। हर वेरिएंट का दर्ज दाम और बजट से बाहर विकल्प देखें।"),
         ("Best 5G mobile phones under ₹25,000 in India", "₹25,000 से कम में कौन सा 5G फ़ोन लें?"), r'<section id="answer-requirements"'),
     "/answers/25000-tak-8gb-ram-mobile-college-use/": (25000, COLLEGE,
         ("Best 8 GB RAM phones for college students under ₹25,000", "कॉलेज के लिए ₹25,000 तक के 8 GB RAM फ़ोन: 4 पसंद"),
@@ -165,7 +165,7 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
                                     '<p><strong>Notify Me only. The listed price does not confirm stock.</strong></p>')
         newest[name] = observed
         sold_on.append(observed[4])
-        over = bool(entry and entry["amount"] + (entry["fee"] or 0) >= cap)
+        over = bool(entry and entry["amount"] + (entry["fee"] or 0) >= cap) or (picks is UNDER_25 and observed[0] >= cap)
         if entry and (over or entry["notify"]):
             excluded += 1
         if over:
@@ -183,7 +183,7 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
             pack_note = (f'<p>फ़ोन और ₹{fee} फ़ीस का जोड़ <strong>₹{subtotal:,}</strong> है। डिलीवरी और ज़रूरी अडैप्टर अलग जोड़ें।</p>' if hi else
                          f'<p>Phone plus ₹{fee} fee comes to <strong>₹{subtotal:,}</strong> before delivery and any separate adapter.</p>') + pack_note
         cards.append(
-            f'<article class="cw-pick" data-pick="{escape(name, quote=True)}">{photo(key, name, hindi=hi, root=root)}<p class="cw-role">{escape(role[n])}</p>'
+            f'<article class="cw-pick" data-pick="{escape(name, quote=True)}"{status}>{photo(key, name, hindi=hi, root=root)}<p class="cw-role">{escape(role[n])}</p>'
             f'<h3><a href="{escape(url, quote=True)}">{escape(name)}</a></h3>'
             f'{listing_note}<div class="cw-pick-price"{status}>{store_cell(observed, hi=hi, key=key, today=today)}<small>{observed[1]}/{observed[2]} GB</small></div>'
             f'<p>{escape(why[n])}</p>{pack_note}<p><strong>{"न लें अगर" if hi else "Skip it if"}</strong> {escape(skip[n])}</p></article>')

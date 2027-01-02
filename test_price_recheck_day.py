@@ -47,13 +47,39 @@ class PriceRecheckDay(unittest.TestCase):
         self.assertIn("₹23,999", price)
         self.assertIn("4 GB RAM / 128 GB", price)
         self.assertIn("PANTONE Capri", price)
-        self.assertIn('<time datetime="2027-01-01">1 Jan 2027</time>', price)
+        self.assertIn('<time datetime="2027-01-02">2 Jan 2027</time>', price)
         self.assertNotIn("₹21,999", price)
         for key in ("poco|m7 pro", "page|redmi-a7-pro-5g", "lava|bold n2 5g"):
             with self.subTest(key=key):
-                self.assertIn('<time datetime="2027-01-01">1 Jan 2027</time>', listing_price(key, catalogue=True))
+                self.assertIn('<time datetime="2027-01-02">2 Jan 2027</time>', listing_price(key, catalogue=True))
 
         self.assertIn('<time datetime="2027-01-02">2 Jan 2027</time>', listing_price("samsung|galaxy f16 5g", catalogue=True))
+
+    def test_jan2_exact_variant_changes_and_sold_out(self):
+        from python.phone_public_price_checks import checked_on, sold_out_on
+        from python.phone_detail_prices import DIRECT_RECHECKS
+        from python.fiveg_30000_evidence import newest, seen_day
+        expected = {
+            "samsung|galaxy f70e 5g": (20499, 4, 128, "Limelight Green", "MOBHQGZQZ7SXPAGZ"),
+            "realme|p4 lite 5g": (22999, 6, 128, "Mosaic Green", "MOBHN7A8YFWPC9ZV"),
+            "page|infinix-note-50x-5g": (14999, 6, 128, "Sea Breeze Green", "MOBHAYMDEZH8RUM8"),
+            "page|iqoo-z10-lite-5g": (16710, 4, 64, "Titanium Blue", "MOBHJZJAT8ZUFYAG"),
+            "oneplus|nord ce 6 lite 5g": (27796, 6, 128, "Vivid Mint", "MOBHN8CVXZNTVTKZ"),
+            "realme|p4x": (26999, 8, 128, "Elegant Pink", "MOBHN7A8XGT43KXX"),
+        }
+        for key, row in expected.items():
+            self.assertEqual(CATALOGUE_CHECKS[key], row)
+            self.assertEqual(checked_on(key), "2027-01-02")
+        self.assertEqual(newest("poco|x7 pro")[:3], (23999, 8, 256))
+        self.assertEqual(CATALOGUE_CHECKS["poco|x7 pro 5g"][:3], (25999, 12, 256))
+        for key in ("redmi|redmi note 15 5g", "oppo|k13 turbo 5g", "motorola|moto g86 power", "realme|p4 pro"):
+            self.assertIn(key, SOLD_OUT)
+            self.assertNotIn(key, CATALOGUE_CHECKS)
+            self.assertEqual(sold_out_on(key), "2027-01-02")
+        self.assertEqual(DIRECT_RECHECKS["samsung-galaxy-f70e-5g"][1:4:2], (20499, "2027-01-02"))
+        self.assertEqual(DIRECT_RECHECKS["vivo-t4x-5g"][1:4:2], (19499, "2027-01-02"))
+        self.assertEqual(seen_day("2027-01-02"), "2 Jan 2027")
+        self.assertEqual(seen_day("2027-01-02", True), "2 जनवरी 2027")
 
     @unittest.skipUnless(KNOWN.is_file(), "build public/ first")
     def test_no_older_amount_survives_for_a_sold_out_phone(self):

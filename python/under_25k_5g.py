@@ -48,19 +48,23 @@ def note(newest: dict, hi: bool) -> str:
     a, b, c = (newest[n] for n in ("Nothing Phone (3a)", "POCO X7 Pro 5G", "OnePlus N6 5G"))
     first, last = min(o[4] for o in newest.values()), max(o[4] for o in newest.values())
     when = (f"{day(first, hi)} से {day(last, hi)} के बीच" if hi else f"between {day(first, hi)} and {day(last, hi)}") if first != last else (f"{day(last, hi)} को" if hi else f"on {day(last, hi)}")
+    over = [name for name, observation in newest.items() if observation[0] >= 25000]
+    warning = (" " + ("बजट से बाहर दर्ज वेरिएंट: " if hi else "Recorded variants over budget: ") +
+               ", ".join(f"{name} ({newest[name][1]}/{newest[name][2]} GB, ₹{newest[name][0]:,})" for name in over) +
+               ("। इन्हें ₹25,000 की पसंद न मानें।" if hi else ". These are comparisons, not under-₹25,000 picks.")) if over else ""
     if hi:
         return (f"<strong>ज़्यादातर लोग Nothing Phone (3a) लें</strong> (₹{a[0]:,})। गेम के लिए और डिब्बे में तेज़ चार्जर के लिए POCO X7 Pro (₹{b[0]:,}) लें। सबसे बड़ी बैटरी OnePlus N6 5G (₹{c[0]:,}) में है।</p>"
-                f"<p>दाम {when} देखे। हमने ये फ़ोन ख़ुद नहीं चलाए; पसंद स्पेक्स से है। आज का दाम ₹25,000 से कम हो तभी लें।")
+                f"<p>दाम {when} देखे। हमने ये फ़ोन ख़ुद नहीं चलाए; पसंद स्पेक्स से है। आज का दाम ₹25,000 से कम हो तभी लें।" + warning)
     return (f"<strong>Most people should buy the Nothing Phone (3a)</strong> (₹{a[0]:,}). For games, or a fast charger in the box, take the POCO X7 Pro (₹{b[0]:,}). For the biggest battery, look at the OnePlus N6 5G (₹{c[0]:,}).</p>"
-            f"<p>We saw these prices {when}. We chose from specifications, not hands-on tests. Buy only if today’s price is still under ₹25,000.")
+            f"<p>We saw these prices {when}. We chose from specifications, not hands-on tests. Buy only if today’s price is still under ₹25,000." + warning)
 
 
 def quick_table(newest: dict, links: dict, hi: bool, today=None) -> str:
     n = int(hi)
     rows = [(f"{_name(name, links)}<br><small>{seen[1]}/{seen[2]} GB</small>",
-             f'<strong>{FACTS[name][0][n]}</strong><br>{FACTS[name][1][n]}<br><small>{"चार्जर" if hi else "Charger"}: {FACTS[name][2][n]}</small>', store_cell(seen, hi=hi, today=today)) for name, seen in newest.items()]
+             f'<strong>{FACTS[name][0][n]}</strong><br>{FACTS[name][1][n]}<br><small>{"चार्जर" if hi else "Charger"}: {FACTS[name][2][n]}</small>', store_cell(seen, hi=hi, today=today) + (("<br><strong>बजट से बाहर</strong>" if hi else "<br><strong>Over budget</strong>") if seen[0] >= 25000 else "")) for name, seen in newest.items()]
     return ('<style>#top-picks .cw-dated-store{display:block}#top-picks .cw-pick .cw-dated-store{display:inline-block}</style>'
-            f'<section class="cwq" id="picks-compared"><h2>{"पाँचों फ़ोन एक साथ" if hi else "The five picks side by side"}</h2>'
+            f'<section class="cwq" id="picks-compared"><h2>{"पाँच फ़ोनों की तुलना" if hi else "Five phones compared"}</h2>'
             + _table(("फ़ोन", "किसके लिए", "देखा गया दाम") if hi else ("Phone", "Best for", "Price seen"), rows) + "</section>")
 
 
@@ -130,7 +134,7 @@ def specs(phones: dict, newest: dict, links: dict, hi: bool) -> str:
                      f'<p>{"कंपनी का पेज" if hi else "Maker’s page"}: <a href="{url}" rel="nofollow noopener noreferrer">{label}</a>{battery if name == "POCO X7 Pro 5G" else ""} · {_name(name, links)} · '
                      f'<a href="{escape(amazon or search)}" rel="sponsored nofollow noopener noreferrer">{shop}</a></p></details>')
     return ('<style>#picks-specs details{margin:0 0 .6rem;border:1px solid #b9cbdc;border-radius:12px;background:#fff;padding:.3rem .8rem}#picks-specs summary{cursor:pointer;padding:.6rem 0;min-height:44px;box-sizing:border-box}#picks-specs tbody th{width:38%}</style>'
-            f'<section class="cwq" id="picks-specs"><h2>{"पाँचों फ़ोन के स्पेक्स" if hi else "Full specs of the five picks"}</h2>'
+            f'<section class="cwq" id="picks-specs"><h2>{"पाँचों फ़ोन के स्पेक्स" if hi else "Full specs of the five phones"}</h2>'
             f'<p>{"पूरी जानकारी के लिए फ़ोन पर टैप करें।" if hi else "Tap a phone for its camera, water rating and updates."}</p>' + "".join(cards) + "</section>")
 
 
