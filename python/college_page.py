@@ -21,7 +21,7 @@ REVIEWED = "2026-12-28"
 MONTHS = {1: ("January", "जनवरी"), 3: ("March", "मार्च")}
 # Launch month in India, security years from launch, where we read it (28 Dec 2026).
 UPDATES = {
-    "Nothing Phone (3a)": ((2025, 3), 6, "https://9to5google.com/2025/03/04/nothing-phone-3a-3-years-android-updates/", "9to5Google"),
+    "Nothing Phone (3a)": ((2025, 3), 6, "https://in.nothing.tech/products/phone-3a", "Nothing India"),
     "realme P3": ((2025, 3), 4, "https://us.smartprix.com/bytes/realme-extends-34-software-policy-to-p3-series-earlier-number-series-upgrade-reiterated", "Smartprix"),
     "vivo T4x 5G": ((2025, 3), 3, "https://www.fonearena.com/blog/448066/vivo-t4x-5g-price-india-specifications.html/amp", "FoneArena"),
     "POCO X7 Pro 5G": ((2025, 1), 4, "https://www.gizbot.com/mobile/news/poco-x7-x7-pro-launched-in-india-price-specs-features-108067.html", "Gizbot"),
@@ -53,13 +53,15 @@ def until(name: str, hi: bool) -> str:
 
 def compare(pg: Page) -> str:
     hi, t, rows = pg.hi, pg.t, []
-    heads = (t("Phone", "फ़ोन"), t("Screen", "स्क्रीन"), t("RAM / storage", "असली RAM / जगह"), t("Chip", "चिप"), t("Main camera", "मुख्य कैमरा"), t("Battery, charger", "बैटरी, चार्जर"),
+    heads = (t("Phone", "फ़ोन"), t("Screen", "स्क्रीन"), t("RAM / storage", "असली RAM / जगह"), t("Chip", "चिप"), t("Main camera", "मुख्य कैमरा"), t("Battery / phone charging", "बैटरी / फ़ोन चार्जिंग"),
              t("Security updates", "सिक्योरिटी अपडेट"), t("Price we saw", "देखा गया दाम"))
     for name, *_ in COLLEGE:
         phone, (screen, chip, camera, boxed, amazon) = pg.phones[name], FACTS[name]
         price, ram, storage, colour, when, store, url = seen(PHONES[name])
         spec = phone["s"]
         box = t("Charger in the box", "डिब्बे में चार्जर है") if boxed else t("No charger in the box", "डिब्बे में चार्जर नहीं")
+        if name == "vivo T4x 5G":
+            box = t("Charger included; adapter rating not listed", "चार्जर शामिल; अडैप्टर की वाट क्षमता नहीं लिखी")
         search = "/s?k=" in amazon
         buy = (f'<strong>{rupees(price)}</strong> <small>{escape(store)} · {escape(colour)} · {pg.when(when)}</small><br><a href="{escape(url, quote=True)}" rel="sponsored nofollow noreferrer">{t("Open " + store, store + " पर देखें")}</a> '
                f'<a href="{escape(amazon, quote=True)}" rel="sponsored nofollow noreferrer">{t("Search Amazon", "Amazon पर खोजें") if search else t("Price on Amazon", "Amazon पर दाम")}</a>')
@@ -128,7 +130,8 @@ def new_questions(pg: Page) -> str:
     sources = " · ".join(out(WEIGHTS[n][1], f"{n}: {WEIGHTS[n][2]}") for n in order)
     boxed = [n for n, *_ in COLLEGE if FACTS[n][3]]
     bare = [n for n, *_ in COLLEGE if not FACTS[n][3]]
-    watts = ", ".join(f'{n} ({int(pg.phones[n]["s"]["w"])} W)' for n in boxed)
+    names = ", ".join(boxed)
+    vivo_source = out("https://www.vivo.com/in/products/param/t4x-5g", "vivo India")
     pairs = (
         (t("Which phone is best for photos of notes and the board?", "नोट्स और बोर्ड की फ़ोटो के लिए कौन सा फ़ोन लें?"),
          t("The Nothing Phone (3a). Its OIS reduces blur from shaky hands in a dim classroom, and the 2× zoom camera helps from a back bench. The POCO X7 Pro 5G also has OIS, but no zoom camera. Any of the four can scan a page in good light.",
@@ -140,8 +143,8 @@ def new_questions(pg: Page) -> str:
          t(f'For BGMI, check the chip and your budget first. {choices} We have not measured FPS. Check the current game settings on the exact phone. For classes, compare screen readability and space for notes. <a href="{base}/answers/phone-for-bgmi-under-25000/">BGMI phone guide</a>',
            f'BGMI के लिए चिप और बजट साथ देखें। {choices} हमने FPS नहीं नापा है। उसी मॉडल में गेम की सेटिंग जाँचें। क्लास के लिए स्क्रीन पर पढ़ने में आसानी और नोट्स की जगह भी देखें। <a href="{base}/answers/phone-for-bgmi-under-25000/">BGMI गाइड</a>')),
         (t("Which of these phones come with a charger in the box?", "किस फ़ोन के डिब्बे में चार्जर मिलता है?"),
-         t(f'{watts}. The {", ".join(bare)} does not, so add the price of a USB-C charger if you do not have one. <a href="{base}/guides/charger-in-box/">Check more phones</a>',
-           f'{watts}। {", ".join(bare)} में चार्जर नहीं आता; घर में USB-C चार्जर न हो तो उसका दाम भी जोड़ लें। <a href="{base}/guides/charger-in-box/">और फ़ोन देखें</a>')),
+         t(f'{names} include chargers. {vivo_source} lists a standard charger and up to 44 W phone charging, but does not state the adapter label rating; check the box. The {", ".join(bare)} does not include an adapter, so add the cost of one if needed. <a href="{base}/guides/charger-in-box/">Check more phones</a>',
+           f'{names} के साथ चार्जर मिलता है। {vivo_source} के मुताबिक T4x में सामान्य चार्जर शामिल है और फ़ोन 44 W तक चार्ज होता है; अडैप्टर की वाट क्षमता बॉक्स के लेबल पर जाँचें। {", ".join(bare)} में अडैप्टर नहीं आता; जरूरत हो तो उसका खर्च जोड़ें। <a href="{base}/guides/charger-in-box/">और फ़ोन देखें</a>')),
     )
     return "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in pairs)
 

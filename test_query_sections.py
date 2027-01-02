@@ -84,6 +84,11 @@ class QuerySections(unittest.TestCase):
             for gone in ('id="answer-quick"', 'class="amoled-guide"', 'id="cw-front-prices"', 'id="cw-indexed-price-reference"', "₹27,999", "2026-12-23"):
                 self.assertNotIn(gone, markup)
             self.assertEqual(markup.count('class="cc-upd"'), 4)
+            self.assertNotIn("vivo T4x 5G (44 W)", markup)
+            self.assertIn("https://www.vivo.com/in/products/param/t4x-5g", markup)
+            self.assertIn("अडैप्टर की वाट क्षमता नहीं लिखी" if prefix else "adapter rating not listed", markup)
+            self.assertNotIn("पूरी डिग्री तक चले" if prefix else "Lasts the whole degree", markup)
+            self.assertIn("खरीद से छह साल नहीं" if prefix else "not six years from your purchase", markup)
             for year in ("2031", "2029", "2028"):
                 self.assertIn(year, block(markup, "answer-compare"))
             self.assertEqual(set(re.findall(r'"dateModified": ?"([\d-]+)"', markup)), {"2026-12-28"})

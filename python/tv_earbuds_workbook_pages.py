@@ -146,6 +146,8 @@ def apply_latest_oem_audit(items):
             return "Official brand announcement (video)"
         if "/ru/" in url or "/id/" in url or "checkout-us.nothing.tech" in host:
             return "Manufacturer (regional source)"
+        if host.endswith("fonearena.com"):
+            return "Press launch report"
         if host == "nothing.community":
             return "Brand community launch post"
         return "Manufacturer source"
@@ -164,8 +166,11 @@ def apply_latest_oem_audit(items):
             if not label.strip() or not value.strip() or key in seen or urlsplit(source).scheme != "https":
                 raise ValueError(f"Missing or repeated audit evidence for {item['id']}: {label}")
             seen.add(key)
+            fact_checked = fact.get("checked_on", checked)
+            if not date.fromisoformat(checked) <= date.fromisoformat(fact_checked) <= date.today():
+                raise ValueError(f"Invalid fact date for {item['id']}: {label}")
             specs.append({"label":label,"value":value,"source_url":source,"source_type":source_type(source),
-                          "evidence":"OEM_AUDIT_"+checked})
+                          "evidence":"OEM_AUDIT_"+fact_checked})
         # The later audit read maker pages only. Keep the earlier one-by-one facts
         # (store or launch report, each with its own source) that it did not cover.
         have = {_spec_key(spec) for spec in specs}

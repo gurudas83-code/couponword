@@ -197,6 +197,13 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
         self.assertEqual(spec("EB19","IP rating"),"IPX4")
         self.assertEqual(spec("EB06","Buds+case ANC on (h)"),"29")
         self.assertIsNone(spec("EB15","Codecs"))
+        self.assertEqual(spec("EB04","Buds battery ANC on (h)"),"8")
+        self.assertIn("5.4", spec("EB04","Bluetooth version"))
+        self.assertIn("6.0 reported", spec("EB04","India launch report: Bluetooth"))
+        self.assertIn("5.5 h", spec("EB04","Fast charge"))
+        eb04 = {f["label"]: f for f in rows["EB04"]["specifications"]}
+        self.assertEqual(eb04["Bluetooth version"]["evidence"], "OEM_AUDIT_2027-01-02")
+        self.assertEqual(eb04["India launch report: Bluetooth"]["source_type"], "Press launch report")
         self.assertEqual(spec("EB05","Bluetooth version"),"6.1")
         self.assertEqual(spec("EB12","Buds+case ANC on (h)"),"25.5")
         self.assertEqual(spec("EB13","IP rating"),"IP54 earbuds / IPX2 case")

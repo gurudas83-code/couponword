@@ -81,9 +81,9 @@ UNDER_25 = (
      ("you keep many apps open or want a sharp screen; the version we checked has 4 GB of RAM and an HD+ (720p) LCD.", "आप कई ऐप साथ चलाते हैं या साफ़ स्क्रीन चाहते हैं; हमारे देखे वेरिएंट में 4 GB RAM और HD+ (720p) LCD है।")),
 )
 COLLEGE = (
-    ("Nothing Phone (3a)", ("Lasts the whole degree", "पूरी डिग्री तक चले"),
-     ("A degree takes three or four years, and this one gets 6 years of security updates from launch. AMOLED screen and OIS camera for notes on the board.",
-      "डिग्री तीन-चार साल की होती है, और इसमें लॉन्च से 6 साल के security update हैं। AMOLED स्क्रीन है, और बोर्ड की फ़ोटो के लिए OIS कैमरा।"),
+    ("Nothing Phone (3a)", ("Longest listed security support", "सबसे लंबे दर्ज सिक्योरिटी अपडेट"),
+     ("Six years of security patches from launch (about March 2031), not six years from your purchase. AMOLED screen and OIS camera for board notes.",
+      "लॉन्च से 6 साल के सिक्योरिटी अपडेट (करीब मार्च 2031 तक), खरीद से छह साल नहीं। AMOLED स्क्रीन और बोर्ड की फ़ोटो के लिए OIS कैमरा है।"),
      ("you have no fast USB-C charger at home. There is none in the box, and buying one can take the total past ₹25,000.", "घर में तेज़ USB-C चार्जर नहीं है। डिब्बे में चार्जर नहीं आता, और नया लेने पर कुल खर्च ₹25,000 पार हो सकता है।")),
     ("realme P3", ("Save money for other things", "बाकी खर्च के लिए पैसे बचें"),
      ("8 GB of RAM, an AMOLED screen that is easy to read, and a 6000 mAh battery, well under the budget.",
@@ -92,7 +92,7 @@ COLLEGE = (
     ("vivo T4x 5G", ("Long days away from a charger", "पूरे दिन चार्जर से दूर"),
      ("6500 mAh battery, a quicker Dimensity 7300 chip and 8 GB of RAM in the version we checked.",
       "6500 mAh बैटरी, तेज़ Dimensity 7300 चिप और हमारे देखे वेरिएंट में 8 GB RAM।"),
-     ("your course runs past 2028; its security updates end around March 2028.", "आपका कोर्स 2028 के बाद भी चलेगा; इसके security update करीब मार्च 2028 में ख़त्म हो जाएँगे।")),
+     ("your course runs past March 2028 and you need continued security patches.", "आपका कोर्स मार्च 2028 के बाद भी चलेगा और आपको सिक्योरिटी अपडेट चाहिए।")),
     ("POCO X7 Pro 5G", ("Study in the day, games at night", "दिन में पढ़ाई, रात में गेम"),
      ("The fastest chip here (Dimensity 8400-Ultra), 256 GB of storage in the version we checked and 90 W charging between classes.",
       "यहाँ सबसे तेज़ चिप (Dimensity 8400-Ultra), हमारे देखे वेरिएंट में 256 GB जगह और क्लास के बीच 90 W की चार्जिंग।"),

@@ -153,8 +153,8 @@
   {
    "id": "EB04",
    "source": "https://nothing.community/d/61543-cmf-buds-neo-india-launch",
-   "standout": "A CMF option with adaptive ANC; compare its ANC-on battery rating rather than the 52-hour headline.",
-   "caution": "The brand's 35 dB figure is a maximum claim. With ANC on, the case-inclusive rating falls from 52 h to 30 h; case and earbud resistance should not be treated as interchangeable.",
+   "standout": "For longer listening, compare 8 h of ANC-on earbud playback, not just the 30 h total with case.",
+   "caution": "The 35 dB ANC figure is a peak claim. Battery, fast charging and Bluetooth support checked 2 Jan 2027. The 8 h/30 h ANC-on playback ratings use AAC at 50% volume in lab conditions. India launch reporting and Nothing support differ on Bluetooth; confirm the exact pack. Case and earbud water ratings are not interchangeable.",
    "facts": [
     {
      "label": "ANC type / status",
@@ -169,12 +169,14 @@
     {
      "label": "Buds+case ANC off (h)",
      "value": "52",
-     "source": "https://support.nothing.tech/hc/en-us/articles/49934727336209-What-s-the-battery-life-of-the-Earbuds"
+     "source": "https://support.nothing.tech/hc/en-us/articles/49934727336209-What-s-the-battery-life-of-the-Earbuds",
+     "checked_on": "2027-01-02"
     },
     {
      "label": "Buds+case ANC on (h)",
      "value": "30",
-     "source": "https://support.nothing.tech/hc/en-us/articles/49934727336209-What-s-the-battery-life-of-the-Earbuds"
+     "source": "https://support.nothing.tech/hc/en-us/articles/49934727336209-What-s-the-battery-life-of-the-Earbuds",
+     "checked_on": "2027-01-02"
     },
     {
      "label": "Drivers",
@@ -184,7 +186,8 @@
     {
      "label": "Playback with case (AAC, 50% volume)",
      "value": "Up to 52 h ANC off / 30 h ANC on",
-     "source": "https://support.nothing.tech/hc/en-us/articles/49934727336209-What-s-the-battery-life-of-the-Earbuds"
+     "source": "https://support.nothing.tech/hc/en-us/articles/49934727336209-What-s-the-battery-life-of-the-Earbuds",
+     "checked_on": "2027-01-02"
     },
     {
      "label": "Microphones",
@@ -194,7 +197,38 @@
     {
      "label": "Buds battery ANC off (h)",
      "value": "11",
-     "source": "https://nothing.community/d/61543-cmf-buds-neo-india-launch"
+     "source": "https://support.nothing.tech/hc/en-us/articles/49934727336209-What-s-the-battery-life-of-the-Earbuds",
+     "checked_on": "2027-01-02"
+    },
+    {
+     "label": "Buds battery ANC on (h)",
+     "value": "8",
+     "source": "https://support.nothing.tech/hc/en-us/articles/49934727336209-What-s-the-battery-life-of-the-Earbuds",
+     "checked_on": "2027-01-02"
+    },
+    {
+     "label": "Call time (buds / with case)",
+     "value": "Up to 5 h / 25 h ANC off; 4 h / 21 h ANC on",
+     "source": "https://support.nothing.tech/hc/en-us/articles/49934727336209-What-s-the-battery-life-of-the-Earbuds",
+     "checked_on": "2027-01-02"
+    },
+    {
+     "label": "Fast charge",
+     "value": "10 min: up to 3 h earbuds or 5.5 h with case; ANC off, AAC, 50% volume",
+     "source": "https://support.nothing.tech/hc/en-us/articles/49934769234577-Does-the-Earbuds-support-fast-charging",
+     "checked_on": "2027-01-02"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "5.4 (Nothing support; India launch report differs)",
+     "source": "https://support.nothing.tech/hc/en-us/articles/49934730104337-What-is-the-Bluetooth-version-of-the-Earbuds",
+     "checked_on": "2027-01-02"
+    },
+    {
+     "label": "India launch report: Bluetooth",
+     "value": "6.0 reported; confirm exact India pack",
+     "source": "https://www.fonearena.com/blog/489948/cmf-buds-neo-price-india-features.html",
+     "checked_on": "2027-01-02"
     }
    ]
   },
