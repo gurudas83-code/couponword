@@ -324,6 +324,8 @@ def build(output_root=None):
     for lang in LANGS:
         publish_details(destination, rows, lang)
         publish_sizes(destination, rows, lang)
+    from python.tv_sony_pilot import publish as publish_home_tools
+    publish_home_tools(destination, rows)
     markup = picker_page(rows, updated, "en").replace("</head>", POPUP_ASSETS + "</head>", 1)
     for folder in (destination / "tvs", destination / "tvs" / "india-50"):
         folder.mkdir(parents=True, exist_ok=True)

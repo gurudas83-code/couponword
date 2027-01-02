@@ -1,0 +1,823 @@
+{
+  "code": "K-55XR35M2",
+  "size": 55,
+  "sources": {
+    "sony": {
+      "label": "Sony India",
+      "url": "https://www.sony.co.in/bravia/products/bravia-3m2-xr35m2/spec",
+      "checked": "2026-12-19"
+    },
+    "ref": {
+      "label": "Sony PDF",
+      "url": "https://www.sony.com/electronics/support/res/manuals/5073/420908efb299fc9bf0de52e7b0e01693/50732071M.pdf",
+      "checked": "2026-12-19"
+    },
+    "xr": {
+      "label": "Sony XR",
+      "url": "https://www.sony.co.in/bravia/products/bravia-3m2-xr35m2?sku=k-55xr35m2-in5",
+      "checked": "2026-12-19"
+    },
+    "review": {
+      "label": "Smartprix",
+      "url": "https://www.smartprix.com/bytes/sony-bravia-3-ii-review-id-buy-it-for-the-living-room/",
+      "checked": "2026-12-19"
+    },
+    "oled": {
+      "label": "Sony OLED",
+      "url": "https://www.sony.co.in/electronics/support/televisions-projectors-oled-tvs-android-/k-55xr80m2-in/specifications",
+      "checked": "2026-12-19"
+    },
+    "s25": {
+      "label": "Sony S25",
+      "url": "https://www.sony.co.in/electronics/support/televisions-projectors-lcd-tvs-android-/k-55s25m2/specifications",
+      "checked": "2026-12-19"
+    },
+    "tcl": {
+      "label": "TCL",
+      "url": "https://www.tcl.com/in/en/tvs/55c6k",
+      "checked": "2026-12-19"
+    },
+    "vj": {
+      "label": "Vijaydigital",
+      "url": "https://shop.vijaydigital.in/p/1134/sony-k-55xr35m2-55-inch-4k-uhd-smart-tv",
+      "checked": "2026-12-19"
+    },
+    "rd": {
+      "label": "Reliance Digital",
+      "url": "https://www.reliancedigital.in/product/sony-139-cm-55-inch-4k-ultra-hd-bravia-3-smart-tv-55xr35m2-mr3g1g-10253112",
+      "checked": "2026-12-19"
+    },
+    "fk": {
+      "label": "Flipkart",
+      "url": "https://www.flipkart.com/sony-139-cm-55-inch-ultra-hd-4k-led-smart-google-tv-2026-bravia-3ii-ai-xr-powered/p/itm5d91716ac363c",
+      "checked": "2026-12-19"
+    },
+    "label": {
+      "label": "BEE",
+      "url": "https://shop.vijaydigital.in/catalog/new-20261116/n-k-55xr35m2/06.jpg",
+      "checked": "2026-12-19"
+    },
+    "croma": {
+      "label": "Croma",
+      "url": "https://www.croma.com/sony-bravia-3-ii-139-cm-55-inch-1-star-led-4k-ultra-hd-smart-google-tv-with-voice-assistant-2026-model-/p/323239",
+      "checked": "2026-12-19"
+    },
+    "warranty": {
+      "label": "Sony India",
+      "url": "https://www.sony.co.in/electronics/support/articles/00206932",
+      "checked": "2026-12-19"
+    },
+    "charge": {
+      "label": "Sony India (BRAVIA)",
+      "url": "https://www.sony.co.in/electronics/support/televisions-projectors-lcd-tvs-android-/k-98xr55a/articles/00206932",
+      "checked": "2026-12-19"
+    },
+    "angles": {
+      "label": "RTINGS",
+      "url": "https://www.rtings.com/tv/reviews/by-size/size-to-distance-relationship",
+      "checked": "2026-12-19"
+    },
+    "min4k": {
+      "label": "Sony 4K",
+      "url": "https://www.sony.co.in/electronics/support/articles/00008601",
+      "checked": "2026-12-19"
+    },
+    "tilt": {
+      "label": "SANUS",
+      "url": "https://blog.sanus.com/bedroom-tv-mounting-why-you-should-consider-your-viewing-angles",
+      "checked": "2026-12-19"
+    },
+    "seat": {
+      "label": "Houzz",
+      "url": "https://www.houzz.com/magazine/how-high-should-your-tv-be-stsetivw-vs~47203714",
+      "checked": "2026-12-19"
+    },
+    "sleep": {
+      "label": "CDC",
+      "url": "https://www.cdc.gov/sleep/about/index.html",
+      "checked": "2026-12-19"
+    },
+    "wall": {
+      "label": "KTC",
+      "url": "https://us.ktcplay.com/blogs/support-tips/how-colored-walls-affect-display-color-accuracy",
+      "checked": "2026-12-19"
+    },
+    "light": {
+      "label": "TCL",
+      "url": "https://www.tcl.com/au/en/blog/how-to-reduce-tv-glare-and-reflections-in-any-room",
+      "checked": "2026-12-19"
+    },
+    "bias": {
+      "label": "Dolby D65",
+      "url": "https://dolby.my.site.com/professionalsupport/s/article/How-to-Set-Up-Your-Bias-Light-for-Dolby-Vision-Content-Creation",
+      "checked": "2026-12-19"
+    },
+    "carry": {
+      "label": "LG India",
+      "url": "https://www.lg.com/in/support/product-support/troubleshoot/help-library/cs-CT52006584-20154752579254/",
+      "checked": "2026-12-19"
+    },
+    "move": {
+      "label": "LG PDF",
+      "url": "https://www.lg.com/content/dam/channel/wcms/co/products/documents/32LM6200.pdf#page=15",
+      "checked": "2026-12-19"
+    },
+    "lift": {
+      "label": "LG",
+      "url": "https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008386-20155143395699/",
+      "checked": "2026-12-19"
+    },
+    "drill": {
+      "label": "Bosch",
+      "url": "https://www.bosch-diy.com/gb/en/all-about-diy/drill-more-safely",
+      "checked": "2026-12-19"
+    },
+    "anchor": {
+      "label": "CPSC",
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/2021/Holiday-Shopping-Discounts-Are-Everywhere-Add-TV-and-Furniture-Safety-to-Your-Shopping-List",
+      "checked": "2026-12-19"
+    },
+    "stud": {
+      "label": "Vogel’s",
+      "url": "https://www.vogels.com/en-gb/c/tv/tv-on-the-wall",
+      "checked": "2026-12-19"
+    },
+    "obd": {
+      "label": "Flipkart OBD",
+      "url": "https://www.flipkart.com/pages/obd-tnc",
+      "checked": "2026-12-19"
+    },
+    "swap": {
+      "label": "Flipkart",
+      "url": "https://www.flipkart.com/pages/7_day_replacement",
+      "checked": "2026-12-19"
+    },
+    "play": {
+      "label": "PS5",
+      "url": "https://www.playstation.com/en-in/support/hardware/ps5-4k-resolution-guide/",
+      "checked": "2026-12-19"
+    },
+    "pc": {
+      "label": "RTINGS PC",
+      "url": "https://www.rtings.com/tv/reviews/best/by-usage/pc-monitor",
+      "checked": "2026-12-19"
+    },
+    "audio": {
+      "label": "RTINGS",
+      "url": "https://www.rtings.com/soundbar/learn/what-is-hdmi-earc",
+      "checked": "2026-12-19"
+    },
+    "net": {
+      "label": "Netflix",
+      "url": "https://help.netflix.com/en/node/306",
+      "checked": "2026-12-19"
+    },
+    "dth": {
+      "label": "Tata Play",
+      "url": "https://www.tataplay.com/dth/set-top-box/compare-set-top-boxes",
+      "checked": "2026-12-19"
+    },
+    "energy": {
+      "label": "BEE India",
+      "url": "https://beeindia.gov.in/sites/default/files/UHD_TV_Schedule.pdf#page=3",
+      "checked": "2026-12-19"
+    },
+    "power": {
+      "label": "ESFI",
+      "url": "https://www.esfi.org/electrical-safety-dos/",
+      "checked": "2026-12-19"
+    },
+    "surge": {
+      "label": "ESFI",
+      "url": "https://www.esfi.org/surge-protection-keeping-your-electronics-and-home-safe/",
+      "checked": "2026-12-19"
+    },
+    "reg": {
+      "label": "V-Guard",
+      "url": "https://www.vguard.in/uploads/downloads/v-guard_propsectus.pdf#page=90",
+      "checked": "2026-12-19"
+    },
+    "lag": {
+      "label": "RTINGS",
+      "url": "https://www.rtings.com/tv/tests/inputs/input-lag",
+      "checked": "2026-12-19"
+    },
+    "chroma": {
+      "label": "RTINGS 4:4:4",
+      "url": "https://www.rtings.com/tv/learn/chroma-subsampling",
+      "checked": "2026-12-19"
+    },
+    "burn": {
+      "label": "RTINGS OLED",
+      "url": "https://www.rtings.com/tv/learn/permanent-image-retention-burn-in-lcd-oled",
+      "checked": "2026-12-19"
+    },
+    "air": {
+      "label": "Sony",
+      "url": "https://www.sony.co.in/electronics/support/articles/00244868",
+      "checked": "2026-12-19"
+    },
+    "uniform": {
+      "label": "RTINGS",
+      "url": "https://www.rtings.com/tv/tests/picture-quality/gray-uniformity-dirty-screen-effect-dse",
+      "checked": "2026-12-19"
+    },
+    "dlg": {
+      "label": "FlatpanelsHD",
+      "url": "https://www.flatpanelshd.com/news.php?id=1767577211&subaction=showfull",
+      "checked": "2026-12-19"
+    },
+    "amazon": {
+      "label": "Amazon",
+      "url": "https://www.amazon.in/dp/B0GY3TMJCT",
+      "checked": "2026-12-19"
+    }
+  },
+  "facts": {
+    "year": {
+      "value": 2026,
+      "source": "sony"
+    },
+    "measured_in": {
+      "value": 54.6,
+      "source": "sony"
+    },
+    "diagonal_cm": {
+      "value": 139,
+      "source": "sony"
+    },
+    "panel": {
+      "value": "Direct LED LCD",
+      "source": "sony"
+    },
+    "dimming": {
+      "value": "Frame Dimming",
+      "source": "sony"
+    },
+    "zones": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "resolution": {
+      "value": [
+        3840,
+        2160
+      ],
+      "source": "sony"
+    },
+    "hdr": {
+      "value": [
+        "HDR10",
+        "HLG",
+        "Dolby Vision"
+      ],
+      "source": "sony"
+    },
+    "native_hz": {
+      "value": 120,
+      "source": "sony"
+    },
+    "processing_label": {
+      "value": "Motionflow XR 480",
+      "source": "sony"
+    },
+    "sensor": {
+      "value": true,
+      "source": "sony"
+    },
+    "finish": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "peak_nits": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "min_nits": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "auto_brightness_mode": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "body_mm": {
+      "value": [
+        1225,
+        717,
+        70
+      ],
+      "source": "sony"
+    },
+    "body_kg": {
+      "value": 13.3,
+      "source": "sony"
+    },
+    "vesa_mm": {
+      "value": [
+        300,
+        300
+      ],
+      "source": "sony"
+    },
+    "with_stand_mm": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "feet_width_mm": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "stand_in_box": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "box": {
+      "value": [
+        "voice_remote",
+        "batteries",
+        "power_cord",
+        "instructions",
+        "setup_guide"
+      ],
+      "source": "sony"
+    },
+    "ac_v": {
+      "value": [
+        110,
+        240
+      ],
+      "source": "sony"
+    },
+    "ac_hz": {
+      "value": [
+        50,
+        60
+      ],
+      "source": "sony"
+    },
+    "typical_w": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "standby_w": {
+      "value": 0.5,
+      "source": "sony"
+    },
+    "speakers_w": {
+      "value": 20,
+      "source": "sony"
+    },
+    "drivers": {
+      "value": 2,
+      "source": "sony"
+    },
+    "channels": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "sound": {
+      "value": [
+        "Dolby Atmos",
+        "DTS:X"
+      ],
+      "source": "sony"
+    },
+    "headphone_jack": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "night_mode": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "os": {
+      "value": "Android TV",
+      "source": "sony"
+    },
+    "interface": {
+      "value": "Google TV",
+      "source": "sony"
+    },
+    "upgrade_years": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "processor": {
+      "value": "XR Processor",
+      "source": "sony"
+    },
+    "casting": {
+      "value": [
+        "Chromecast",
+        "Apple AirPlay"
+      ],
+      "source": "sony"
+    },
+    "voice_search": {
+      "value": true,
+      "source": "sony"
+    },
+    "mic_switch": {
+      "value": true,
+      "source": "sony"
+    },
+    "sleep_timer": {
+      "value": true,
+      "source": "sony"
+    },
+    "wifi": {
+      "value": "Wi-Fi 6",
+      "source": "sony"
+    },
+    "bands_ghz": {
+      "value": [
+        2.4,
+        5
+      ],
+      "source": "sony"
+    },
+    "lan": {
+      "value": 1,
+      "source": "sony"
+    },
+    "bluetooth": {
+      "value": "5.3",
+      "source": "sony"
+    },
+    "bt_audio": {
+      "value": "A2DP",
+      "source": "sony"
+    },
+    "composite": {
+      "value": false,
+      "source": "sony"
+    },
+    "usb": {
+      "value": 2,
+      "source": "sony"
+    },
+    "hdmi": {
+      "value": 4,
+      "source": "sony"
+    },
+    "vrr": {
+      "value": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "sony"
+    },
+    "allm": {
+      "value": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "sony"
+    },
+    "vrr_max_hz": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "vrr_types": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "uhd_hz": {
+      "value": [
+        24,
+        25,
+        30,
+        50,
+        60,
+        100,
+        120
+      ],
+      "source": "sony"
+    },
+    "uhd_144": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "qhd_120": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "pc_mode": {
+      "value": "Graphics",
+      "source": "sony"
+    },
+    "pc_list_max": {
+      "value": "1920 × 1080 @ 60 Hz",
+      "source": "sony"
+    },
+    "chroma_60": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "chroma_120": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "subpixels": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "game_lag_ms_60": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "game_lag_ms_120": {
+      "value": null,
+      "source": "sony",
+      "reason": "not published by maker"
+    },
+    "bracket_in_box": {
+      "value": false,
+      "source": "ref"
+    },
+    "screw": {
+      "value": "M6",
+      "source": "ref"
+    },
+    "earc": {
+      "value": 3,
+      "source": "ref"
+    },
+    "hdmi_120": {
+      "value": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "ref"
+    },
+    "optical": {
+      "value": 1,
+      "source": "ref"
+    },
+    "voice_internet": {
+      "value": true,
+      "source": "ref"
+    },
+    "reviewer_finish": {
+      "value": "glossy",
+      "source": "review"
+    },
+    "reviewer_qhd120": {
+      "value": false,
+      "source": "review"
+    },
+    "sku": {
+      "value": "K-55XR35M2 IN5",
+      "source": "xr"
+    },
+    "ai": {
+      "value": [
+        "XR Processor",
+        "XR Clear Image"
+      ],
+      "source": "xr"
+    },
+    "gemini_india": {
+      "value": null,
+      "source": "xr",
+      "reason": "not published by maker"
+    },
+    "annual_kwh": {
+      "value": 255.14,
+      "source": "vj"
+    },
+    "stars": {
+      "value": 1,
+      "source": "vj"
+    },
+    "label_hours": {
+      "value": [
+        6,
+        12
+      ],
+      "source": "energy"
+    },
+    "days": {
+      "value": 365,
+      "source": "energy"
+    },
+    "warranty_years": {
+      "value": 1,
+      "source": "warranty"
+    },
+    "panel_extra_years": {
+      "value": null,
+      "source": "warranty",
+      "reason": "not published by maker"
+    },
+    "extra_cover": {
+      "value": null,
+      "source": "warranty",
+      "reason": "not published by maker"
+    },
+    "mount_service_inr": {
+      "value": 650,
+      "source": "warranty"
+    },
+    "alternate_service_inr": {
+      "value": 1000,
+      "source": "charge"
+    },
+    "installation_inr": {
+      "value": null,
+      "source": "fk",
+      "reason": "conflicting terms on exact listing"
+    },
+    "brand_support_days": {
+      "value": 7,
+      "source": "fk"
+    },
+    "amazon_price": {
+      "value": null,
+      "source": "amazon",
+      "reason": "no approved dated Amazon quote"
+    }
+  },
+  "cartons": {
+    "K-55XR35M2": {
+      "mm": [
+        1346,
+        847,
+        160
+      ],
+      "kg": 21,
+      "source": "sony"
+    },
+    "K-65XR35M2": {
+      "mm": [
+        1600,
+        1002,
+        170
+      ],
+      "kg": 30,
+      "source": "sony"
+    },
+    "K-75XR35M2": {
+      "mm": [
+        1879,
+        1113,
+        174
+      ],
+      "kg": 45,
+      "source": "sony"
+    },
+    "K-85XR35M2": {
+      "mm": [
+        2080,
+        1257,
+        245
+      ],
+      "kg": 53,
+      "source": "sony"
+    },
+    "K-100XR35M2": {
+      "mm": [
+        2440,
+        1600,
+        265
+      ],
+      "kg": 78,
+      "source": "sony"
+    }
+  },
+  "tools": {
+    "sizes": [
+      32,
+      40,
+      42,
+      43,
+      48,
+      50,
+      55,
+      65,
+      75,
+      85,
+      98,
+      100
+    ],
+    "screens": [
+      {
+        "code": "K-55XR35M2",
+        "source": "sony",
+        "native": 120,
+        "uhd": 120,
+        "vrr": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "signal": "ref",
+        "panel": "LCD"
+      },
+      {
+        "code": "55C6K",
+        "source": "tcl",
+        "native": 144,
+        "uhd": 144,
+        "vrr": null,
+        "panel": "Mini LED"
+      },
+      {
+        "code": "K-55XR80M2",
+        "source": "oled",
+        "native": 120,
+        "uhd": 120,
+        "vrr": [
+          3,
+          4
+        ],
+        "panel": "OLED"
+      },
+      {
+        "code": "K-55S25M2",
+        "source": "s25",
+        "native": 50,
+        "uhd": 60,
+        "vrr": [],
+        "panel": "LCD"
+      }
+    ]
+  },
+  "prices": [
+    {
+      "source": "vj",
+      "inr": 73899
+    },
+    {
+      "source": "fk",
+      "inr": 78990
+    },
+    {
+      "source": "rd",
+      "inr": 92990
+    }
+  ],
+  "assumptions": {
+    "example_tariff": 8,
+    "years": 5,
+    "planning_clearance_mm": 50,
+    "lift_example_mm": [
+      1100,
+      1400
+    ],
+    "rooms_ft": [
+      [
+        10,
+        12
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        12,
+        16
+      ]
+    ],
+    "tilt_trial_deg": [
+      5,
+      15
+    ],
+    "showroom_minutes": 3,
+    "source": "Coupon World planning examples / editable buyer inputs",
+    "checked": "2026-12-19"
+  }
+}

@@ -1,1 +1,18 @@
-const fitText={"en": {"labels": ["Width", "Height", "Depth"], "bad": "Too small or no spare room for the TV body:", "good": "The bare dimensions clear the opening. Approximate spare room (total):"}, "hi": {"labels": ["चौड़ाई", "ऊँचाई", "गहराई"], "bad": "TV के शरीर के लिए जगह कम है या बिल्कुल बराबर है:", "good": "बिना स्टैंड TV के माप से जगह बड़ी है। कुल बची जगह:"}}; for(const form of document.querySelectorAll('.cabinet')){const out=form.querySelector('output'),txt=fitText[form.dataset.locale],inputs=[...form.querySelectorAll('input')];const clear=()=>{out.textContent='';delete out.dataset.status;};form.addEventListener('submit',event=>{event.preventDefault();const diff=inputs.map((n,i)=>Math.round((n.valueAsNumber-[122.5,71.7,7][i])*10)/10);if(!diff.every(Number.isFinite)){clear();return;}const labels=diff.map((n,i)=>txt.labels[i]+' '+(n>0?'+':'')+n.toFixed(1)+' cm');const lacks=labels.filter((_,i)=>diff[i]<=0);out.dataset.status=lacks.length?'no':'yes';out.textContent=(lacks.length?txt.bad:txt.good)+' '+(lacks.length?lacks:labels).join(' · ');}); form.addEventListener('reset',clear); form.addEventListener('input',clear);}
+for (const form of document.querySelectorAll('.cabinet')) {
+  const labels = form.dataset.locale === 'hi' ? ['चौड़ाई','ऊँचाई','गहराई'] : ['Width','Height','Depth'];
+  const dims = form.dataset.body.split(',').map(Number);
+  const output = form.querySelector('output');
+  const clear = () => { output.textContent = ''; };
+  form.addEventListener('input', clear);
+  form.addEventListener('reset', clear);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const diff = dims.map((mm,i) => Math.round(form.elements['m'+i].valueAsNumber*100-mm*10)/100);
+    const ok = diff.every(n => n > 0);
+    const note = form.dataset.locale === 'hi'
+      ? (ok ? 'सिर्फ़ TV के लिए बची जगह। स्टैंड, तार और हवा के लिए अलग जगह रखें।' : 'जगह कम या बराबर है।')
+      : (ok ? 'Spare room for the body only. Allow extra for a stand, cables and air.' : 'Too small or no clearance.');
+    output.dataset.status = ok ? 'yes' : 'no';
+    output.textContent = note + ' ' + diff.map((n,i)=>labels[i]+' '+(n>0?'+':'')+n+' cm').join(' · ');
+  });
+}
